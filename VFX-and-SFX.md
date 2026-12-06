@@ -1,0 +1,89 @@
+# VFX and SFX
+
+Back to [Home](README.md)
+
+## Effects (`fx/<name>.json`)
+
+An effect is a stack of **layers** that play together on a timeline:
+
+```json
+{
+  "layers": [
+    { "kind": "shockwave", "anchor": "point", "start_radius": 0.4, "end_radius": 3.6, "thickness": 0.35, "color": "67CAFF", "color_end": "FFFFFF", "duration": 14, "ease": "out" },
+    { "kind": "emitter", "anchor": "point", "sprite": "spark", "shape": "sphere", "radius": 0.8, "count": 28, "speed": 0.3,
+      "color": "67CAFF", "color_end": "FFF08A", "size": 0.35, "size_end": 0.05, "life": 18, "duration": 6 },
+    { "kind": "beam", "anchor": "body", "length": 8.0, "width": 0.28, "color": "67CAFF", "core_color": "FFFFFF", "duration": 8, "additive": true },
+    { "kind": "burst", "anchor": "point", "particle": "minecraft:electric_spark", "start": 3, "count": 16 },
+    { "kind": "sound", "sfx": "storm_burst", "volume": 0.7, "pitch": 1.1 },
+    { "kind": "fov", "scale": 0.4, "duration": 14 }
+  ]
+}
+```
+
+Play it from a graph with the `play_fx` node, which takes `fx`, `at`, `target`, `scale` and `color`. A form transition can also play one (`transition.fx`), and the Studio has a **Preview in world** button. Effects work on players and on mobs that have a hero.
+
+### Layer kinds (15)
+
+| Kind | What it draws |
+|---|---|
+| `burst` | Vanilla particles, all at once |
+| `line` | Particles along a line |
+| `ring` | Particles in a ring |
+| `sphere` | Particles on a sphere |
+| `trail` | Particles spread over time |
+| `tint` | Screen color tint |
+| `fov` | Field-of-view kick |
+| `shake` | Camera shake |
+| `sound` | A sound or a pack `sfx`, with `pitch`, `pitch_variance`, `volume`, `volume_variance` |
+| `emitter` | Custom sprite particles with physics |
+| `beam` | A 3D volumetric beam with a core, pulse and sparks |
+| `ribbon` | A 3D trail ribbon attached to a bone |
+| `shockwave` | An expanding 3D ring; `axis` is `y`, `x`, `z` or `look` |
+| `smoke` | Tinted smoke with block bits |
+| `model_vfx` | A layer on the character itself: `glow`, `tint` or `flash` |
+
+Common fields: `anchor` (`point body head feet right_arm left_arm right_leg left_leg`), `start` (delay in ticks), `duration`, `count`, `color`, `scale`.
+
+**Emitter** fields:
+
+| Field | Values |
+|---|---|
+| `sprite` | `glow core streak flare ink flame smoke ring shard bubble drop slime wisp hourglass bolt arc soul circuit splat shock ember crack scale spark star lightning slash plasma dust` |
+| `shape` | `point sphere cube ring cone line` |
+| `render_mode` | `add` or `blend` |
+| motion | `speed`, `velocity`, `gravity`, `drag`, `spin`, `stretch`, `rate` |
+| over a particle's life | `color` → `color_end`, `alpha` → `alpha_end`, `size` → `size_end`, `life` |
+
+Limits: 24 layers, 400 ticks, 512 particles per effect. Players can turn particles, screen effects and shake down in the client settings.
+
+## Sounds (`sfx/<name>.json`)
+
+A sound event can mix up to 16 layers:
+
+```json
+{
+  "category": "players",
+  "subtitle": "Storm burst",
+  "volume": 0.9, "volume_variance": 0.1,
+  "pitch": 1.1, "pitch_variance": 0.12,
+  "range": 24,
+  "loop": false,
+  "layers": [
+    { "files": [ "minecraft:entity.breeze.wind_burst" ], "volume": 0.85, "pitch": 1.2, "delay_ticks": 0, "probability": 1.0, "weight": 1 },
+    { "files": [ "minecraft:block.amethyst_block.chime" ], "volume": 0.65, "pitch": 1.45, "delay_ticks": 2, "probability": 1.0, "weight": 1 }
+  ]
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `category` | `players hostile ambient master weather blocks neutral voice` |
+| `files` | Vanilla sound ids, or your own `.ogg` files in `assets/<pack>/sounds/`. Entries in `sounds.json` are generated for you. |
+| `delay_ticks` | Start the layer later. |
+| `probability` | Chance that the layer plays. |
+| `weight` | Picks between files. |
+| `loop` | Loops on the entity until stopped with `stop_sfx`. |
+
+Play it with the `play_sfx` node, or from an effect's `sound` layer. Custom `.ogg` files should be **mono**: Minecraft plays stereo files without position.
+
+In the Studio **VFX & SFX** tab you can edit layers on a timeline and preview them live in the world.

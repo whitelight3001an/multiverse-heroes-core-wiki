@@ -1,0 +1,95 @@
+# Commands and Settings
+
+Back to [Home](README.md)
+
+## Commands
+
+Commands marked **op** need operator rights. In singleplayer the world owner is an operator.
+
+### Packs
+
+| Command | What it does | |
+|---|---|---|
+| `/mvhc reload [heroes\|items\|animations\|models\|fx\|sfx\|sounds\|textures\|lang]` | Reloads every pack, or only one part | op |
+| `/mvhc issues` | Lists every load problem with the file and the reason | op |
+| `/mvhc list` | Lists the loaded packs and heroes | |
+| `/mvhc docs` | Writes node, condition and field docs into `mvhc/_docs/` | |
+| `/mvhc pack info <pack>` | Shows a pack's seal state, author, license and origin | |
+| `/mvhc pack verify <pack>` | Re-checks a sealed pack's files and signature | op |
+
+### Heroes
+
+| Command | What it does | |
+|---|---|---|
+| `/mvhc hero <id>` / `/mvhc hero clear` | Become a hero, or stop being one | |
+| `/mvhc hero query <player>` | Shows a player's hero | |
+| `/mvhc give <player> <id>\|clear` | Sets another player's hero | op |
+| `/mvhc form <player> <form\|auto>` | Forces a form, or goes back to automatic forms | op |
+| `/mvhc mob <targets> <id>\|clear` | Gives a hero to mobs | op |
+| `/mvhc xp <amount>` | Gives hero XP | op |
+| `/mvhc bar <player> <bar> get\|set <n>\|add <n>` | Reads or changes a bar | op |
+| `/mvhc var <player> <var> get\|set <n>\|add <n>` | Reads or changes a variable | op |
+| `/mvhc ability lock\|unlock <player> <move>` | Locks a move. The lock is saved; a locked active move switches off. | op |
+| `/mvhc status <targets> <status> <seconds> [level]` | Applies a status | op |
+| `/mvhc status <targets> clear [status]` | Clears statuses | op |
+| `/mvhc passive list` / `/mvhc passive <name> on\|off` | Switches your own passives on or off | |
+
+### Items
+
+| Command | What it does | |
+|---|---|---|
+| `/mvhc item list` | Lists pack items | |
+| `/mvhc item give <player> <pack:item> [count]` | Gives a pack item | op |
+
+### Config
+
+| Command | What it does | |
+|---|---|---|
+| `/mvhc config get [key]` | Shows a setting | op |
+| `/mvhc config set <key> <value>` | Changes a setting | op |
+| `/mvhc config reload` | Reloads `config.json` | op |
+
+## Server config (`.minecraft/mvhc/config.json`)
+
+```json
+{ "pvp_damage": 1, "move_damage_cap": 0, "status_duration": 1, "particle_range": 96, "free_select": true, "allow_commands": true, "gore": true }
+```
+
+| Key | Range | Meaning |
+|---|---|---|
+| `pvp_damage` | 0–10 | Multiplier for damage from hero players to players |
+| `move_damage_cap` | 0–10000 | Highest damage one move hit can deal; 0 means no cap |
+| `status_duration` | 0–10 | Multiplier for status durations |
+| `particle_range` | 8–512 | How far status particles are sent |
+| `free_select` | true/false | When false, only operators can assign heroes |
+| `allow_commands` | true/false | When false, the `command` node is skipped |
+| `gore` | true/false | When false, dismemberment effects are off on the server |
+
+If the file is missing, it is written with the defaults. If it is broken, the file is left untouched, the defaults are used, and operators get a warning when they join. A single bad key falls back to its own default only.
+
+## Client settings
+
+Open them from the **Settings** button on the Hero select screen. They are saved per player:
+
+| Setting | Values |
+|---|---|
+| Gore | `full`, `low` or `off` |
+| Combat marks | on/off (wounds, cuts, scorch marks) |
+| Screen effects | 0–100% |
+| Screen shake | 0–100% |
+| Particles | 0–100% |
+| Sound effects | 0–100% |
+| HUD scale | 0.5–2.0 |
+
+## Keys
+
+| Key | Action |
+|---|---|
+| R F C X V | Powers 1–5 |
+| B | Power list |
+| [ | Switch power set |
+| ] | Skill tree |
+| \ | Hero select |
+| F8 | MVHC Studio |
+
+Change them in Options → Controls.

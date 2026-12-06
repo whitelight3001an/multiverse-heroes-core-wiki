@@ -1,0 +1,53 @@
+# Field Reference
+
+Compact list of every heropack field, generated from the mod. Back to [Home](README.md)
+
+
+## pack.json
+
+- `format`: 4 (older formats still load)
+- `version`: "1.2.0"
+- `requires`: [{"pack": "other_pack", "min_version": "1.0"}] a pack whose needs are missing is not loaded
+- `mvhc_min`: "1.0.0" lowest core version
+- `damage_types`: [{"id", "name", "parent", "color"}] at most 32; custom damage types (built-in: `physical` `slash` `fire` `ice` `electric` `energy` `explosion` `poison` `sonic` `psychic` `magic`)
+- `creative_tabs`: [{"id", "name", "icon_item", "icon_texture", "order"}] custom creative inventory tabs for pack items
+- `items/<id>.json`: custom wearable armor, weapons, gadgets, icons, creative_tabs, and use_graph/equip_graph/attack_graph
+- `sfx/<id>.json`: custom layered sound events with volume/pitch variance, loop and .ogg files
+
+## Hero
+
+- `stats`: {"health", "armor", "damage", "no_fall_damage", "resist": {"fire": 0.5}, "weak": {"sonic": 1.5}}
+- `bars`: [{"id", "name", "max", "color", "regen", "delay", "start", "show"}] at most 8; regen per second, delay in seconds after spending
+- `vars`: [{"id", "default", "min", "max", "persistent", "sync"}] at most 32
+- `grant`: {"when": {"test":"marked_item","mark":"storm_suit"}, "priority": 0, "override": false} gives the hero while the condition holds and takes it back when it stops; a vanilla item gets a mark with `/give @s iron_chestplate[custom_data={mvhc:"storm_suit"}]`; a hero the player picked by hand is kept unless `override`
+- `hud`: [{"type": "var|active|text|icon", "var", "ability", "text", "texture", "name", "color", "max", "style": "bar|number|pips", "when"}] at most 8; drawn under the hero bars; a var needs "sync": true
+- `tags`: ["tech"] a tech hero loses its moves under emp
+- `passives`: [{"id", "name", "description", "graph"}] at most 16; toggleable per player (`on_activate`, `on_deactivate`, `on_tick`, `on_hit`, `on_hurt`)
+
+## Forms
+
+- `forms`: [{"id", "name", "when", "priority", "appearance", "scale", "stats", "animations", "transition"}] at most 16; the highest priority form whose `when` holds is shown, a form without `when` only comes from `set_form` or `/mvhc form`
+- `transition`: {"ticks", "ease", "swap", "animation"} ease: `linear` `in` `out` `in_out` `overshoot` `hold`; the hero default is `form_transition`
+- `appearance.body`: {"bend", "face", "hair", "cape"} true/false or an object; a form changes single keys
+  - `bend`: {"arms", "legs", "torso"}; `face`: {"layout": "calm|default|{...}", "expression", "look"}; `hair`: {"file": "pack:heads/x.json", "hide_with_helmet"}; `cape`: {"texture", "width", "length"}
+  - expressions: `neutral` `determined` `angry` `effort` `pain` `surprised` `smile` `blow` `sad` `fury` `roar` `clench` `breath` `tired`
+- model: `groups` [{"name", "parent", "pivot", "rot"}], cube `group`, `faces` {"north": {"uv": [u0,v0,u1,v1], "rotation"}}
+- animation channels: `head` `body` `right_arm` `left_arm` `right_leg` `left_leg` `torso` `root` and model group names; key fields `rot` `pos` `scale` `bend`
+
+## Move
+
+- `mode`: `press` `toggle` `hold`
+- `input`: `key` `attack` `use` `jump` `sneak` (key = the power keys)
+- `cost`: {"bar": "energy", "amount": 20}
+- `requires`: a condition
+- `while_active`: {"modifiers": [{"attribute", "amount", "operation"}], "immune": [], "slow_fall", "walk_on_fluids", "invisible", "glowing", "glide", "wall_climb", "hover", "flight": {"speed", "sprint", "start"}, "drain": {"bar", "per_second"}}
+
+### while_active
+
+- attribute: `speed` `jump` `damage` `attack_speed` `armor` `toughness` `health` `scale` `gravity` `step` `reach` `block_reach` `knockback_resistance` `safe_fall` `swim_speed` `oxygen` `mining_speed`
+- operation: `add` `multiply_base` `multiply_total`
+- immune: `fire` `fall` `drowning` `explosion` `freezing` `lightning` `projectile`
+- flags: `slow_fall` `walk_on_fluids` `invisible` `glowing` `glide` `wall_climb` `hover`
+- flight: `true` or {"speed": 0.01–0.5, "sprint": 1–6.0, "start": true} lets the player fly while the move is on; sprint multiplies flying speed
+
+A toggle or hold move switches off by itself when its bar runs dry, its requires turns false, the player dies or respawns, the hero changes or a suit is worn; every modifier is removed.

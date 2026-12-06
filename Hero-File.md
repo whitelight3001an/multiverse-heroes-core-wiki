@@ -1,0 +1,172 @@
+# Hero File
+
+Back to [Home](README.md)
+
+Each hero is one file: `heroes/<hero_id>.json`. Every field is optional except the ones a hero needs to be useful: a name and at least one move. Fields the core does not know are kept as they are when the Studio saves.
+
+## Overview
+
+```json
+{
+  "name": "my_heroes.hero.ember_knight",
+  "description": "my_heroes.hero.ember_knight.description",
+  "color": "FF7A2E",
+  "tags": [],
+  "appearance": { },
+  "stats": { },
+  "animations": { },
+  "forms": [ ],
+  "bars": [ ],
+  "vars": [ ],
+  "powers": [ ],
+  "skills": [ ],
+  "passive": { "nodes": [], "links": [] },
+  "passives": [ ],
+  "functions": [ ],
+  "grant": { },
+  "hud": [ ]
+}
+```
+
+`name` and `description` can be plain text or translation keys from `assets/<pack>/lang/*.json`. `color` is a hex color. It is used for the HUD panel, Studio accents and the health bar.
+
+## Appearance
+
+```json
+"appearance": {
+  "mode": "skin",
+  "texture": "my_heroes:textures/ember_knight.png",
+  "slim": false,
+  "hide": ["head"],
+  "models": ["ember_helmet_model"],
+  "body": { "bend": true, "face": false, "hair": false, "cape": false }
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `mode` | `player` keeps the player's own skin. `skin` uses a 64×64 texture. `model` uses the texture plus extra cube models. |
+| `texture` | Skin texture path. |
+| `slim` | Slim (3 px) arms. |
+| `hide` | Vanilla body parts to hide: `head`, `body`, `right_arm`, `left_arm`, `right_leg`, `left_leg`. |
+| `models` | Extra cube models from `models/`. See [Forms, Animations and Models](Forms-Animations-Models.md). |
+| `body` | Body systems: bending limbs, animated face, hair parts, cloth cape. See [Forms, Animations and Models](Forms-Animations-Models.md#body-systems). |
+
+## Stats
+
+Stats change the player directly, with no potions:
+
+```json
+"stats": {
+  "health": 10, "armor": 4, "toughness": 2, "damage": 3,
+  "walk_speed": 0, "sprint_speed": 40, "jump": 30, "scale": 0,
+  "knockback_resistance": 20, "step": 0, "reach": 0, "safe_fall": 12,
+  "no_fall_damage": false,
+  "resist": { "fire": 0.5 },
+  "weak": { "ice": 1.5 }
+}
+```
+
+- `health`, `armor`, `toughness`, `damage`, `step`, `reach` and `safe_fall` are added to the vanilla value. `health: 10` means 5 extra hearts.
+- `walk_speed`, `sprint_speed`, `jump`, `scale` and `knockback_resistance` are percentages. `sprint_speed` only applies while sprinting, so normal walking stays at vanilla speed.
+- `resist` and `weak` change damage per damage type. See [Combat and Status Effects](Combat-and-Status.md).
+
+## Bars
+
+Custom resources such as Chi, Energy or Heat. A hero can have up to 8.
+
+```json
+"bars": [ { "id": "chi", "name": "Chi", "max": 100, "color": "67CAFF", "regen": 8, "delay": 1.5, "start": 60, "show": true } ]
+```
+
+- `regen`: amount refilled per second. It can be negative, so the bar drains over time.
+- `delay`: seconds to wait after spending before refilling starts.
+- `start`: the value when the hero is first activated.
+- `show`: draw the bar in the hero panel.
+
+Values are saved per player and per hero. Moves spend from bars with `cost`, `spend` or `drain`. If a cost is too high, the bar flashes red; no chat message appears.
+
+## Variables
+
+```json
+"vars": [ { "id": "charge", "default": 0, "min": 0, "max": 3, "persistent": true, "sync": true } ]
+```
+
+You can have up to 32. A `persistent` variable is saved with the player. A non-persistent one resets every time the hero is activated. A `sync` variable is sent to the client, so the HUD can show it. Graphs read and write variables with `set_var`, `add_var`, `get_var` or `=var.charge` expressions.
+
+## Powers
+
+A hero has one or more **power sets**, and each set has moves:
+
+```json
+"powers": [
+  { "id": "main", "name": "Storm", "abilities": [ { "id": "palm_strike", "name": "Palm Strike", "icon": "fist", "cooldown": 20, "graph": { } } ] }
+]
+```
+
+The player switches sets with **[**. Up to 11 key moves fit in a set. The same move id can appear in several sets, but not twice in one set. Move fields are described in [Moves and Graphs](Moves-and-Graphs.md).
+
+`icon` is a built-in power icon: `armor beam blade blast bolt burst clap claw climb cloud core crystal cube dash disc drop eye fist flame frost gear guard hammer hand heal impact jaws jump lock mind missile omni radar ring roar sand shield snare spikes star stealth swap swirl target tentacle throw vine wave web wing`. You can also give a texture from your pack.
+
+## Skills
+
+```json
+"skills": [
+  { "id": "iron_body", "name": "Iron Body", "description": "+3 hearts", "x": 0, "y": 1, "cost": 1, "level": 1, "requires": [], "bonus": { "health": 6 } },
+  { "id": "swift_feet", "name": "Swift Feet", "description": "Faster sprint", "x": 1, "y": 0, "cost": 1, "level": 2, "requires": ["iron_body"], "bonus": { "sprint_speed": 30 } }
+]
+```
+
+- `x` and `y` set the position in the skill tree grid.
+- `level` is the hero level needed.
+- `cost` is the skill points needed.
+- `requires` lists skills that must be unlocked first.
+- `bonus` adds stats.
+
+A move with `"requires_skill": "<skill id>"` stays locked until that skill is bought. Hero level is `floor(sqrt(xp / 25))`, up to 50, with one point per level.
+
+## Passives
+
+`passive` is one graph that always runs. Events: `on_activate`, `on_deactivate`, `on_tick`, `on_hit` and `on_hurt`.
+
+`passives` is a list of up to 16 **toggleable** passives. Each player can turn them on or off with `/mvhc passive <name> on|off`. A disabled passive's graph never runs. Turning one off runs `on_deactivate` once, and turning it on runs `on_activate` once.
+
+```json
+"passives": [ { "id": "cold_aura", "name": "Cold Aura", "description": "Slows nearby enemies", "graph": { "nodes": [ { "id": "t", "type": "on_tick", "params": { "every": 40 } } ], "links": [] } } ]
+```
+
+## Functions
+
+Graphs you can reuse inside one hero. A function starts with `on_call`, ends with `return`, and is run from any graph with the `call` node (inputs `a`, `b`, `c` and `target`, output `result`).
+
+```json
+"functions": [ { "id": "solar_charge", "params": [], "graph": { "format": 3, "nodes": [ ], "links": [ ] } } ]
+```
+
+## Grant
+
+Gives the hero automatically while a condition holds, and takes it away when the condition stops:
+
+```json
+"grant": { "when": { "test": "marked_item", "mark": "storm_suit" }, "priority": 0, "override": false }
+```
+
+A vanilla item gets a mark with `/give @s iron_chestplate[custom_data={mvhc:"storm_suit"}]`. A hero the player picked by hand is kept unless `override` is true. For full pack armor, see [Items and Armor](Items-and-Armor.md).
+
+## HUD entries
+
+Up to 8 extra rows under the hero bars:
+
+```json
+"hud": [ { "type": "var", "var": "charge", "name": "Charge", "color": "FFD040", "max": 3, "style": "pips" } ]
+```
+
+- `type`: `var`, `active`, `text` or `icon`.
+- `style`: `bar`, `number` or `pips`.
+- `when`: optional condition.
+
+A `var` entry needs a variable with `"sync": true`.
+
+## Tags
+
+`"tags": ["tech"]` marks a technological hero. Tech heroes lose their moves under the `emp` status.

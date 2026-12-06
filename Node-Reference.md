@@ -1,0 +1,302 @@
+# Node Reference
+
+Every node the graph editor offers, generated from the mod itself (`/mvhc docs` writes the same list into `.minecraft/mvhc/_docs/`). Back to [Home](README.md) · [Moves and Graphs](Moves-and-Graphs.md)
+
+
+Listed from `Graphs.TYPES` by `/mvhc docs`. A move graph runs at most 256 steps per trigger.
+
+## event
+
+| node | name | outputs | parameters | data outputs |
+|---|---|---|---|---|
+| `on_use` | Key pressed: Runs when the move's key is pressed | out | - | - |
+| `on_release` | Key released: Runs when the move's key is let go | out | - | - |
+| `on_tick` | Every N ticks: Runs again and again, every N ticks (20 ticks = 1 second) | out | `every` (number 1…1200, 20) | - |
+| `on_hit` | I hit something: Runs when you hit something; the hit thing becomes the target | out | - | `target` (entity), `amount` (number), `damage_type` (text) |
+| `on_hurt` | I got hurt: Runs when you take damage; the attacker becomes the target | out | - | `source` (entity), `amount` (number), `damage_type` (text) |
+| `on_activate` | Hero activated: Runs once when the hero is put on | out | - | - |
+| `on_deactivate` | Hero removed: Runs once when the hero is taken off | out | - | - |
+| `on_start` | Move switched on: Runs when a toggle or hold move switches on | out | - | - |
+| `on_stop` | Move switched off: Runs when a toggle or hold move switches off | out | - | - |
+| `on_attack` | Before I hit: Runs just before your hit lands; can cancel it or change the damage | out | - | `target` (entity), `amount` (number), `damage_type` (text) |
+| `on_before_hurt` | Before I get hurt: Runs just before you take damage; can cancel it or change the damage | out | - | `source` (entity), `amount` (number), `damage_type` (text) |
+| `on_kill` | I killed something: Runs when you kill a creature; it becomes the target | out | - | `target` (entity) |
+| `on_death` | I died: Runs when you die | out | - | `source` (entity), `damage_type` (text) |
+| `on_respawn` | I respawned: Runs after you respawn | out | - | - |
+| `on_jump` | I jumped: Runs when you jump from the ground | out | - | - |
+| `on_land` | I landed: Runs when you land after a fall; gives the fall height | out | - | `fall_distance` (number) |
+| `on_block_break` | I broke a block: Runs before you break a block; can cancel it | out | - | `point` (point), `block` (text) |
+| `on_bar_empty` | Bar ran out: Runs when a bar reaches zero; leave the bar empty for any bar | out | `bar` (text) | `bar` (text) |
+| `on_level_up` | Hero levelled up: Runs when the hero reaches a new level | out | - | `level` (number) |
+| `on_call` | Function start: Start of a function; gives the values the call passed in | out | - | `a` (any), `b` (any), `c` (any), `target` (entity) |
+| `on_item_use` | Item used: Runs when a heropack item is right-clicked | out | `item` (text) | `item` (text), `count` (number) |
+| `on_item_attack` | Item attacked: Runs when hitting an entity with a heropack item | out | `item` (text) | `item` (text), `target` (entity), `count` (number) |
+| `on_equip` | Armor equipped: Runs when a heropack armor piece is put on | out | `item` (text) | `item` (text), `slot` (text) |
+| `on_unequip` | Armor unequipped: Runs when a heropack armor piece is removed | out | `item` (text) | `item` (text), `slot` (text) |
+| `on_form_change` | Form changed: Runs when the hero switches form | out | - | `from` (text), `to` (text) |
+| `on_custom_event` | Custom event: Runs when a matching custom event is emitted | out | `event` (text) | `event_name` (text), `payload` (any) |
+
+## flow
+
+| node | name | outputs | parameters | data outputs |
+|---|---|---|---|---|
+| `delay` | Wait: Waits some ticks, then continues. The rest of the graph does not stop | out | `ticks` (number 1…600, 10)* | - |
+| `branch` | If: Checks a condition and continues on yes or no | yes, no | `test` (choice on_ground/in_air/sneaking/sprinting/in_water/flying/health_below/health_above/hit_something/level_at_least/empty_hand/chance/night/raining, on_ground), `value` (number 0…1000, 0)*, `condition_pin` (bool, false)*, `condition` (condition, optional, replaces test) | - |
+| `repeat` | Repeat: Runs 'each' several times with a gap, then 'done' | each, done | `count` (number 1…64, 3)*, `interval` (number 0…200, 5)* | - |
+| `cooldown` | Set cooldown: Puts this move on cooldown for some ticks | out | `ticks` (number 0…12000, 40)* | - |
+| `spend` | Spend from bar: Takes an amount from a bar; goes to 'not enough' if the bar is too low | out, fail | `bar` (text), `amount` (number 0…100000, 10)* | - |
+| `gain` | Fill bar: Adds an amount to a bar | out | `bar` (text), `amount` (number -100000…100000, 10)* | - |
+| `sequence` | In order: Runs outputs 1, 2, 3 and 4 one after another | 1, 2, 3, 4 | - | - |
+| `switch` | Switch: Goes to the output whose text equals the value, else default | c1, c2, c3, c4, default | `value` (any)*, `c1` (text), `c2` (text), `c3` (text), `c4` (text) | - |
+| `while` | While: Runs each again and again while the condition is true, at most max times | each, done | `condition` (bool, false)*, `max` (number 1…256, 16)* | - |
+| `for_each_target` | For each target: Runs each once for every entity in the list; inside it that entity is the target | each, done | `list` (list, targets)* | `target` (entity), `index` (number) |
+| `wait_until` | Wait until: Waits until the condition is true, or goes to timeout | out, timeout | `condition` (bool, false)*, `timeout` (number 1…1200, 100)* | - |
+| `once` | Only once: Lets the flow through only the first time in this run | out | - | - |
+| `stop` | Stop: Ends this branch | - | - | - |
+| `call` | Call function: Runs one of the hero's functions and gives back its result | out | `function` (text), `a` (any)*, `b` (any)*, `c` (any)*, `target` (target, target)* | `result` (any) |
+| `return` | Return: Ends the function and gives back the value | - | `value` (any)* | - |
+| `cancel_event` | Cancel event: Stops the event from happening (only after events that allow it) | out | - | - |
+| `set_event_value` | Change event value: Changes a value of the event, such as the damage amount | out | `key` (choice amount, amount), `value` (number 0…1000000, 0)* | - |
+| `script` | Run script: Run up to 16 lines: set var.name or local.name, or fail if an expression is true. | out, fail | `source` (text) | - |
+| `emit_event` | Emit custom event: Fires a named custom event with payload | out | `event` (text), `payload` (any)*, `scope` (choice self/targets, self) | - |
+
+## combat
+
+| node | name | outputs | parameters | data outputs |
+|---|---|---|---|---|
+| `melee` | Punch: Punches what is in front of you; they become the targets | out | `reach` (number 0.5…16, 3)*, `radius` (number 0.3…8, 1.4)*, `damage` (number 0…200, 6)*, `knockback` (number 0…8, 0.6)*, `damage_type` (text) | `targets` (list), `point` (point) |
+| `slam` | Ground slam: Hits everything around a point and lifts it | out | `reach` (number 0…16, 0)*, `radius` (number 0.5…24, 4)*, `damage` (number 0…200, 8)*, `knockback` (number 0…8, 1)*, `lift` (number 0…4, 0.5)*, `damage_type` (text) | `targets` (list), `point` (point) |
+| `sweep` | Sweep: Hits everything in an arc in front of you | out | `reach` (number 0.5…24, 4)*, `arc` (number 10…360, 120)*, `damage` (number 0…200, 5)*, `knockback` (number 0…8, 0.8)*, `damage_type` (text) | `targets` (list), `point` (point) |
+| `beam` | Beam: Fires a straight beam that hurts what it touches | out | `range` (number 1…96, 24)*, `thickness` (number 0.1…4, 0.6)*, `damage` (number 0…200, 6)*, `pull` (number 0…4, 0)*, `particle` (particle, minecraft:end_rod), `pierce_blocks` (bool, false)*, `damage_type` (text) | `targets` (list), `point` (point) |
+| `cone` | Cone blast: Hurts everything in a cone in front of you | out | `range` (number 1…48, 8)*, `arc` (number 5…180, 60)*, `damage` (number 0…200, 4)*, `knockback` (number 0…8, 0.5)*, `damage_type` (text) | `targets` (list), `point` (point) |
+| `projectile` | Projectile: Shoots a projectile; 'hit' runs where it lands | out, hit | `speed` (number 0.1…6, 1.6)*, `gravity` (number 0…0.3, 0.03)*, `radius` (number 0.1…3, 0.4)*, `life` (number 5…400, 60)*, `damage` (number 0…200, 6)*, `particle` (particle, minecraft:flame), `damage_type` (text) | `targets` (list), `point` (point) |
+| `explosion` | Explosion: Makes an explosion at the point or at you | out | `at` (choice point/self, point), `power` (number 0.5…8, 2)*, `fire` (bool, false)*, `break_blocks` (bool, false)* | - |
+| `lightning` | Lightning: Calls down lightning | out | `at` (choice point/self/targets, point) | - |
+| `ignite` | Set on fire: Sets the targets on fire | out | `seconds` (number 1…60, 4)* | - |
+| `effect` | Potion effect: Gives a potion effect to you or the targets | out | `on` (choice self/targets, self), `effect` (effect, minecraft:slowness), `seconds` (number 1…600, 5)*, `level` (number 1…10, 1)* | - |
+| `launch_targets` | Launch targets: Throws the targets up and away from you | out | `up` (number -4…4, 0.8)*, `away` (number -4…4, 0.4)* | - |
+| `status` | Apply status: Gives a status such as stun to you or the targets | out | `on` (choice targets/self, targets), `status` (choice stun/stagger/blind/cripple/vulnerable/bleed/freeze/emp/root/heal_block/silence, stun), `seconds` (number 0.5…30, 3)*, `level` (number 1…5, 1)* | - |
+| `summon` | Summon: Spawns creatures at the point or at you | out | `entity` (entity, minecraft:wolf), `count` (number 1…8, 1)*, `at` (choice point/self, point) | `entity` (entity) |
+
+## move
+
+| node | name | outputs | parameters | data outputs |
+|---|---|---|---|---|
+| `dash` | Dash: Pushes you fast where you look | out | `speed` (number 0.1…6, 1.6)*, `up` (number -2…3, 0.1)* | - |
+| `leap` | Leap: Jumps you forward and up | out | `power` (number 0.1…6, 1.2)*, `up` (number 0…4, 0.8)* | - |
+| `flight` | Flight: Turns flying on or off | out | `mode` (choice toggle/on/off, toggle), `speed` (number 0.02…0.5, 0.08)* | - |
+| `teleport` | Teleport: Teleports you to where you look | out | `range` (number 1…96, 16)* | - |
+| `pull_self` | Pull to point: Pulls you towards where you look | out | `range` (number 1…96, 32)*, `speed` (number 0.1…6, 1.8)* | - |
+
+## self
+
+| node | name | outputs | parameters | data outputs |
+|---|---|---|---|---|
+| `heal` | Heal: Heals you | out | `amount` (number 0.5…200, 4)*, `entity` (target, self)* | - |
+| `feed` | Feed: Fills your hunger | out | `food` (number 1…20, 4)* | - |
+| `xp` | Give hero XP: Gives hero XP | out | `amount` (number 1…1000, 5)* | - |
+| `native` | Built-in move: Runs a move written in Java by a mod | out | `action` (text) | - |
+| `command` | Run command: Runs a server command. Needs permission on servers | out | `command` (text) | - |
+| `get_food` | Food level: Read the selected player's food level from zero to twenty. | pure | `entity` (target, self)* | `value` (number) |
+| `get_saturation` | Saturation: Read the selected player's food saturation. | pure | `entity` (target, self)* | `value` (number) |
+| `get_xp_level` | Experience level: Read the player's vanilla experience level, not hero mastery. | pure | `entity` (target, self)* | `value` (number) |
+| `set_food` | Set food level: Set food points and clamp saturation to the new food level. | out | `entity` (target, self)*, `food` (number 0…20, 20)* | - |
+| `give_xp` | Give experience: Give vanilla experience points to the selected player. | out | `entity` (target, self)*, `amount` (number 0…1000, 5)* | - |
+| `has_item_in_hand` | Holding item?: Check the chosen hand for the exact registered item. | pure | `entity` (target, self)*, `item` (text, minecraft:stick), `hand` (choice main/offhand/either, main) | `value` (bool) |
+| `give_pack_item` | Give pack item: Gives a custom heropack item to the player | out | `entity` (target, self)*, `item` (text), `count` (number 1…64, 1)* | - |
+| `give_item` | Give item: Gives any vanilla or modded item by id | out | `entity` (target, self)*, `item` (text, minecraft:apple), `count` (number 1…64, 1)* | - |
+| `take_item` | Take item: Removes matching items from inventory | out | `entity` (target, self)*, `item` (text), `count` (number 1…64, 1)* | `removed` (number) |
+| `equip_item` | Equip item: Equips a pack or vanilla item into a slot | out | `entity` (target, self)*, `item` (text), `slot` (choice head/chest/legs/feet/main/off, head) | - |
+| `damage_item` | Damage item: Damages durability of an item in a slot | out | `entity` (target, self)*, `slot` (choice main/off/head/chest/legs/feet, main), `amount` (number 1…1000, 1)* | - |
+| `get_item_in_slot` | Item in slot: Reads item id or pack item ref in a slot | pure | `entity` (target, self)*, `slot` (choice main/off/head/chest/legs/feet, main) | `value` (text) |
+| `get_item_count` | Item count: Counts matching items in entity inventory | pure | `entity` (target, self)*, `item` (text) | `value` (number) |
+
+## show
+
+| node | name | outputs | parameters | data outputs |
+|---|---|---|---|---|
+| `animation` | Play animation: Plays one of the hero's animations | out | `animation` (animation), `entity` (target, self)* | - |
+| `sound` | Play sound: Plays a sound | out | `sound` (sound, minecraft:entity.player.attack.strong), `volume` (number 0…4, 1)*, `pitch` (number 0.5…2, 1)* | - |
+| `particles` | Particles: Shows particles | out | `particle` (particle, minecraft:crit), `at` (choice self/eyes/feet/point/targets, self), `count` (number 1…400, 12)*, `spread` (number 0…8, 0.4)*, `speed` (number 0…2, 0.05)* | - |
+| `message` | Action bar text: Shows a short text on the action bar | out | `text` (text)*, `entity` (target, self)* | - |
+| `shake` | Screen shake: Shakes the screen of players nearby | out | `strength` (number 0…3, 0.5)*, `radius` (number 1…64, 12)* | - |
+| `play_sound` | Play sound at point: Play a positional sound at the nearby input point. | out | `at` (point, point)*, `sound` (sound, minecraft:entity.player.attack.strong), `volume` (number 0…4, 1)*, `pitch` (number 0.5…2, 1)* | - |
+| `particle_burst` | Particle burst: Emit up to 256 particles at a nearby point with the selected spread and speed. | out | `particle` (particle, minecraft:crit), `count` (number 0…256, 24)*, `at` (point, point)*, `spread` (number 0…8, 0.4)*, `speed` (number 0…2, 0.05)* | - |
+| `particle_line` | Particle line: Distribute up to 256 particles along a line between two nearby points. | out | `particle` (particle, minecraft:crit), `count` (number 0…256, 24)*, `from` (point, eyes)*, `to` (point, point)* | - |
+| `particle_ring` | Particle ring: Draw a ring of particles around the selected axis. | out | `particle` (particle, minecraft:crit), `count` (number 0…256, 24)*, `at` (point, point)*, `radius` (number 0…64, 2)*, `axis` (choice y/x/z, y) | - |
+| `particle_sphere` | Particle sphere: Spread particles across the surface of a sphere around the point. | out | `particle` (particle, minecraft:crit), `count` (number 0…256, 24)*, `at` (point, point)*, `radius` (number 0…64, 2)* | - |
+| `play_fx` | Play pack effect: Play an effect from the pack at a point. | out | `fx` (text), `at` (point, self)*, `target` (point, point)*, `scale` (number 0.05…8, 1)*, `color` (text)* | - |
+| `play_sfx` | Play custom SFX: Plays a pack sfx/*.json multi-layer sound event | out | `sfx` (text), `at` (point, self)*, `volume` (number 0…4, 1)*, `pitch` (number 0.25…4, 1)* | - |
+| `stop_sfx` | Stop custom SFX: Stops a looping custom SFX sound | out | `sfx` (text), `entity` (target, self)* | - |
+| `show_title` | Show title / text: Shows text in actionbar, chat, title, or subtitle | out | `entity` (target, self)*, `mode` (choice actionbar/chat/title/subtitle, actionbar), `text` (text)*, `fade_in` (number 0…200, 10)*, `stay` (number 1…600, 40)*, `fade_out` (number 0…200, 10)* | - |
+
+## logic
+
+| node | name | outputs | parameters | data outputs |
+|---|---|---|---|---|
+| `and` | And: True when both are true | pure | `a` (bool, false)*, `b` (bool, false)* | `value` (bool) |
+| `or` | Or: True when at least one is true | pure | `a` (bool, false)*, `b` (bool, false)* | `value` (bool) |
+| `not` | Not: Turns true into false and false into true | pure | `value` (bool, false)* | `value` (bool) |
+| `xor` | Exclusive OR: True if exactly one input is true. | pure | `a` (bool, false)*, `b` (bool, false)* | `value` (bool) |
+| `equals` | Equal values: Compare two values, including numeric text, points and ordered lists. | pure | `a` (any)*, `b` (any)* | `value` (bool) |
+| `select` | Select value: When the condition is true return A; otherwise return B. | pure | `when` (bool, false)*, `a` (any)*, `b` (any)* | `value` (any) |
+| `is_null` | Missing or empty: True for a missing value, empty text or empty list, but not for zero or false. | pure | `value` (any)* | `value` (bool) |
+| `exists` | Entity exists: True if the entity is present and alive. | pure | `entity` (target, target)* | `value` (bool) |
+| `condition` | Test JSON condition: Evaluate a heropack condition using the actor and current targets; no condition means true. | pure | - | `value` (bool) |
+
+## math
+
+| node | name | outputs | parameters | data outputs |
+|---|---|---|---|---|
+| `number` | Number: A fixed number | pure | `value` (number -1000000000…1000000000, 0)* | `value` (number) |
+| `add` | Add: a + b | pure | `a` (number -1000000000…1000000000, 0)*, `b` (number -1000000000…1000000000, 0)* | `value` (number) |
+| `subtract` | Subtract: a - b | pure | `a` (number -1000000000…1000000000, 0)*, `b` (number -1000000000…1000000000, 0)* | `value` (number) |
+| `multiply` | Multiply: a × b | pure | `a` (number -1000000000…1000000000, 0)*, `b` (number -1000000000…1000000000, 0)* | `value` (number) |
+| `divide` | Divide: a ÷ b (0 when b is 0) | pure | `a` (number -1000000000…1000000000, 0)*, `b` (number -1000000000…1000000000, 0)* | `value` (number) |
+| `random` | Random number: A random number from min to max | pure | `min` (number -1000000000…1000000000, 0)*, `max` (number -1000000000…1000000000, 1)*, `whole` (bool, false)* | `value` (number) |
+| `clamp` | Limit: Keeps the value between min and max | pure | `value` (number -1000000000…1000000000, 0)*, `min` (number -1000000000…1000000000, 0)*, `max` (number -1000000000…1000000000, 1)* | `value` (number) |
+| `compare` | Compare: Compares two numbers | pure | `a` (number -1000000000…1000000000, 0)*, `op` (choice lt/le/gt/ge/eq/ne, lt), `b` (number -1000000000…1000000000, 0)* | `value` (bool) |
+| `min` | Minimum: Return the smaller of A and B. | pure | `a` (number -1000000000…1000000000, 0)*, `b` (number -1000000000…1000000000, 0)* | `value` (number) |
+| `max` | Maximum: Return the larger of A and B. | pure | `a` (number -1000000000…1000000000, 0)*, `b` (number -1000000000…1000000000, 0)* | `value` (number) |
+| `abs` | Absolute value: Return the distance of the number from zero. | pure | `value` (number -1000000000…1000000000, 0)* | `value` (number) |
+| `round` | Round: Round to the nearest integer; half steps round toward positive infinity. | pure | `value` (number -1000000000…1000000000, 0)* | `value` (number) |
+| `floor` | Round down: Return the greatest integer not above the input. | pure | `value` (number -1000000000…1000000000, 0)* | `value` (number) |
+| `ceil` | Round up: Return the least integer not below the input. | pure | `value` (number -1000000000…1000000000, 0)* | `value` (number) |
+| `sign` | Sign: Return −1, 0 or 1 according to the sign of the number. | pure | `value` (number -1000000000…1000000000, 0)* | `value` (number) |
+| `sqrt` | Square root: Return the square root, or zero for a negative input. | pure | `value` (number -1000000000…1000000000, 0)* | `value` (number) |
+| `modulo` | Modulo: Return the remainder with the sign of B; zero if B is zero. | pure | `a` (number -1000000000…1000000000, 0)*, `b` (number -1000000000…1000000000, 0)* | `value` (number) |
+| `power` | Power: Raise A to the power B; non-finite results give zero. | pure | `a` (number -1000000000…1000000000, 0)*, `b` (number -1000000000…1000000000, 0)* | `value` (number) |
+| `sin` | Sine (degrees): Return the sine of an angle in degrees. | pure | `degrees` (number -1000000000…1000000000, 0)* | `value` (number) |
+| `cos` | Cosine (degrees): Return the cosine of an angle in degrees. | pure | `degrees` (number -1000000000…1000000000, 0)* | `value` (number) |
+| `lerp` | Linear interpolation: At T = 0 return A, at T = 1 return B; other values follow the same line. | pure | `a` (number -1000000000…1000000000, 0)*, `b` (number -1000000000…1000000000, 1)*, `t` (number -1000000000…1000000000, 0.5)* | `value` (number) |
+| `map_range` | Map range: Map a value between two ranges; a zero-width input range returns the output start. | pure | `value` (number -1000000000…1000000000, 0)*, `from_min` (number -1000000000…1000000000, 0)*, `from_max` (number -1000000000…1000000000, 1)*, `to_min` (number -1000000000…1000000000, 0)*, `to_max` (number -1000000000…1000000000, 100)*, `clamp` (bool, true)* | `value` (number) |
+| `random_int` | Random integer: Pick a whole number between the inclusive bounds; if none fits, round the lower bound up. | pure | `min` (number -1000000000…1000000000, 0)*, `max` (number -1000000000…1000000000, 10)* | `value` (number) |
+| `point` | Make point: Build a world point from X, Y and Z coordinates. | pure | `x` (number -1000000000…1000000000, 0)*, `y` (number -1000000000…1000000000, 0)*, `z` (number -1000000000…1000000000, 0)* | `point` (point) |
+| `point_x` | X coordinate: Read the X coordinate of a point. | pure | `point` (point, point)* | `value` (number) |
+| `point_y` | Y coordinate: Read the Y coordinate of a point. | pure | `point` (point, point)* | `value` (number) |
+| `point_z` | Z coordinate: Read the Z coordinate of a point. | pure | `point` (point, point)* | `value` (number) |
+| `offset` | Offset point: Add X, Y and Z offsets to the input point. | pure | `point` (point, point)*, `x` (number -1000000000…1000000000, 0)*, `y` (number -1000000000…1000000000, 0)*, `z` (number -1000000000…1000000000, 0)* | `point` (point) |
+| `distance` | Distance: Measure the straight-line distance between two points in blocks. | pure | `a` (point, self)*, `b` (point, target)* | `value` (number) |
+| `direction` | Direction vector: Return a unit vector from start to end, or zero for coincident points. | pure | `from` (point, self)*, `to` (point, target)* | `point` (point) |
+| `midpoint` | Midpoint: Return the point halfway between A and B. | pure | `a` (point, self)*, `b` (point, target)* | `point` (point) |
+| `look_point` | Point along look: Start at the entity's eyes and move the given distance along its look direction. | pure | `entity` (target, self)*, `distance` (number 0…256, 5)* | `point` (point) |
+
+## var
+
+| node | name | outputs | parameters | data outputs |
+|---|---|---|---|---|
+| `set_var` | Set variable: Sets a variable to a value | out | `var` (text), `value` (any, 0)*, `scope` (choice hero/local/entity/world, hero), `type` (choice number/bool/text/point/entity, number), `entity` (target, self)* | - |
+| `add_var` | Add to variable: Adds an amount to a variable (negative takes away) | out | `var` (text), `amount` (number -1000000…1000000, 1)*, `scope` (choice hero/local/entity/world, hero), `entity` (target, self)* | - |
+| `get_var` | Get variable: Reads a variable | pure | `var` (text), `scope` (choice hero/local/entity/world, hero), `type` (choice number/bool/text/point/entity, number), `entity` (target, self)* | `value` (any) |
+| `context` | Context: Gives me, the target, the attacker, the point or the target list | pure | `key` (choice self/target/source/point/targets, self) | `value` (any) |
+| `event_value` | Event value: Reads a value the event gave, such as amount | pure | `key` (text, amount) | `value` (any) |
+| `list_create` | Create list: Creates a generic list from up to 4 inputs | pure | `a` (any)*, `b` (any)*, `c` (any)*, `d` (any)* | `list` (list) |
+| `list_add` | Add to list: Returns a copy of a list with an item appended | pure | `list` (list, none)*, `item` (any)* | `list` (list) |
+| `list_contains` | List contains: Checks if a list contains a value | pure | `list` (list, none)*, `item` (any)* | `value` (bool) |
+
+## entity
+
+| node | name | outputs | parameters | data outputs |
+|---|---|---|---|---|
+| `list_size` | Entity count: Count entities among the first 1024 entries. | pure | `list` (list, targets)* | `value` (number) |
+| `list_get` | Entity at index: Indices start at zero; −1 selects the last entity. Missing indices give no entity. | pure | `list` (list, targets)*, `index` (number -1024…1023, 0)* | `entity` (any) |
+| `list_first` | First entity: Return the first entity or no entity if the list is empty. | pure | `list` (list, targets)* | `entity` (any) |
+| `nearest` | Nearest entity: Select the entity closest to the reference point; ties use list order. | pure | `list` (list, targets)*, `from` (point, self)* | `entity` (entity) |
+| `farthest` | Farthest entity: Select the entity farthest from the reference point; ties use list order. | pure | `list` (list, targets)*, `from` (point, self)* | `entity` (entity) |
+| `filter_by_type` | Filter entities by type: Keep only entities of the selected group, preserving list order. | pure | `list` (list, targets)*, `filter` (choice all/players/enemies/animals, all) | `list` (list) |
+| `exclude_self` | Exclude actor: Return the list without the acting entity; do not change the source list. | pure | `list` (list, targets)* | `list` (list) |
+| `random_pick` | Random entity: Pick a random entity or no entity if the list is empty. | pure | `list` (list, targets)* | `entity` (any) |
+| `get_health` | Health: Health of an entity | pure | `entity` (target, self)* | `value` (number) |
+| `get_position` | Position: Where an entity stands | pure | `entity` (target, self)* | `value` (point) |
+| `entities_in_radius` | Entities around: Living entities within the radius of a point, nearest first | pure | `center` (point, self)*, `radius` (number 0.5…64, 4)*, `include_self` (bool, false)*, `limit` (number 1…64, 16)* | `list` (list) |
+| `set_targets` | Set targets: Makes a list the targets for the next nodes | out | `list` (list, targets)* | - |
+| `get_max_health` | Maximum health: Read the selected living entity's health limit. | pure | `entity` (target, self)* | `value` (number) |
+| `get_health_percent` | Health percentage: Read current health as a percentage of maximum health. | pure | `entity` (target, self)* | `value` (number) |
+| `get_velocity` | Velocity: Read movement in blocks per tick along each axis. | pure | `entity` (target, self)* | `value` (point) |
+| `get_eye_position` | Eye position: Read the world position of the selected entity's eyes. | pure | `entity` (target, self)* | `value` (point) |
+| `get_look` | Look direction: Read the unit vector along the selected entity's gaze. | pure | `entity` (target, self)* | `value` (point) |
+| `get_name` | Entity name: Read the selected entity's name as text. | pure | `entity` (target, self)* | `value` (text) |
+| `get_type` | Entity type: Read the registry identifier of the selected entity type. | pure | `entity` (target, self)* | `value` (text) |
+| `is_on_ground` | On ground?: Check whether the entity touches the ground. | pure | `entity` (target, self)* | `value` (bool) |
+| `is_in_water` | In water?: Check whether the entity is in water. | pure | `entity` (target, self)* | `value` (bool) |
+| `is_burning` | Burning?: Check whether the selected entity is on fire. | pure | `entity` (target, self)* | `value` (bool) |
+| `is_sneaking` | Sneaking?: Check whether the selected entity is sneaking. | pure | `entity` (target, self)* | `value` (bool) |
+| `is_sprinting` | Sprinting?: Check whether the selected entity is sprinting. | pure | `entity` (target, self)* | `value` (bool) |
+| `is_player` | Player?: Test whether the selected entity is a player. | pure | `entity` (target, self)* | `value` (bool) |
+| `is_hostile` | Hostile?: Test whether the selected entity is a hostile mob. | pure | `entity` (target, self)* | `value` (bool) |
+| `is_mob` | Mob?: Test whether the selected entity is a mob. | pure | `entity` (target, self)* | `value` (bool) |
+| `is_alive` | Alive?: Test whether the entity exists and is alive. | pure | `entity` (target, self)* | `value` (bool) |
+| `get_armor` | Armor points: Read the living entity's total armor points. | pure | `entity` (target, self)* | `value` (number) |
+| `distance_to` | Distance to entity: Measure the distance between two entities in blocks. | pure | `entity` (target, self)*, `other` (target, target)* | `value` (number) |
+| `line_of_sight` | Line of sight?: Test whether the first living entity can see the second entity. | pure | `entity` (target, self)*, `other` (target, target)* | `value` (bool) |
+| `has_status` | Has status?: Test the selected living entity for a core combat status. | pure | `entity` (target, self)*, `status` (choice stun/stagger/blind/cripple/vulnerable/bleed/freeze/emp/root/heal_block/silence, stun) | `value` (bool) |
+| `damage` | Deal damage: Damage one living entity with the configured type and server cap. | out | `entity` (target, target)*, `amount` (number 0…200, 4)*, `damage_type` (text), `credit_attacker` (bool, true)* | - |
+| `push` | Push entity: Add an impulse away from the caster, along their gaze or along a vector. | out | `entity` (target, target)*, `mode` (choice away/look/vector, away), `x` (number -8…8, 0)*, `y` (number -8…8, 0)*, `z` (number -8…8, 0)*, `power` (number -8…8, 1)*, `up` (number -8…8, 0.2)* | - |
+| `pull_to` | Pull to point: Move the selected entity toward a nearby point at the given speed. | out | `entity` (target, target)*, `to` (point, self)*, `speed` (number 0…8, 1)* | - |
+| `set_velocity` | Set velocity: Replace the entity's velocity; total speed is capped at eight blocks per tick. | out | `entity` (target, target)*, `x` (number -8…8, 0)*, `y` (number -8…8, 1)*, `z` (number -8…8, 0)* | - |
+| `launch_up` | Launch upward: Add upward velocity to the selected entity. | out | `entity` (target, target)*, `up` (number 0…8, 1)* | - |
+| `safe_teleport` | Safe teleport: Find safe footing in a loaded, collision-free space or follow the failure port. | out, fail | `entity` (target, target)*, `to` (point, point)*, `range` (number 0…64, 16)* | - |
+| `set_on_fire` | Set on fire: Set the selected entity on fire for the specified duration. | out | `entity` (target, target)*, `seconds` (number 0…60, 4)* | - |
+| `extinguish` | Extinguish: Remove fire from the selected entity. | out | `entity` (target, target)* | - |
+| `apply_status` | Apply combat status: Apply a core combat status to one living entity. | out | `entity` (target, target)*, `status` (choice stun/stagger/blind/cripple/vulnerable/bleed/freeze/emp/root/heal_block/silence, stun), `seconds` (number 0.5…30, 3)*, `level` (number 1…5, 1)* | - |
+| `remove_status` | Remove combat status: Clear the selected combat status without removing other statuses. | out | `entity` (target, target)*, `status` (choice stun/stagger/blind/cripple/vulnerable/bleed/freeze/emp/root/heal_block/silence, stun) | - |
+| `raycast_entity` | Raycast entity: Casts a ray and returns the first hit entity and point | pure | `origin` (point, eyes)*, `direction` (point, point)*, `range` (number 0.5…64, 24)*, `exclude_self` (bool, true)* | `entity` (entity), `hit_point` (point), `hit` (bool) |
+| `entities_in_cone` | Entities in cone: Finds all entities inside a 3D cone | pure | `origin` (point, eyes)*, `direction` (point, point)*, `range` (number 0.5…64, 12)*, `angle` (number 1…360, 60)*, `exclude_self` (bool, true)*, `limit` (number 1…64, 16)* | `list` (list) |
+| `entities_on_line` | Entities on line: Finds all entities along a line segment | pure | `start` (point, eyes)*, `end` (point, point)*, `radius` (number 0.1…16, 1)*, `exclude_self` (bool, true)*, `limit` (number 1…64, 16)* | `list` (list) |
+| `filter_entities` | Filter entities: Filters an entity list by type, status, or self | pure | `list` (list, targets)*, `filter_type` (choice all/players/enemies/animals/mobs, all), `entity_type` (text)*, `status` (choice any/stun/stagger/blind/cripple/vulnerable/bleed/freeze/emp/root/heal_block/silence, any), `exclude_self` (bool, false)* | `list` (list) |
+
+## hero
+
+| node | name | outputs | parameters | data outputs |
+|---|---|---|---|---|
+| `get_bar` | Bar value: How full a bar is | pure | `bar` (text) | `value` (number) |
+| `set_cooldown` | Set move cooldown: Puts a move on cooldown; empty move means this move | out | `move` (text), `ticks` (number 0…12000, 40)* | - |
+| `set_bar` | Set bar: Set a defined hero bar to an absolute value within its capacity. | out | `bar` (text), `amount` (number 0…100000, 10)* | - |
+| `get_bar_max` | Bar capacity: Read the maximum value of the named hero bar. | pure | `bar` (text) | `value` (number) |
+| `get_cooldown` | Remaining cooldown: Read remaining cooldown ticks; an empty move selects the current move. | pure | `move` (text) | `value` (number) |
+| `reset_cooldown` | Reset cooldown: Clear the move's remaining cooldown immediately. | out | `move` (text) | - |
+| `lock_moves` | Lock or unlock moves: Leave move blank to silence all moves for a duration. A named move stays locked until unlocked. | out | `move` (text), `locked` (bool, true)*, `entity` (target, self)*, `ticks` (number 1…600, 40)* | - |
+| `trigger_move` | Trigger move: Try another press move once per run using normal costs and locks; chained triggers are rejected. | out, fail | `move` (text) | - |
+| `get_level` | Hero level: Read the caster's hero mastery level. | pure | - | `value` (number) |
+| `get_hero_id` | Hero ID: Read the active heropack hero ID or empty text when inactive. | pure | `entity` (target, self)* | `value` (text) |
+| `is_hero_active` | Hero active?: Check for an active, non-dormant heropack hero. | pure | `entity` (target, self)* | `value` (bool) |
+| `set_form` | Set form: Switches the hero to a form; empty goes back to automatic forms | out | `form` (text) | - |
+| `get_form` | Current form: The id of the form the hero is in, empty for the base look | pure | - | `form` (text) |
+| `has_armor_set` | Has armor set: Checks if entity wears a hero's armor set | pure | `entity` (target, self)*, `hero` (text) | `value` (bool) |
+
+## text
+
+| node | name | outputs | parameters | data outputs |
+|---|---|---|---|---|
+| `translate` | Translate key: Look up a language key; return the key if no translation is available. | pure | `key` (text)* | `value` (text) |
+| `to_text` | Number to text: Format a number with a fixed number of decimal places. | pure | `value` (number -1000000000…1000000000, 0)*, `decimals` (number 0…6, 0)* | `value` (text) |
+| `length` | Text length: Count the UTF-16 units in the input text. | pure | `text` (text)* | `value` (number) |
+| `contains` | Contains text: Test whether the text contains the search string, optionally ignoring case. | pure | `text` (text)*, `search` (text)*, `ignore_case` (bool, false)* | `value` (bool) |
+| `uppercase` | Uppercase: Convert the text to uppercase without using a player locale. | pure | `text` (text)* | `value` (text) |
+| `replace` | Replace text: Replace all literal matches; an empty search leaves the text unchanged. | pure | `text` (text)*, `find` (text)*, `with` (text)* | `value` (text) |
+| `number_from_text` | Text to number: Read a finite number with a dot or comma decimal separator; otherwise use the fallback. | pure | `text` (text)*, `fallback` (number -1000000000…1000000000, 0)* | `value` (number) |
+| `join` | Join text: a + separator + b | pure | `a` (text)*, `b` (text)*, `separator` (text)* | `value` (text) |
+| `format` | Format text: Fills {a} {b} {c} {var:x} {bar:x} {health} {level} in the template | pure | `template` (text, {a})*, `a` (any)*, `b` (any)*, `c` (any)* | `value` (text) |
+
+## world
+
+| node | name | outputs | parameters | data outputs |
+|---|---|---|---|---|
+| `get_block` | Block at: The block id at a point | pure | `at` (point, point)* | `value` (text) |
+| `set_block` | Place block: Places a block at a point (server setting allow_world_edit) | out | `at` (point, point)*, `block` (text, minecraft:stone) | - |
+| `get_time` | Time of day: Read the dimension clock modulo 24000 ticks; zero if there is no clock. | pure | - | `value` (number) |
+| `is_day` | Daylight?: Check whether the dimension is currently bright outside. | pure | - | `value` (bool) |
+| `is_raining` | Raining?: Read the dimension's current rain state. | pure | - | `value` (bool) |
+| `get_dimension` | Dimension ID: Read the caster's dimension identifier. | pure | - | `value` (text) |
+| `get_biome` | Biome ID: Read the registered biome at a nearby loaded point. | pure | `at` (point, point)* | `value` (text) |
+| `get_light` | Light level: Read the local light level at a nearby loaded block. | pure | `at` (point, point)* | `value` (number) |
+| `raycast_block` | Raycast block: Cast along the entity's gaze and output the hit point and block ID, or follow miss. | out, miss | `entity` (target, self)*, `range` (number 0…64, 16)* | `point` (point), `block` (text) |
+| `ground_below` | Ground below: Cast down from the point to find the nearest solid surface in range. | pure | `at` (point, feet)*, `range` (number 0…64, 16)* | `point` (point) |
+| `break_block` | Break block: Break a nearby editable block, optionally dropping its items. | out | `at` (point, point)*, `drop_items` (bool, false)* | - |
+| `place_block` | Place block: Place a registered block only into a replaceable nearby space. | out | `at` (point, point)*, `block` (text, minecraft:stone) | - |
+| `spawn_entity` | Spawn vanilla entity: Spawn a summonable vanilla type at a safe point, up to eight per graph run. | out | `at` (point, point)*, `entity` (entity, minecraft:wolf), `count` (number 1…8, 1)* | `entity` (entity) |
+
+`*` marks inputs that take a data wire or an `=` expression (graph format 3). Pin types: `exec` #FFFFFF, `number` #4C8DF6, `bool` #2EC4B6, `text` #5BC85B, `entity` #F28C28, `point` #A66CFF, `list` #F2A65A, `any` #9AA0A6.
+Limits per trigger: 1024 value reads, call depth 8, loops 256.
+
+Events `on_start`, `on_tick` and `on_stop` drive toggle and hold moves; `on_use` and `on_release` drive press moves. Item events `on_item_use`, `on_item_attack`, `on_equip`, `on_unequip`, form event `on_form_change`, and signal `on_custom_event` / `emit_event` work across heroes and pack items. Combat nodes accept `damage_type` (built-in: `physical` `slash` `fire` `ice` `electric` `energy` `explosion` `poison` `sonic` `psychic` `magic` or `pack:id`).
