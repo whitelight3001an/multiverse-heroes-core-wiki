@@ -1,0 +1,41 @@
+# Changelog
+
+Back to [Home](README.md)
+
+Downloads: [CurseForge](https://www.curseforge.com/minecraft/mc-mods/multiverse-heroes-core/files)
+
+## 1.2.0 — 2026-12-10
+
+### New: make a hero without knowing anything
+
+- **Simple Mode** is now what F8 opens. A six-step "My Hero" screen (name and color, appearance, suit and items, powers, creative tab, try it) builds a playable hero with the mouse only: no JSON, no nodes. The full Studio is one click away as **Expert Mode**, and you can switch back at any time. See [MVHC Studio](MVHC-Studio.md#simple-mode).
+- **Pixel editor** inside the game: paint the hero skin, suit textures, item and creative tab icons, and effect textures. Pen, erase, fill, color pick, mirror drawing, top and base layers, a body part guide, undo and redo, and a live 3D preview.
+- **Creative tab editor**: drag items into the slots you want, drag tabs to reorder them, and set each tab's name, icon and order. You can have several tabs per pack. The layout is saved in the pack (`creative_tabs[].layout`, see [Items and Armor](Items-and-Armor.md#creative-tabs)) and shows up in that order in the creative inventory. Old packs without a layout keep working unchanged.
+- **Reload Resources** button in the Studio top bar (also `Ctrl+R`): saves, reloads packs and client resources, and reports the result in a single notice card.
+
+### HUD
+
+- All HUDs now use the same vanilla look as the Studio: flat dark panels, 1 px outlines and the Minecraft font.
+- The power bar always shows the power icons side by side with their keys underneath, also on small windows. The narrow-screen list layout is gone; the panel shrinks to stay left of the crosshair instead.
+- Extra bars (speed gears, focus and the like) are drawn inside the hero panel rather than as separate boxes. The colored accent strips on panels and notices are removed.
+- Unbound power keys show "-" instead of a squeezed "Not Bound".
+- Messages a heropack sends to the action bar now appear as notice cards on the right. Vanilla and other mods' action bar messages are untouched.
+
+### Multiplayer and packs
+
+- A local pack no longer hides a different server copy with the same id; the content hash decides.
+- Asset downloads retry after a failed transfer.
+- Files over 16 MB give a clear warning instead of being cut silently.
+- Pack validation now checks that a hair model file exists and warns about unknown names in graph expressions.
+
+### Tools
+
+- `/mvhc perf start|stop|reset|report` measures graph time per hero, HUD time per frame (split into panel, notices, bars and powers) and mvhc network traffic. Operator only; it costs nothing when it is off.
+
+### Internal
+
+- Core Java packages moved from `com.avengers.core` and `com.avengers.client` to `mvhc`. Java addons that imported core classes need to update their imports; heropacks are not affected.
+
+## 1.1.0 and 1.0.0
+
+See the file pages on [CurseForge](https://www.curseforge.com/minecraft/mc-mods/multiverse-heroes-core/files).

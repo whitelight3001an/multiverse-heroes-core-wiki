@@ -10,7 +10,7 @@ Compact list of every heropack field, generated from the mod. Back to [Home](REA
 - `requires`: [{"pack": "other_pack", "min_version": "1.0"}] a pack whose needs are missing is not loaded
 - `mvhc_min`: "1.0.0" lowest core version
 - `damage_types`: [{"id", "name", "parent", "color"}] at most 32; custom damage types (built-in: `physical` `slash` `fire` `ice` `electric` `energy` `explosion` `poison` `sonic` `psychic` `magic`)
-- `creative_tabs`: [{"id", "name", "icon_item", "icon_texture", "order"}] custom creative inventory tabs for pack items
+- `creative_tabs`: [{"id", "name", "icon_item", "icon_texture", "order", "layout"}] custom creative inventory tabs for pack items; `layout` is an ordered list of item ids (1.2.0+)
 - `items/<id>.json`: custom wearable armor, weapons, gadgets, icons, creative_tabs, and use_graph/equip_graph/attack_graph
 - `sfx/<id>.json`: custom layered sound events with volume/pitch variance, loop and .ogg files
 

@@ -89,6 +89,15 @@ In `pack.json`:
 
 The core has one default tab (`mvhc:heropacks`) and 16 slots for pack tabs. Empty slots stay hidden. Tabs, names and icons update straight after a reload.
 
+Since 1.2.0 a tab can also have a `layout`: a list of item ids in the order they appear in the creative inventory. Ids without a pack prefix belong to the tab's own pack. Items in the tab that are not in the list follow after it, and unknown ids are reported by validation. Packs without a `layout` keep their old order.
+
+```json
+"creative_tabs": [ { "id": "storm_solar", "name": "Storm & Solar", "icon_item": "mvhc_example:storm_chestplate", "order": 10,
+                     "layout": [ "storm_helmet", "storm_chestplate", "solar_boots" ] } ]
+```
+
+You do not have to write this by hand: the **Creative tab editor** in the Studio (see [MVHC Studio](MVHC-Studio.md)) saves it for you when you drag items around.
+
 ## Item nodes
 
 `give_pack_item`, `give_item`, `take_item`, `equip_item`, `damage_item`, `get_item_in_slot`, `get_item_count` and `has_armor_set`. See the [Node Reference](Node-Reference.md).

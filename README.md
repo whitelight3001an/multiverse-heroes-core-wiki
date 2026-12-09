@@ -10,7 +10,8 @@ This wiki covers everything a pack author, a server owner and a mod developer ne
 |---|---|
 | [Getting Started](Getting-Started.md) | Install the mod, play the example heroes, the default keys |
 | [Your First Hero](Your-First-Hero.md) | Step-by-step: a new pack with one hero and one move, by hand and in the Studio |
-| [MVHC Studio](MVHC-Studio.md) | The in-game editor, tab by tab |
+| [MVHC Studio](MVHC-Studio.md) | The in-game editor: Simple Mode, pixel editor, creative tab editor, and Expert Mode tab by tab |
+| [Changelog](CHANGELOG.md) | What changed in each version (latest: **1.2.0**) |
 
 ## Making heropacks
 

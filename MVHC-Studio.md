@@ -4,6 +4,44 @@ Back to [Home](README.md)
 
 Press **F8** to open the Studio, the in-game editor for heropacks. While it is open the GUI scale goes down a little so everything fits; it goes back when you close it.
 
+Since 1.2.0, F8 opens **Simple Mode** first. The full editor described further down is **Expert Mode**; the **Expert** button in the top bar switches to it, and Expert Mode has a button to go back.
+
+## Simple Mode
+
+The "My Hero" screen builds a playable hero with the mouse only: no JSON, no nodes, no technical terms. Six cards, each marked *Ready* when it is done:
+
+1. **Name & Color**: the hero's name and main color.
+2. **Appearance**: keep your own skin, import a PNG, or paint one in the pixel editor.
+3. **Suit & Items**: suit pieces and items, with their icons.
+4. **Powers**: ready-made power cards; pick the ones you want.
+5. **Creative Tab**: the tab your items appear in, and their order (opens the creative tab editor).
+6. **Try It**: checks that everything is ready, then **Save & Wear Suit** saves the pack, loads it into the world and puts the suit on you (you need at least one suit piece from step 3; **Save Only** just saves).
+
+The live 3D preview on the right shows the hero as you change it. **Reload** saves and reloads everything.
+
+## Pixel editor
+
+Paint skins, suit textures, item and tab icons and effect textures without leaving the game.
+
+- Tools: pen, erase, fill and color pick, plus a color palette with your own colors.
+- **Mirror** draws on both sides of the body at once.
+- **Guide** shows which part of the texture belongs to which body part; **Body Parts** limits painting to one part.
+- **Layers**: the top (overlay) layer and the base layer can be shown or hidden separately.
+- Undo and redo, zoom, and a live 3D preview.
+
+## Creative tab editor
+
+Opened from Simple Mode step 5, or with **Arrange Tab Items** in the Hero tab of Expert Mode.
+
+- Drag items from the tray at the bottom into the grid, or move them inside the grid. The order is saved as the tab's `layout` (see [Items and Armor](Items-and-Armor.md#creative-tabs)).
+- Drag tabs in the tab row to change their order. **New Tab** adds another tab to the pack.
+- **Tab Settings**: the tab's name, icon item and order. **Add All Items**, **Close Gaps** and **Delete Tab**.
+- Undo and redo. The creative inventory shows the same order after a build.
+
+## Reload Resources
+
+The **Reload** button in the top bar (also **Ctrl+R**) saves your work, reloads the packs and the client resources, and reports the result in one notice card.
+
 ## Home screen
 
 - **My heropacks**: every pack in `.minecraft/mvhc/`. In singleplayer this includes folders that have not been loaded yet. Packs with problems get a badge.
