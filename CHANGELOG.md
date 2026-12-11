@@ -4,6 +4,19 @@ Back to [Home](README.md)
 
 Downloads: [CurseForge](https://www.curseforge.com/minecraft/mc-mods/multiverse-heroes-core/files)
 
+## 1.5.0 (2026-12-11)
+
+### The Milestone Creator Update
+- **Full Multi-Loader & Multi-Version Matrix:** Fabric 26.3, NeoForge 26.3, Fabric 26.4, and NeoForge 26.4.
+- **3D Hologram Skin, Armor & Emissive Painting Studio:** Paint directly on a rotatable 3D character inside F8 (Body/Outer Overlay, Emissive glow layer, 6-part isolation, Brush/Eraser/Fill/Picker/Shade/Mirror, HSV sliders, Undo/Redo).
+- **3D Hero Codex & Showcase:** 3-column encyclopedia with pack tabs, search across lore & media appearances, 3D preview, powers, stats, and origin info.
+- **Unlimited Flexible Hero Origin Engine:** Unlock heroes via `equipment`, `injection` (serums), `ritual` (block patterns), `event` (storm/altitude/low-health/underwater), `quest`, or custom Node Graphs (`grant_origin`, `revoke_origin`, `has_origin`, `/mvhc origin`).
+- **World Hero Player Limits (`max_players`):** Limit unique heroes per world with full admin overrides (`/mvhc limit status|set|global|reset`).
+- **Real-World Debris Destruction & Auto-Regen (`WorldRegen`):** `debris_burst` launches real blocks and restores them automatically (protecting chests & bedrock).
+- **24 New Graph Nodes:** `telekinesis_grab`, `telekinesis_throw`, `throw_return`, `grapple_swing`, `beam_clash`, `time_field`, `combat_portal`, `team_up`, `mirror_dimension`, `combo_step`, `set_scale`/`reset_scale`/`get_scale` (no Pehkui needed), `wall_run`, `slide`, `phase`, `flight_profile`, `screen_fx`, `camera_fx`, `has_accessory`.
+- **Suit Pedestal, Visor HUD, Radial Wheel & World Tools:** Suit Pedestal Hall of Armor (`/mvhc pedestal`), First-Person Visor HUD & Radial Ability Wheel (`G`), Block Family & Origin Serum Creator, NPC/Boss Branching Dialogue & Quests, In-Game Community Pack Browser, Test Dummy (`/mvhc dummy`), Interactive Tour, 6 Showcase Heroes in `mvhc_example`, and **No 16 MB Heropack Asset Cap**.
+- **Fixes & Performance:** Fixed 2D helmet icon above heads (`LivingHeadArmorMixin`), removed `/mvhc hero` & `/mvhc give` equip bypasses, fixed disconnect/shutdown memory leaks, and expanded localization to 2,556 keys across 21 languages.
+
 ## 1.4.0 — 2026-12-11
 
 ### Visual VFX Studio (F8)
