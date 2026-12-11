@@ -22,7 +22,7 @@ An effect is a stack of **layers** that play together on a timeline:
 
 Play it from a graph with the `play_fx` node, which takes `fx`, `at`, `target`, `scale` and `color`. A form transition can also play one (`transition.fx`), and the Studio has a **Preview in world** button. Effects work on players and on mobs that have a hero.
 
-### Layer kinds (15)
+### Layer kinds (19)
 
 | Kind | What it draws |
 |---|---|
@@ -41,8 +41,18 @@ Play it from a graph with the `play_fx` node, which takes `fx`, `at`, `target`, 
 | `shockwave` | An expanding 3D ring; `axis` is `y`, `x`, `z` or `look` |
 | `smoke` | Tinted smoke with block bits |
 | `model_vfx` | A layer on the character itself: `glow`, `tint` or `flash` |
+| `helix` | A 3D spiral energy beam with intertwining ribbons, bright core and traveling rings |
+| `lightning` | A jagged animated 3D lightning arc with branching forks |
+| `spikes` | Ground shatter / crystal impact spikes bursting upward around the anchor |
+| `wisp` | Swirling organic telekinesis / chaos-magic energy ribbons flowing from hands or body |
 
-Common fields: `anchor` (`point body head feet right_arm left_arm right_leg left_leg`), `start` (delay in ticks), `duration`, `count`, `color`, `scale`.
+Common fields: `anchor` (`point body head feet right_arm left_arm right_leg left_leg`), `start` (delay in ticks), `duration`, `count`, `color`, `scale`, `hidden` (optional boolean to mute a layer in Studio).
+
+### Visual VFX Studio & Presets (1.4.0)
+
+Open **F8 → VFX → VFX Studio** to author effects visually without closing the Studio:
+- Live animated preview stage (drag horizontally to rotate yaw), Play/Pause, Loop, clickable timeline scrubber, **Hidden** and **Solo** toggles per layer, and **Play in World**.
+- **8 one-click presets** (`telekinesis`, `spiral_beam`, `forked_lightning`, `ground_shatter`, `energy_orb`, `fire_comet`, `slash_wave`, `aura_burst`) plus **Recolor All** to re-tint every layer at once.
 
 **Emitter** fields:
 
