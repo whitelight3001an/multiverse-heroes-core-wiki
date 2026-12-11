@@ -4,18 +4,38 @@ Back to [Home](README.md)
 
 Downloads: [CurseForge](https://www.curseforge.com/minecraft/mc-mods/multiverse-heroes-core/files)
 
-## 1.5.0 (2026-12-11)
+## 1.5.0 — 2026-12-11
 
-### The Milestone Creator Update
-- **Full Multi-Loader & Multi-Version Matrix:** Fabric 26.3, NeoForge 26.3, Fabric 26.4, and NeoForge 26.4.
-- **3D Hologram Skin, Armor & Emissive Painting Studio:** Paint directly on a rotatable 3D character inside F8 (Body/Outer Overlay, Emissive glow layer, 6-part isolation, Brush/Eraser/Fill/Picker/Shade/Mirror, HSV sliders, Undo/Redo).
-- **3D Hero Codex & Showcase:** 3-column encyclopedia with pack tabs, search across lore & media appearances, 3D preview, powers, stats, and origin info.
-- **Unlimited Flexible Hero Origin Engine:** Unlock heroes via `equipment`, `injection` (serums), `ritual` (block patterns), `event` (storm/altitude/low-health/underwater), `quest`, or custom Node Graphs (`grant_origin`, `revoke_origin`, `has_origin`, `/mvhc origin`).
-- **World Hero Player Limits (`max_players`):** Limit unique heroes per world with full admin overrides (`/mvhc limit status|set|global|reset`).
-- **Real-World Debris Destruction & Auto-Regen (`WorldRegen`):** `debris_burst` launches real blocks and restores them automatically (protecting chests & bedrock).
-- **24 New Graph Nodes:** `telekinesis_grab`, `telekinesis_throw`, `throw_return`, `grapple_swing`, `beam_clash`, `time_field`, `combat_portal`, `team_up`, `mirror_dimension`, `combo_step`, `set_scale`/`reset_scale`/`get_scale` (no Pehkui needed), `wall_run`, `slide`, `phase`, `flight_profile`, `screen_fx`, `camera_fx`, `has_accessory`.
-- **Suit Pedestal, Visor HUD, Radial Wheel & World Tools:** Suit Pedestal Hall of Armor (`/mvhc pedestal`), First-Person Visor HUD & Radial Ability Wheel (`G`), Block Family & Origin Serum Creator, NPC/Boss Branching Dialogue & Quests, In-Game Community Pack Browser, Test Dummy (`/mvhc dummy`), Interactive Tour, 6 Showcase Heroes in `mvhc_example`, and **No 16 MB Heropack Asset Cap**.
-- **Fixes & Performance:** Fixed 2D helmet icon above heads (`LivingHeadArmorMixin`), removed `/mvhc hero` & `/mvhc give` equip bypasses, fixed disconnect/shutdown memory leaks, and expanded localization to 2,556 keys across 21 languages.
+### Multi-Loader & Platform
+- **4 Native Targets:** Full support for **Fabric 26.3**, **NeoForge 26.3**, **Fabric 26.4**, and **NeoForge 26.4**.
+- **Unlimited Heropack Assets:** Removed the 16 MB heropack asset cap for large cinematic packs.
+
+### Major Features & Gameplay Systems
+- **3D Hologram Skin, Armor & Emissive Painting Studio:** Rotatable 3D character painter inside F8 (`Pixel Editor → 3D Hologram Paint`) with Body/Outer Overlay toggles, Emissive glow layer, 6-part isolation, Brush/Eraser/Fill/Picker/Shade/Mirror, HSV sliders, 16-color palette, and Undo/Redo.
+- **3D Hero Codex & Showcase:** 3-column encyclopedia (`F8 Guide → Hero Codex`) with pack tabs, search across lore and media appearances, auto-rotating 3D preview, powers, base stats, and unlock origin info.
+- **Unlimited Flexible Hero Origin Engine:** Unlock heroes via `equipment`, `injection` (serums), `ritual`, `event`, `quest`, or Node Graphs (`grant_origin`, `revoke_origin`, `has_origin`, `/mvhc origin grant|revoke|list`).
+- **World Hero Player Limits (`max_players`):** Limit how many players can wear a hero per world, overridable or disableable via `/mvhc limit status|set|global|reset`.
+- **Real-World Debris Destruction & Auto-Regen (`WorldRegen`):** `debris_burst` launches real blocks and restores them block-by-block while protecting bedrock, chests, and block entities.
+- **Dynamic Hero Scale Engine (No Pehkui Needed):** Smooth `0.15x–6.0x` scaling with reach, step height, and fall scaling (`set_scale`, `reset_scale`, `get_scale`).
+- **Advanced Movement, Camera FX & Screen Overlays:** `wall_run`, `slide`, `phase`, 4 `flight_profile` modes (`hover`, `jet`, `glide`, `rocket`), `camera_fx` (zoom/roll/ease), and `screen_fx` (`vignette`, `speed_lines`, `scanlines`, `chromatic`, `radial_flash`).
+- **Accessory Slot System:** Dedicated `ring`, `amulet`, `belt`, `cape`, `wrist` slots with `/mvhc accessory list|equip|unequip`, `has_accessory` node, and F8 `Items` slot selector.
+- **Suit Pedestal, First-Person Visor HUD & Radial Ability Wheel:** Full-armed 3D Hall of Armor pedestals (`/mvhc pedestal place|summon`), 1st-person visor HUD with live target scanner, and hold **`G`** Radial Ability Wheel.
+- **NPC/Boss & Branching Dialogue/Quest Engine:** First-meet vs repeat greetings, random variants, conditional entry rules (night/day/origin/quest), weighted random branches, and persistent quest rewards.
+- **Test Dummy & Server Policy:** Spawn DPS training dummies (`/mvhc dummy`, `/mvhc dummy clear`) and configure server pack/node policies (`/mvhc policy unsealed|block|unblock`).
+- **24 New Nodes (250 Total):** `telekinesis_grab`, `telekinesis_throw`, `throw_return`, `grapple_swing`, `beam_clash`, `time_field`, `combat_portal`, `team_up`, `mirror_dimension`, `combo_step`, `debris_burst`, `set_scale`, `reset_scale`, `get_scale`, `wall_run`, `slide`, `phase`, `flight_profile`, `camera_fx`, `screen_fx`, `has_accessory`, `grant_origin`, `revoke_origin`, `has_origin`.
+
+### MVHC Studio (F8) & Example Pack
+- **Block Family & Origin Serum Creator** (8 vanilla block families + serum items in `Items → Block & Serum Creator`).
+- **In-Game Community Pack Browser** (`Guide → Discover Community Packs`, HTTPS + SHA-256) + **Open Wiki** shortcut + `/mvhc example [archetype]`.
+- **Studio Auto-Save & Crash Recovery**, **Interactive Guided Tour**, **Prefab Library**, and **Co-op Studio Sync**.
+- **Graph Editor `Tidy` & `Clean`** (topological auto-layout and unused orphan node pruning).
+- **Model Editor** emissive texture and idle animation selectors + expanded GeckoLib/Bedrock/Blockbench animation import.
+- **`mvhc_example` expanded to 6 heroes:** Storm Monk, Solar Sentinel, Volt Strider, Titan Vanguard, Astral Weaver, and Aegis Drone.
+
+### Fixes & Performance
+- Fixed 2D helmet sprite rendering above player & armor stand heads (`LivingHeadArmorMixin`) and missing arms on Suit Pedestals.
+- Removed `/mvhc hero <id>` and `/mvhc give` manual equip bypass commands.
+- Full disconnect/shutdown memory-leak cleanup, bounded active zone/regen queues, revision-cached origin checks (`0.000376 ms/player-tick` in 20-hero benchmark), and **2,556 localization keys across 21 languages**.
 
 ## 1.4.0 — 2026-12-11
 
