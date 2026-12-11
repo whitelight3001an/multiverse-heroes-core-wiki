@@ -122,3 +122,15 @@ The **Animation Editor** now includes:
 - **Mirror L/R & Copy/Paste:** Mirror limb tracks between left and right arms/legs, or copy and paste keyframes across ticks and bones.
 - **Direct Blockbench Import:** Paste a `.animation.json` or `.bbmodel` path directly inside the Animation Editor to import clips.
 - **Timeline VFX & SFX Events:** Attach timed VFX or SFX markers (`events`) right onto the animation timeline.
+
+## New in 1.5.0
+
+- **3D Hologram Skin, Armor & Emissive Studio:** Paint directly on a rotatable 3D character inside F8 with Body and Outer Overlay toggles, an Emissive glow layer, 6-part isolation, Brush/Eraser/Fill/Picker/Shade/Mirror tools, HSV sliders, and Undo/Redo.
+- **3D Hero Codex & Showcase:** Browse a 3-column encyclopedia with pack tabs, search across lore and media appearances, 3D hero preview, powers, stats, and origin info.
+- **Flexible Hero Origin Engine:** Configure hero unlocks via `equipment`, `injection` (serums), `ritual` (block patterns), `event` (storm/altitude/low-health/underwater), `quest`, or custom Node Graphs (`grant_origin`, `revoke_origin`, `has_origin`, `/mvhc origin`).
+- **World Hero Player Limits (`/mvhc limit`):** Cap unique heroes per world (`max_players`) with full admin overrides (`/mvhc limit status|set|global|reset`).
+- **Block & Serum Creator:** Dedicated editors for custom block families and origin serums inside Studio.
+- **Suit Pedestal (`/mvhc pedestal`):** Display and equip hero suits in a Hall of Armor pedestal.
+- **Test Dummy (`/mvhc dummy`):** Spawn a combat dummy to test powers, damage, and VFX directly in-world.
+- **Interactive Tour:** Guided Studio walkthrough for new pack creators.
+- **In-Game Pack Browser:** Browse and inspect community heropacks directly inside the game.
