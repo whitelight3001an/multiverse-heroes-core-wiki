@@ -123,14 +123,15 @@ The **Animation Editor** now includes:
 - **Direct Blockbench Import:** Paste a `.animation.json` or `.bbmodel` path directly inside the Animation Editor to import clips.
 - **Timeline VFX & SFX Events:** Attach timed VFX or SFX markers (`events`) right onto the animation timeline.
 
-## New in 1.5.0
+## 1.5.0 Studio & Creator Upgrades
 
-- **3D Hologram Skin, Armor & Emissive Studio:** Paint directly on a rotatable 3D character inside F8 with Body and Outer Overlay toggles, an Emissive glow layer, 6-part isolation, Brush/Eraser/Fill/Picker/Shade/Mirror tools, HSV sliders, and Undo/Redo.
-- **3D Hero Codex & Showcase:** Browse a 3-column encyclopedia with pack tabs, search across lore and media appearances, 3D hero preview, powers, stats, and origin info.
-- **Flexible Hero Origin Engine:** Configure hero unlocks via `equipment`, `injection` (serums), `ritual` (block patterns), `event` (storm/altitude/low-health/underwater), `quest`, or custom Node Graphs (`grant_origin`, `revoke_origin`, `has_origin`, `/mvhc origin`).
-- **World Hero Player Limits (`/mvhc limit`):** Cap unique heroes per world (`max_players`) with full admin overrides (`/mvhc limit status|set|global|reset`).
-- **Block & Serum Creator:** Dedicated editors for custom block families and origin serums inside Studio.
-- **Suit Pedestal (`/mvhc pedestal`):** Display and equip hero suits in a Hall of Armor pedestal.
-- **Test Dummy (`/mvhc dummy`):** Spawn a combat dummy to test powers, damage, and VFX directly in-world.
-- **Interactive Tour:** Guided Studio walkthrough for new pack creators.
-- **In-Game Pack Browser:** Browse and inspect community heropacks directly inside the game.
+- **3D Hologram Skin, Armor & Emissive Painting Studio (`Pixel Editor → 3D Hologram Paint`):** Paint directly on a rotatable 3D Minecraft character model with separate Body/Outer Overlay toggles, Emissive glow layer painting, 6-part isolation, Brush/Eraser/Fill/Picker/Shade/Mirror, HSV sliders, 16-color quick palette, and Undo/Redo.
+- **3D Hero Codex & Showcase (`Guide → Hero Codex`):** 3-column encyclopedia with pack tabs, search across lore and media appearances (`appearances`), auto-rotating 3D preview, power list, base stats, and unlock origin info.
+- **Custom Block Family & Origin Serum Creator (`Items → Block & Serum Creator`):** Create custom blocks from 8 vanilla families (`stone`, `metal`, `glass`, `wood`, `ore`, `light`, `altar`, `pedestal`) or origin serum items directly inside F8.
+- **In-Game Community Pack Browser (`Guide → Discover Community Packs`):** Browse and install verified HTTPS sealed `.mvhcpack` archives with SHA-256 verification, plus a one-click **Open Wiki** button.
+- **Studio Auto-Save & Crash Recovery:** Automatically snapshots active Studio drafts to prevent losing work.
+- **Interactive In-Game Studio Tour:** Guided step-by-step walkthrough right inside F8.
+- **Prefab Library:** Insert reusable power and effect templates in one click.
+- **Co-op Studio Sync:** Tracks multi-editor presence and tab conflicts on multiplayer servers.
+- **Graph Editor `Tidy` & `Clean`:** Topological auto-layout (`Tidy`) and unused orphan node pruning (`Clean`).
+- **Model & Item Upgrades:** Emissive texture and idle animation selectors in `Model Editor`, `accessory_slot` selector in `Items`, and expanded GeckoLib/Bedrock/Blockbench external animation import.
