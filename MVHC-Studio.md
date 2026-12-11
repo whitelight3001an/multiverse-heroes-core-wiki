@@ -107,3 +107,18 @@ The Build tab lists every problem, with the file and the field. When it is clean
 
 - In multiplayer, only operators can build.
 - Packs sealed by another author open read-only, or not at all. See [Sharing and Pack Protection](Sharing-and-Protection.md).
+
+## Visual VFX Studio (1.4.0)
+
+From the **VFX** tab, click **VFX Studio** to open a dedicated live preview editor inside F8:
+- **Live Preview Stage:** Watch every layer animate in real time on a hero silhouette without closing the screen; drag horizontally to rotate the view.
+- **Interactive Timeline:** Click any layer bar to select it and scrub the playhead; toggle **Hidden** or **Solo** on individual layers.
+- **One-Click Presets & Recolor:** Pick from 8 multi-layer presets (`Telekinesis Swirl`, `Spiral Energy Beam`, `Forked Lightning`, `Ground Shatter`, `Orbital Energy Orb`, `Fire Comet`, `Energy Slash Wave`, `Power Aura Burst`) and recolor the entire effect with **Recolor All**.
+
+## Advanced Animation Studio (1.4.0)
+
+The **Animation Editor** now includes:
+- **8 Animation Presets:** Apply ready hero poses (`Telekinesis Cast`, `Beam Channel`, `Power Charge`, `Punch Combo`, `Hover Float`, `Hero Landing`, `Guard Block`, `Slash Swing`) in one click.
+- **Mirror L/R & Copy/Paste:** Mirror limb tracks between left and right arms/legs, or copy and paste keyframes across ticks and bones.
+- **Direct Blockbench Import:** Paste a `.animation.json` or `.bbmodel` path directly inside the Animation Editor to import clips.
+- **Timeline VFX & SFX Events:** Attach timed VFX or SFX markers (`events`) right onto the animation timeline.
