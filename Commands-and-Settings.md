@@ -13,17 +13,26 @@ Commands marked **op** need operator rights. In singleplayer the world owner is 
 | `/mvhc reload [heroes\|items\|animations\|models\|fx\|sfx\|sounds\|textures\|lang]` | Reloads every pack, or only one part | op |
 | `/mvhc issues` | Lists every load problem with the file and the reason | op |
 | `/mvhc list` | Lists the loaded packs and heroes | |
-| `/mvhc docs` | Writes node, condition and field docs into `mvhc/_docs/` | |
+| `/mvhc docs` | Writes node, condition and field docs into `mvhc/_docs/` | op |
+| `/mvhc example [archetype]` | Generates a starter example hero draft in your packs folder | op |
 | `/mvhc pack info <pack>` | Shows a pack's seal state, author, license and origin | |
 | `/mvhc pack verify <pack>` | Re-checks a sealed pack's files and signature | op |
+| `/mvhc perf start\|stop\|reset\|report` | Measures hero graph time, HUD frame time, and MVHC network traffic | op |
+| `/mvhc policy unsealed\|block\|unblock ...` | Manages server rules for unsealed packs and blocked packs/nodes | op |
 
 ### Heroes
 
 | Command | What it does | |
 |---|---|---|
-| `/mvhc hero <id>` / `/mvhc hero clear` | Become a hero, or stop being one | |
-| `/mvhc hero query <player>` | Shows a player's hero | |
-| `/mvhc give <player> <id>\|clear` | Sets another player's hero | op |
+| `/mvhc hero query <player>` | Shows a player's active hero | op |
+| `/mvhc origin list <player>` | Lists a player's active and unlocked origins | op |
+| `/mvhc origin grant\|revoke <player> <hero>` | Grants or revokes a hero origin on a player | op |
+| `/mvhc limit status` | Shows per-hero world player limits and current counts | op |
+| `/mvhc limit set <hero> <max>` / `reset <hero>` | Sets or resets the max concurrent players for a hero | op |
+| `/mvhc limit global <max>` | Overrides all hero limits globally (`-1` disables all limits) | op |
+| `/mvhc pedestal place <hero>` / `summon` | Places a 3D Hall of Armor Suit Pedestal or summons its suit | op |
+| `/mvhc dummy` / `/mvhc dummy clear` | Spawns or clears a combat Test Dummy with live DPS metrics | op |
+| `/mvhc accessory list\|equip\|unequip` | Lists, equips, or unequips hero accessories (`ring`, `amulet`, `belt`, `cape`, `wrist`) | |
 | `/mvhc form <player> <form\|auto>` | Forces a form, or goes back to automatic forms | op |
 | `/mvhc mob <targets> <id>\|clear` | Gives a hero to mobs | op |
 | `/mvhc xp <amount>` | Gives hero XP | op |
@@ -86,6 +95,7 @@ Open them from the **Settings** button on the Hero select screen. They are saved
 | Key | Action |
 |---|---|
 | R F C X V | Powers 1–5 |
+| G (hold) | Radial Ability Wheel |
 | B | Power list |
 | [ | Switch power set |
 | ] | Skill tree |
