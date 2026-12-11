@@ -4,6 +4,22 @@ Back to [Home](README.md)
 
 Downloads: [CurseForge](https://www.curseforge.com/minecraft/mc-mods/multiverse-heroes-core/files)
 
+## 1.4.0 — 2026-12-11
+
+### Visual VFX Studio (F8)
+- **Live VFX Studio (`F8 → VFX → VFX Studio`):** Dedicated visual studio with a live animated preview stage inside F8, drag-to-rotate camera, clickable multi-layer timeline scrubber, Play/Pause, Loop, per-layer **Hidden** / **Solo**, and one-click **Play in World**.
+- **8 One-Click VFX Presets + Recolor All:** `Telekinesis Swirl`, `Spiral Energy Beam`, `Forked Lightning`, `Ground Shatter`, `Orbital Energy Orb`, `Fire Comet`, `Energy Slash Wave`, `Power Aura Burst`.
+- **4 New Stylized 3D Layer Kinds:** `wisp` (swirling telekinesis / chaos energy ribbons), `helix` (spiral energy beams with rings), `lightning` (forked jagged arcs), and `spikes` (ground shatter / crystal spikes).
+
+### Advanced Animation Studio (F8)
+- **8 One-Click Animation Presets:** `Telekinesis Cast`, `Beam Channel`, `Power Charge`, `Punch Combo`, `Hover Float`, `Hero Landing`, `Guard Block`, `Slash Swing`.
+- **Faster Keyframing:** `Mirror L/R` limbs, keyframe Copy/Paste, multi-bone timeline alignment ticks, direct Blockbench `.animation.json` / `.bbmodel` import, and timed **VFX / SFX event markers** (`events`) on the timeline.
+
+## 1.3.0 — 2026-12-10
+
+- **NeoForge 26.3** and **Fabric 26.4** support via a clean loader platform layer.
+- Fixed hero panel text piling up on small windows (including 854×480) and GUI scale 1.
+
 ## 1.2.0 — 2026-12-10
 
 ### New: make a hero without knowing anything
