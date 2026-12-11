@@ -4,15 +4,18 @@ Back to [Home](README.md)
 
 ## Install
 
-1. Install **Fabric Loader 0.20.1+** for **Minecraft 26.3**. Java 25 is required.
-2. Put **Fabric API** and `multiverseheroes-core-<version>.jar` into `.minecraft/mods/`.
+1. Install **Fabric Loader 0.20.1+** (with **Fabric API**) or **NeoForge 26.3+ / 26.4+** for **Minecraft 26.3** or **26.4**. Java 25 is required.
+2. Put `multiverseheroes-core-<version>.jar` (and Fabric API on Fabric) into `.minecraft/mods/`.
 3. Start the game and open a world.
 
-On the first world load the mod creates `.minecraft/mvhc/`, which holds:
+On the first launch the mod creates `.minecraft/mvhc/`, which holds:
 
-- `mvhc_example/`: the example heropack (Storm Monk and Solar Sentinel)
-- `config.json`: server settings (see [Commands and Settings](Commands-and-Settings.md))
+- `mvhc_example/`: the example heropack (**Storm Monk**, **Solar Sentinel**, **Volt Strider**, **Titan Vanguard**, **Astral Weaver**, and **Aegis Drone**)
 - `GUIDE_<language>.txt`: a short guide in your language
+
+The world uses `mvhc/config.json` for [server settings](Commands-and-Settings.md).
+
+Put a heropack folder or `.mvhcpack` archive in `.minecraft/mvhc/` before opening a singleplayer world. Pack textures, item icons, and creative tabs load automatically; you do not need to run `/reload`.
 
 ## Pick a hero
 
