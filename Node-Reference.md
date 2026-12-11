@@ -77,6 +77,12 @@ Listed from `Graphs.TYPES` by `/mvhc docs`. A move graph runs at most 256 steps 
 | `launch_targets` | Launch targets: Throws the targets up and away from you | out | `up` (number -4…4, 0.8)*, `away` (number -4…4, 0.4)* | - |
 | `status` | Apply status: Gives a status such as stun to you or the targets | out | `on` (choice targets/self, targets), `status` (choice stun/stagger/blind/cripple/vulnerable/bleed/freeze/emp/root/heal_block/silence, stun), `seconds` (number 0.5…30, 3)*, `level` (number 1…5, 1)* | - |
 | `summon` | Summon: Spawns creatures at the point or at you | out | `entity` (entity, minecraft:wolf), `count` (number 1…8, 1)*, `at` (choice point/self, point) | `entity` (entity) |
+| `telekinesis_grab` | Telekinesis grab: Grabs a target entity in front of you and holds it mid-air | out | `range` (number 2…32, 12)*, `distance` (number 2…12, 4.5)*, `duration` (number 10…400, 80)* | - |
+| `telekinesis_throw` | Telekinesis throw: Launches the currently grabbed target forward with impact damage | out | `speed` (number 0.5…5, 2)*, `damage` (number 0…60, 8)* | - |
+| `throw_return` | Throw & return: Throws a boomerang/shield projectile that ricochets between targets and returns | out | `range` (number 3…48, 16)*, `damage` (number 0…60, 8)*, `bounces` (number 1…8, 3)* | - |
+| `beam_clash` | Beam clash: Fires a beam that can lock into a power struggle against opposing beams | out | `range` (number 4…64, 20)*, `power` (number 1…100, 10)*, `damage` (number 0…100, 14)* | - |
+| `team_up` | Team-up attack: Combines energy with a nearby partner hero for a boosted AoE strike | out | `partner` (text), `radius` (number 4…32, 10)*, `damage` (number 0…120, 18)* | - |
+| `combo_step` | Combo step: Advances and returns the player's current melee combo step within the time window | pure | `max_steps` (number 2…6, 3)*, `window_ticks` (number 5…100, 30)* | `value` (number) |
 
 ## move
 
@@ -129,6 +135,8 @@ Listed from `Graphs.TYPES` by `/mvhc docs`. A move graph runs at most 256 steps 
 | `play_sfx` | Play custom SFX: Plays a pack sfx/*.json multi-layer sound event | out | `sfx` (text), `at` (point, self)*, `volume` (number 0…4, 1)*, `pitch` (number 0.25…4, 1)* | - |
 | `stop_sfx` | Stop custom SFX: Stops a looping custom SFX sound | out | `sfx` (text), `entity` (target, self)* | - |
 | `show_title` | Show title / text: Shows text in actionbar, chat, title, or subtitle | out | `entity` (target, self)*, `mode` (choice actionbar/chat/title/subtitle, actionbar), `text` (text)*, `fade_in` (number 0…200, 10)*, `stay` (number 1…600, 40)*, `fade_out` (number 0…200, 10)* | - |
+| `camera_fx` | Camera FX: Smoothly animates client camera FOV zoom and roll | out | `zoom` (number -40…40, -10)*, `roll` (number -30…30, 0)*, `duration` (number 1…200, 14)*, `ease` (choice out/linear/in/in_out/overshoot/hold, out) | - |
+| `screen_fx` | Screen overlay FX: Plays a timed full-screen visual overlay on the client | out | `mode` (choice vignette/speed_lines/scanlines/chromatic/radial_flash, vignette), `color` (text, FF2255), `alpha` (number 0.05…1, 0.55)*, `duration` (number 1…200, 16)*, `ease` (choice out/linear/in/in_out/overshoot/hold, out) | - |
 
 ## logic
 
@@ -263,6 +271,18 @@ Listed from `Graphs.TYPES` by `/mvhc docs`. A move graph runs at most 256 steps 
 | `set_form` | Set form: Switches the hero to a form; empty goes back to automatic forms | out | `form` (text) | - |
 | `get_form` | Current form: The id of the form the hero is in, empty for the base look | pure | - | `form` (text) |
 | `has_armor_set` | Has armor set: Checks if entity wears a hero's armor set | pure | `entity` (target, self)*, `hero` (text) | `value` (bool) |
+| `set_scale` | Set scale: Smoothly scales the hero (`0.15x–6.0x`) with optional reach and step scaling | out | `scale` (number 0.15…6, 1.5)*, `duration` (number 1…200, 12)*, `scale_reach` (bool, true)*, `scale_step` (bool, true)* | - |
+| `reset_scale` | Reset scale: Smoothly returns the hero to normal 1.0x scale | out | `duration` (number 1…200, 10)* | - |
+| `get_scale` | Current scale: Reads the hero's current scale multiplier | pure | - | `value` (number) |
+| `wall_run` | Wall run: Propels the hero along an adjacent wall | out | `speed` (number 0.1…2.5, 0.7)*, `lift` (number -0.2…0.6, 0.06)* | - |
+| `slide` | Slide: Performs a low momentum slide forward | out | `speed` (number 0.15…3, 1.15)* | - |
+| `phase` | Phase: Phases through thin walls ahead up to the given distance | out | `distance` (number 1…12, 4)* | - |
+| `flight_profile` | Flight profile: Applies a flight movement profile | out | `profile` (choice hover/jet/glide/rocket, hover), `speed` (number 0.1…3.2, 0.9)* | - |
+| `grapple_swing` | Grapple swing: Anchors to a nearby point for pendulum swinging | out | `range` (number 6…64, 24)*, `boost` (number 0.2…3, 0.9)*, `duration` (number 15…200, 60)* | - |
+| `has_accessory` | Has accessory: Checks if an accessory is equipped in the given slot | pure | `slot` (choice ring/amulet/belt/cape/wrist, ring) | `value` (bool) |
+| `grant_origin` | Grant origin: Unlocks and activates a hero origin on the player | out | `hero` (text) | - |
+| `revoke_origin` | Revoke origin: Revokes a hero origin from the player | out | `hero` (text) | - |
+| `has_origin` | Has origin?: Checks whether the player has unlocked a hero origin | pure | `hero` (text) | `value` (bool) |
 
 ## text
 
@@ -295,6 +315,10 @@ Listed from `Graphs.TYPES` by `/mvhc docs`. A move graph runs at most 256 steps 
 | `break_block` | Break block: Break a nearby editable block, optionally dropping its items. | out | `at` (point, point)*, `drop_items` (bool, false)* | - |
 | `place_block` | Place block: Place a registered block only into a replaceable nearby space. | out | `at` (point, point)*, `block` (text, minecraft:stone) | - |
 | `spawn_entity` | Spawn vanilla entity: Spawn a summonable vanilla type at a safe point, up to eight per graph run. | out | `at` (point, point)*, `entity` (entity, minecraft:wolf), `count` (number 1…8, 1)* | `entity` (entity) |
+| `debris_burst` | Debris burst: Launches real world blocks into the air and auto-regenerates them block-by-block | out | `radius` (number 1…6, 3.5)*, `power` (number 0.3…3, 1.2)*, `regen_ticks` (number 40…2400, 200)* | - |
+| `time_field` | Time field: Opens a zone that freezes projectiles and slows mobs | out | `radius` (number 4…32, 14)*, `duration` (number 20…400, 100)* | - |
+| `combat_portal` | Combat portal: Opens a linked two-way portal ahead for instant traversal | out | `distance` (number 5…48, 16)*, `duration` (number 40…600, 160)* | - |
+| `mirror_dimension` | Mirror dimension: Opens a localized pocket battle zone around the caster | out | `radius` (number 6…36, 18)*, `duration` (number 40…1200, 200)* | - |
 
 `*` marks inputs that take a data wire or an `=` expression (graph format 3). Pin types: `exec` #FFFFFF, `number` #4C8DF6, `bool` #2EC4B6, `text` #5BC85B, `entity` #F28C28, `point` #A66CFF, `list` #F2A65A, `any` #9AA0A6.
 Limits per trigger: 1024 value reads, call depth 8, loops 256.
