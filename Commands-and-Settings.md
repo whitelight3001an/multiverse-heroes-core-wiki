@@ -89,6 +89,7 @@ Open them from the **Settings** button on the Hero select screen. They are saved
 | Particles | 0–100% |
 | Sound effects | 0–100% |
 | HUD scale | 0.5–2.0 |
+| Notifications (`Home` → Settings) | Per-source mode (`normal`, `history only`, `muted`), reading time, reduced motion, notice volume |
 
 ## Keys
 

@@ -98,7 +98,7 @@ Any number parameter can be an expression that starts with `=`:
 - Operators: `+ - * / %`, comparisons `< <= > >= == !=`, `&& || !` and parentheses.
 - Names: `health`, `max_health`, `food`, `level`, `targets` (target count), `pi`.
 - Prefixes: `var.<name>`, `local.<name>`, `bar.<id>`, `bar_max.<id>`, `event.<value>` (a value the event gave, e.g. `event.amount`), `in.<input>` (another input of this node, wired or set).
-- Functions: `abs floor ceil round sqrt`, `min max pow random(lo, hi)`, `clamp(x, lo, hi)`, `lerp(a, b, t)`.
+- Functions: `abs floor ceil round sqrt`, `sin cos atan2`, `min max pow random(lo, hi)`, `clamp(x, lo, hi)`, `lerp(a, b, t)`, `smoothstep(low, high, x)`, `if(condition, yes, no)`.
 
 Division by zero gives 0.
 
