@@ -32,10 +32,19 @@ Each animation is a file in `animations/<name>.json`. Keyframes are set per bone
 | `scale` | Scale. |
 | `bend` | Elbow or knee bend, on arms and legs. |
 | `ease` | Curve to the next key: `linear`, `in`, `out`, `in_out`, `overshoot` or `hold`. |
+| `events` | Optional list of server-driven timeline marks: `{ "t": 6, "kind": "graph"\|"sfx"\|"fx", "ref": "...", "every_lap": false }`. |
 
 Channels (bones): `head`, `body`, `right_arm`, `left_arm`, `right_leg`, `left_leg`, `torso` (the upper body turns around the waist and carries the head and arms), `root` (the whole body), and any model group name.
 
 Animations are evaluated at render-frame time, so they stay smooth at any frame rate.
+
+### Timeline events (1.6.0)
+
+Every animation clip can carry `events` marks that run on the **server** at their exact tick:
+- **`graph`**: fires `on_clip_mark` with `mark`, `clip`, `play_id`, `look`, and `position` data outputs so a power graph executes damage, area checks, projectiles, or costs right on the animation beat.
+- **`sfx`** / **`fx`**: plays a pack sound or visual effect anchored to the caster.
+- **`loop` & `every_lap`**: for hold/toggle abilities, a looping clip repeats until release; marks with `every_lap: true` fire on every lap, otherwise once per use.
+- **Cancelling & late joiners**: releasing the key, stun, death, hero/form swap, another clip taking over, or pack reload cancels pending marks cleanly and stops looping clips for all watching players; players entering range mid-clip sync to the current tick without replaying past bursts.
 
 ### Assigning animations to states
 

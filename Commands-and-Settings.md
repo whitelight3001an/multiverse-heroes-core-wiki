@@ -101,5 +101,6 @@ Open them from the **Settings** button on the Hero select screen. They are saved
 | ] | Skill tree |
 | \ | Hero select |
 | F8 | MVHC Studio |
+| Home | Notification Center |
 
 Change them in Options → Controls.

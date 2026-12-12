@@ -4,6 +4,45 @@ Back to [Home](README.md)
 
 Downloads: [CurseForge](https://www.curseforge.com/minecraft/mc-mods/multiverse-heroes-core/files)
 
+## 1.6.0 — 2026-12-12
+
+### Animation Timeline Events (server-driven)
+- **Three event channels on every clip:** add **Graph**, **Sound (SFX)** and **Visual Effect (VFX)** marks on the animation timeline. Marks run on the server on the exact tick they are placed; the editor shows each mark as tick, seconds and frame (with an optional source FPS).
+- **New `on_clip_mark` node:** a mark starts any power graph (damage, area checks, projectiles, costs) at that moment of the animation.
+- **Clean cancelling:** releasing the key, stun, death, hero or form change, another clip taking over, leaving and pack reload all stop the clip. Future marks never fire, looping sounds stop, nothing already dealt is undone.
+- **Looping clips for hold and toggle abilities:** a looping clip repeats while the ability is held and fades out on release. Each mark can run once per use or **every lap**.
+- **Multiplayer correct:** players who join or walk into range mid-clip see it from the right moment, past bursts are not replayed, and the stop reaches every player who was watching.
+- **Try in world & live trace:** one button plays the saved clip on your character (creative or pack admin). Next to every mark the editor shows what happened on the server: ran on tick N, or cancelled and why.
+- **Editor workflow:** drag marks on the timeline, copy and remove them, undo with **Ctrl+Z** (32 steps). Pick an existing sound/effect or type a new name to create one: a new effect opens the FX editor and returns you to the same spot in the clip. **Uses** shows every clip sharing a sound or effect and can split off one clip's copy.
+
+### Notification Center
+- **Smarter notice cards:** each notice has its own identity, priority and overflow handling (4 visible, 8 waiting, the rest summarised with a count). Repeated gains merge ("Crystal ×12") and quest updates change the same card instead of spamming new ones.
+- **Live quest cards:** real progress as a number and a filling bar, a result view on completion, and a clear look for cancelled quests.
+- **Notification Center (Home key):** the last 100 notices of the session, filters (unread, source, type), full text, pinned quests, clear history, and **Open details** to jump to the quest, item or Studio error.
+- **Notice Designer in F8:** icon, translatable title, `{value}/{goal}` placeholders, progress bar, sound and duration, with a rehearsal that never touches the real history.
+- **Player preferences:** per source normal / history only / muted, reading time, reduced motion and volume. Vanilla toasts keep their own space next to MVHC cards.
+- **New nodes:** `notice_create`, `notice_update`, `notice_close`.
+
+### Quests, Expressions & Feedback
+- **Quest nodes:** `start_quest`, `advance_quest`, `quest_progress`, `quest_goal`, `quest_active`, `quest_done` with XP and origin rewards (no overflow, no double rewards).
+- **New expression functions:** `sin`, `cos`, `atan2`, `if(condition, yes, no)` and `smoothstep(low, high, x)`.
+- **Why did my ability fail?** A rejected ability now tells you its failed condition, and the low-energy warning leads to the Energy & Abilities page.
+- Origin, quest and hero-limit messages moved from chat to notice cards.
+
+### Studio
+- **Crash recovery review:** compare the last working version, your draft and the differences side by side before restoring.
+- **Co-op editing:** edits to different fields of the same pack are both kept; edits to the same field are shown as a conflict instead of silently overwriting.
+
+### Fixes & Performance
+- **NeoForge 26.4:** fixed a crash on dedicated server / world start caused by command permission checks (this also affected the 1.5.0 NeoForge 26.4 file).
+- **World regen:** repairs in unloaded chunks retry instead of being lost; a full queue stops new debris instead of dropping old repairs.
+- **Hero scale:** smooth per-tick scale transitions; temporary scale no longer survives relog or respawn.
+- **Suit Pedestal:** summoning swaps your armor with the pedestal instead of duplicating or losing items.
+- Test Dummy and Suit Pedestal names are now translated; the animation blend mode selector shows readable labels.
+- Faster hero-limit checks, one-pass skill bonuses, cached origin parsing, a single ritual scan per check and a rolling DPS window for the dummy.
+- Pack installs stream to disk and swap atomically (the previous install stays if a download fails); the Pack Browser only shows the latest refresh.
+- **260 nodes** in total (10 new). Localization: **2,663 keys across 21 languages**.
+
 ## 1.5.0 — 2026-12-11
 
 ### Multi-Loader & Platform

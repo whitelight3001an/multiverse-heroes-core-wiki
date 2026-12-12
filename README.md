@@ -11,7 +11,7 @@ This wiki covers everything a pack author, a server owner and a mod developer ne
 | [Getting Started](Getting-Started.md) | Install the mod, play the example heroes, the default keys |
 | [Your First Hero](Your-First-Hero.md) | Step-by-step: a new pack with one hero and one move, by hand and in the Studio |
 | [MVHC Studio](MVHC-Studio.md) | The in-game editor: Simple Mode, pixel editor, creative tab editor, and Expert Mode tab by tab |
-| [Changelog](CHANGELOG.md) | What changed in each version (latest: **1.5.0**) |
+| [Changelog](CHANGELOG.md) | What changed in each version (latest: **1.6.0**) |
 
 ## Making heropacks
 
@@ -21,7 +21,7 @@ This wiki covers everything a pack author, a server owner and a mod developer ne
 | [Hero File](Hero-File.md) | Name, look, stats, bars, variables, skills, passives, grants, HUD entries |
 | [Moves and Graphs](Moves-and-Graphs.md) | Power sets, move modes and inputs, costs, node graphs, data wires, expressions, scripts, functions |
 | [Conditions Reference](Conditions-Reference.md) | Every condition test for `requires`, `branch` and forms |
-| [Node Reference](Node-Reference.md) | All 250 nodes with their parameters and outputs |
+| [Node Reference](Node-Reference.md) | All 260 nodes with their parameters and outputs |
 | [Forms, Animations and Models](Forms-Animations-Models.md) | Transformations, curve-based animation, extra model parts, capes, faces, hair, Blockbench import |
 | [Items and Armor](Items-and-Armor.md) | Wearable suits that grant a hero, weapons, gadgets, icons, creative tabs |
 | [VFX and SFX](VFX-and-SFX.md) | 19 effect layer types and layered sounds |

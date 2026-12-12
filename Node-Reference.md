@@ -34,6 +34,7 @@ Listed from `Graphs.TYPES` by `/mvhc docs`. A move graph runs at most 256 steps 
 | `on_equip` | Armor equipped: Runs when a heropack armor piece is put on | out | `item` (text) | `item` (text), `slot` (text) |
 | `on_unequip` | Armor unequipped: Runs when a heropack armor piece is removed | out | `item` (text) | `item` (text), `slot` (text) |
 | `on_form_change` | Form changed: Runs when the hero switches form | out | - | `from` (text), `to` (text) |
+| `on_clip_mark` | Clip mark: Runs when a server-driven animation timeline graph mark fires | out | `mark` (text) | `mark` (text), `clip` (text), `play_id` (number), `look` (point), `position` (point) |
 | `on_custom_event` | Custom event: Runs when a matching custom event is emitted | out | `event` (text) | `event_name` (text), `payload` (any) |
 
 ## flow
@@ -283,6 +284,15 @@ Listed from `Graphs.TYPES` by `/mvhc docs`. A move graph runs at most 256 steps 
 | `grant_origin` | Grant origin: Unlocks and activates a hero origin on the player | out | `hero` (text) | - |
 | `revoke_origin` | Revoke origin: Revokes a hero origin from the player | out | `hero` (text) | - |
 | `has_origin` | Has origin?: Checks whether the player has unlocked a hero origin | pure | `hero` (text) | `value` (bool) |
+| `notice_create` | Create notice: Sends a new custom notice card to the player | out | `notice_id` (text, main), `title` (text), `notice_body` (text), `notice_icon` (text, i), `notice_sound` (text, off), `notice_bar` (text), `notice_life` (number 20…240, 70), `notice_value` (number 0…1000000, 0), `notice_goal` (number 0…1000000, 0) | - |
+| `notice_update` | Update notice: Updates an existing notice card by id | out | `notice_id` (text, main), `title` (text), `notice_body` (text), `notice_icon` (text, i), `notice_sound` (text, off), `notice_bar` (text), `notice_life` (number 20…240, 70), `notice_value` (number 0…1000000, 0), `notice_goal` (number 0…1000000, 0) | - |
+| `notice_close` | Close notice: Closes an active notice card by id | out | `notice_id` (text, main) | - |
+| `start_quest` | Start quest: Starts a tracked quest for the player | out | `quest` (text), `title` (text), `goal` (number 1…1000000, 1) | - |
+| `advance_quest` | Advance quest: Adds progress to a quest and grants optional XP/origin rewards on completion | out | `quest` (text), `amount` (number 1…1000000, 1), `reward_origin` (text), `reward_xp` (number 0…1000000, 0) | - |
+| `quest_progress` | Quest progress: Reads the player's current progress on a quest | pure | `quest` (text) | `value` (number) |
+| `quest_goal` | Quest goal: Reads the target goal of a quest | pure | `quest` (text) | `value` (number) |
+| `quest_active` | Quest active?: Checks whether a quest is currently active and incomplete | pure | `quest` (text) | `value` (bool) |
+| `quest_done` | Quest done?: Checks whether a quest has been completed | pure | `quest` (text) | `value` (bool) |
 
 ## text
 

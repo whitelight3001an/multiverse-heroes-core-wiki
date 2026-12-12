@@ -121,7 +121,7 @@ The **Animation Editor** now includes:
 - **8 Animation Presets:** Apply ready hero poses (`Telekinesis Cast`, `Beam Channel`, `Power Charge`, `Punch Combo`, `Hover Float`, `Hero Landing`, `Guard Block`, `Slash Swing`) in one click.
 - **Mirror L/R & Copy/Paste:** Mirror limb tracks between left and right arms/legs, or copy and paste keyframes across ticks and bones.
 - **Direct Blockbench Import:** Paste a `.animation.json` or `.bbmodel` path directly inside the Animation Editor to import clips.
-- **Timeline VFX & SFX Events:** Attach timed VFX or SFX markers (`events`) right onto the animation timeline.
+- **Timeline Events (Graph, SFX, VFX) (1.6.0):** Attach **Graph** (`on_clip_mark`), **Sound (SFX)**, and **Visual Effect (VFX)** marks on the animation timeline. Marks run on the server on their exact tick; looping clips support per-mark **Every lap** firing. Drag marks on the strip, copy/remove them, undo with **Ctrl+Z** (32 steps), inspect **Uses** (and split off a clip's copy), create new effects directly into the FX Studio and return, and test live with **Try in world** + per-mark server trace.
 
 ## 1.5.0 Studio & Creator Upgrades
 
@@ -129,9 +129,10 @@ The **Animation Editor** now includes:
 - **3D Hero Codex & Showcase (`Guide → Hero Codex`):** 3-column encyclopedia with pack tabs, search across lore and media appearances (`appearances`), auto-rotating 3D preview, power list, base stats, and unlock origin info.
 - **Custom Block Family & Origin Serum Creator (`Items → Block & Serum Creator`):** Create custom blocks from 8 vanilla families (`stone`, `metal`, `glass`, `wood`, `ore`, `light`, `altar`, `pedestal`) or origin serum items directly inside F8.
 - **In-Game Community Pack Browser (`Guide → Discover Community Packs`):** Browse and install verified HTTPS sealed `.mvhcpack` archives with SHA-256 verification, plus a one-click **Open Wiki** button.
-- **Studio Auto-Save & Crash Recovery:** Automatically snapshots active Studio drafts to prevent losing work.
+- **Studio Auto-Save & Crash Recovery Review (1.6.0):** Automatically snapshots active Studio drafts and lets you compare the last working version, your draft, and field differences side by side before restoring.
 - **Interactive In-Game Studio Tour:** Guided step-by-step walkthrough right inside F8.
 - **Prefab Library:** Insert reusable power and effect templates in one click.
-- **Co-op Studio Sync:** Tracks multi-editor presence and tab conflicts on multiplayer servers.
+- **Co-op Studio Sync & Field Merge (1.6.0):** Tracks multi-editor presence and merges edits to different fields of the same pack automatically, surfacing only true same-field conflicts.
+- **Notice Designer (1.6.0):** Design custom notice cards inside F8 with icon, translatable title, `{value}/{goal}` placeholders, progress bar, sound, duration, and a live rehearsal that never touches real history.
 - **Graph Editor `Tidy` & `Clean`:** Topological auto-layout (`Tidy`) and unused orphan node pruning (`Clean`).
 - **Model & Item Upgrades:** Emissive texture and idle animation selectors in `Model Editor`, `accessory_slot` selector in `Items`, and expanded GeckoLib/Bedrock/Blockbench external animation import.
