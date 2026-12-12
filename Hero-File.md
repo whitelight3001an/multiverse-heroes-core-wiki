@@ -122,6 +122,25 @@ The player switches sets with **[**. Up to 11 key moves fit in a set. The same m
 - `cost` is the skill points needed.
 - `requires` lists skills that must be unlocked first.
 - `bonus` adds stats.
+- `max_rank` (1–10) makes a multi-rank skill; `modifiers` can hold `cooldown_mult`, `cost_mult`, `damage_mult`, `range_mult`, `ability`, `fx` and `unlock_abilities`.
+- `exclusive_group`: only one skill of the same group can be owned.
+- `icon`: an item id (`minecraft:feather`) or a pack texture (`mypack:textures/icons/dash.png`). `badge`: a short corner tag.
+- `size` (0.6–1.8) scales the skill button.
+- `hidden: true` shows `???` until every skill in `requires` is owned.
+
+The tree has no fixed direction: place skills anywhere and pipes follow. Hero-level options:
+
+```json
+"skill_style": { "owned": "#4FB55A", "open": "#E3B341", "locked": "#5A5F66" },
+"skill_zones": [ { "name": "Body", "x": 0, "y": 1, "w": 2, "h": 2, "color": "#D9534F" } ],
+"mastery": true
+```
+
+- `skill_style` recolours the three states (unlocked / unlockable / locked).
+- `skill_zones` draws named, coloured areas behind branches (in F8: *Zone from this branch*).
+- `mastery` (default on): each power gains levels I–V at 20/60/140/280/500 uses, +3% damage and −2% cooldown per level. Set `false` to turn it off.
+
+In game: type to search, arrows move, Enter unlocks, Home resets the view, respec asks twice. The F8 Skill Tree editor adds skills by clicking empty cells, moves them by dragging and can auto-arrange the tree (top to bottom, bottom to top, left to right, right to left, from the centre, star, zigzag).
 
 A move with `"requires_skill": "<skill id>"` stays locked until that skill is bought. Hero level is `floor(sqrt(xp / 25))`, up to 50, with one point per level.
 

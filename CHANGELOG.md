@@ -4,6 +4,44 @@ Back to [Home](README.md)
 
 Downloads: [CurseForge](https://www.curseforge.com/minecraft/mc-mods/multiverse-heroes-core/files)
 
+## 1.7.0 — 2026-12-12
+### Skill Tree, rebuilt
+- **Any direction:** trees can grow top-down, bottom-up, sideways or out from the centre. Pipes bend along the main axis between two skills, so every layout reads correctly.
+- **Three clear states:** green = unlocked, pulsing gold = can be unlocked now, grey with a padlock = locked (red for a blocked exclusive path). A legend sits under the tree and each hero can recolour the states with `skill_style`.
+- **Ranks, modifiers and paths:** multi-rank skills (`0/3`), cooldown / cost / damage / **range** modifiers (range now really changes melee, cone, sweep, slam and beam reach), new abilities from skills, evolved effects at max rank, exclusive paths and respec.
+- **Hidden skills:** `"hidden": true` shows `???` until the skills before it are owned.
+- **Zones:** `skill_zones` split the tree into named, coloured areas (Attack, Defence, Movement…).
+- **Unlock animation:** light runs down the pipe, the skill flashes and chimes.
+- **Search and keyboard:** just type to search (matches glow, the rest fade), arrows move between skills, Enter unlocks, Home resets the view.
+- **Mini map** for trees bigger than the window, and a **two-step respec** ("Sure?") so you never reset by accident.
+- **Mastery:** every power levels up with use (I–V at 20/60/140/280/500 uses): +3% damage and −2% cooldown per level, a notice on level up and progress bars in the tree. Turn it off per hero with `"mastery": false`.
+
+### Skill Tree Editor (F8)
+- Click an empty cell to add a skill (linked to the selected one), drag to move, drop on another skill to swap.
+- Per-skill **button size**, **icon picker** (every item plus your pack textures), hidden toggle, badge, rank, modifiers.
+- **Auto layout** in 7 shapes: top to bottom, bottom to top, left to right, right to left, from the centre, star, zigzag.
+- **Zone from this branch**, zone names and colours, state colours, copy / paste the whole tree. The grid grows with the window.
+
+### Power tools
+- **Power Recipe (Power DNA):** build a power from four cards (comes from / shape / motion / effect) plus colour, damage, cooldown and range. It writes a real, valid graph you can keep editing.
+- **Copy / paste** abilities and whole skill trees through the clipboard, with safe unique ids.
+- **Prefabs:** "Save as prefab" turns damage, range, ticks and other numbers into settings; "Insert prefab" opens a form with sliders.
+
+### Feel and input
+- **Combo chains and finishers:** `combo_advance`, `combo_reset`, `combo_count`, `combo_finisher_ready`, `on_combo_finisher`.
+- **Hitstop / impact camera:** the `hitstop` node now gives a visible FOV kick and shake (Impact feel setting 0–100%).
+- **Mouse wheel input:** `scroll_up` / `scroll_down` abilities.
+
+### Bosses, quests, menus
+- **Multi-phase bosses** with their own boss bar (title, colour, damage and effects change at health thresholds).
+- **Pinned quest tracker** on the HUD, **NPC Dialogue 2.0** (portrait, typing text, 1–4 keys), **Ability Wheel 2.0** (live cooldown fill, active / passive look).
+- Effects can attach to a **target**, a **block face** or **between** two points; the FX editor shows a live **cost meter**.
+
+### Changes
+- **The mod now ships with no heroes.** Create your own in F8, or get the starter pack with `/mvhc example`.
+- Boss bars leave players who change dimension; notice cards keep space for vanilla toasts.
+- Faster skill screen (skill points are counted once per frame).
+
 ## 1.6.0 — 2026-12-12
 
 ### Animation Timeline Events (server-driven)

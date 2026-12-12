@@ -136,3 +136,15 @@ The **Animation Editor** now includes:
 - **Notice Designer (1.6.0):** Design custom notice cards inside F8 with icon, translatable title, `{value}/{goal}` placeholders, progress bar, sound, duration, and a live rehearsal that never touches real history.
 - **Graph Editor `Tidy` & `Clean`:** Topological auto-layout (`Tidy`) and unused orphan node pruning (`Clean`).
 - **Model & Item Upgrades:** Emissive texture and idle animation selectors in `Model Editor`, `accessory_slot` selector in `Items`, and expanded GeckoLib/Bedrock/Blockbench external animation import.
+
+## Skill Tree editor
+
+- Click an empty cell to add a skill (it is linked to the selected skill), drag to move, drop on another skill to swap.
+- Each skill: name, description, icon (Pick icon: every item plus pack textures), button size, cost, level, max rank, badge, exclusive group, modifiers, bonus, *Hidden until unlocked*.
+- Tree settings (nothing selected): auto layout in 7 shapes, copy / paste the tree, state colours and zones (*Zone from this branch* on a skill).
+
+## Power Recipe, sharing and prefabs
+
+- **Power recipe** on an ability: pick four cards (comes from, shape, motion, effect) plus colour, damage, cooldown and range; Apply writes a normal graph.
+- **Copy / Paste** puts an ability or a skill tree on the clipboard as JSON; pasting keeps ids unique.
+- **Save as prefab** turns numeric node settings (damage, range, ticks…) into prefab settings; **Insert prefab** opens a form with a slider per setting.
