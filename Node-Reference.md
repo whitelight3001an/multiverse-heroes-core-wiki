@@ -36,6 +36,9 @@ Listed from `Graphs.TYPES` by `/mvhc docs`. A move graph runs at most 256 steps 
 | `on_form_change` | Form changed: Runs when the hero switches form | out | - | `from` (text), `to` (text) |
 | `on_clip_mark` | Clip mark: Runs when a server-driven animation timeline graph mark fires | out | `mark` (text) | `mark` (text), `clip` (text), `play_id` (number), `look` (point), `position` (point) |
 | `on_custom_event` | Custom event: Runs when a matching custom event is emitted | out | `event` (text) | `event_name` (text), `payload` (any) |
+| `on_achievement` | Achievement earned: Runs when the hero completes an achievement | out | `achievement` (text) | `achievement` (text) |
+| `on_combo_finisher` | Combo finisher ready: Runs when a combo chain reaches its max count | out | - | `count` (number) |
+| `on_skill_unlock` | Skill unlocked: Runs when a hero skill is unlocked or upgraded | out | `skill` (text) | `skill` (text), `rank` (number) |
 
 ## flow
 
@@ -82,7 +85,7 @@ Listed from `Graphs.TYPES` by `/mvhc docs`. A move graph runs at most 256 steps 
 | `telekinesis_throw` | Telekinesis throw: Launches the currently grabbed target forward with impact damage | out | `speed` (number 0.5…5, 2)*, `damage` (number 0…60, 8)* | - |
 | `throw_return` | Throw & return: Throws a boomerang/shield projectile that ricochets between targets and returns | out | `range` (number 3…48, 16)*, `damage` (number 0…60, 8)*, `bounces` (number 1…8, 3)* | - |
 | `beam_clash` | Beam clash: Fires a beam that can lock into a power struggle against opposing beams | out | `range` (number 4…64, 20)*, `power` (number 1…100, 10)*, `damage` (number 0…100, 14)* | - |
-| `team_up` | Team-up attack: Combines energy with a nearby partner hero for a boosted AoE strike | out | `partner` (text), `radius` (number 4…32, 10)*, `damage` (number 0…120, 18)* | - |
+| `team_up` | Team-up attack: Combines energy with a nearby partner hero for a boosted AoE strike | out | `partner` (text)*, `radius` (number 4…32, 10)*, `damage` (number 0…120, 18)* | - | 
 | `combo_step` | Combo step: Advances and returns the player's current melee combo step within the time window | pure | `max_steps` (number 2…6, 3)*, `window_ticks` (number 5…100, 30)* | `value` (number) |
 
 ## move
@@ -137,7 +140,8 @@ Listed from `Graphs.TYPES` by `/mvhc docs`. A move graph runs at most 256 steps 
 | `stop_sfx` | Stop custom SFX: Stops a looping custom SFX sound | out | `sfx` (text), `entity` (target, self)* | - |
 | `show_title` | Show title / text: Shows text in actionbar, chat, title, or subtitle | out | `entity` (target, self)*, `mode` (choice actionbar/chat/title/subtitle, actionbar), `text` (text)*, `fade_in` (number 0…200, 10)*, `stay` (number 1…600, 40)*, `fade_out` (number 0…200, 10)* | - |
 | `camera_fx` | Camera FX: Smoothly animates client camera FOV zoom and roll | out | `zoom` (number -40…40, -10)*, `roll` (number -30…30, 0)*, `duration` (number 1…200, 14)*, `ease` (choice out/linear/in/in_out/overshoot/hold, out) | - |
-| `screen_fx` | Screen overlay FX: Plays a timed full-screen visual overlay on the client | out | `mode` (choice vignette/speed_lines/scanlines/chromatic/radial_flash, vignette), `color` (text, FF2255), `alpha` (number 0.05…1, 0.55)*, `duration` (number 1…200, 16)*, `ease` (choice out/linear/in/in_out/overshoot/hold, out) | - |
+| `screen_fx` | Screen overlay FX: Plays a timed full-screen visual overlay on the client | out | `mode` (choice vignette/speed_lines/scanlines/chromatic/radial_flash, vignette), `color` (text, FF2255)*, `alpha` (number 0.05…1, 0.55)*, `duration` (number 1…200, 16)*, `ease` (choice out/linear/in/in_out/overshoot/hold, out) | - | 
+| `hitstop` | Impact hitstop: Sends a short impact hitstop and camera feel cue | out | `ticks` (number 1…10, 3)*, `strength` (number 0.1…2, 1)* | - |
 
 ## logic
 
@@ -281,18 +285,24 @@ Listed from `Graphs.TYPES` by `/mvhc docs`. A move graph runs at most 256 steps 
 | `flight_profile` | Flight profile: Applies a flight movement profile | out | `profile` (choice hover/jet/glide/rocket, hover), `speed` (number 0.1…3.2, 0.9)* | - |
 | `grapple_swing` | Grapple swing: Anchors to a nearby point for pendulum swinging | out | `range` (number 6…64, 24)*, `boost` (number 0.2…3, 0.9)*, `duration` (number 15…200, 60)* | - |
 | `has_accessory` | Has accessory: Checks if an accessory is equipped in the given slot | pure | `slot` (choice ring/amulet/belt/cape/wrist, ring) | `value` (bool) |
-| `grant_origin` | Grant origin: Unlocks and activates a hero origin on the player | out | `hero` (text) | - |
-| `revoke_origin` | Revoke origin: Revokes a hero origin from the player | out | `hero` (text) | - |
-| `has_origin` | Has origin?: Checks whether the player has unlocked a hero origin | pure | `hero` (text) | `value` (bool) |
-| `notice_create` | Create notice: Sends a new custom notice card to the player | out | `notice_id` (text, main), `title` (text), `notice_body` (text), `notice_icon` (text, i), `notice_sound` (text, off), `notice_bar` (text), `notice_life` (number 20…240, 70), `notice_value` (number 0…1000000, 0), `notice_goal` (number 0…1000000, 0) | - |
-| `notice_update` | Update notice: Updates an existing notice card by id | out | `notice_id` (text, main), `title` (text), `notice_body` (text), `notice_icon` (text, i), `notice_sound` (text, off), `notice_bar` (text), `notice_life` (number 20…240, 70), `notice_value` (number 0…1000000, 0), `notice_goal` (number 0…1000000, 0) | - |
-| `notice_close` | Close notice: Closes an active notice card by id | out | `notice_id` (text, main) | - |
-| `start_quest` | Start quest: Starts a tracked quest for the player | out | `quest` (text), `title` (text), `goal` (number 1…1000000, 1) | - |
-| `advance_quest` | Advance quest: Adds progress to a quest and grants optional XP/origin rewards on completion | out | `quest` (text), `amount` (number 1…1000000, 1), `reward_origin` (text), `reward_xp` (number 0…1000000, 0) | - |
-| `quest_progress` | Quest progress: Reads the player's current progress on a quest | pure | `quest` (text) | `value` (number) |
-| `quest_goal` | Quest goal: Reads the target goal of a quest | pure | `quest` (text) | `value` (number) |
-| `quest_active` | Quest active?: Checks whether a quest is currently active and incomplete | pure | `quest` (text) | `value` (bool) |
-| `quest_done` | Quest done?: Checks whether a quest has been completed | pure | `quest` (text) | `value` (bool) |
+| `grant_origin` | Grant origin: Unlocks and activates a hero origin on the player | out | `hero` (text)* | - | 
+| `revoke_origin` | Revoke origin: Revokes a hero origin from the player | out | `hero` (text)* | - | 
+| `has_origin` | Has origin?: Checks whether the player has unlocked a hero origin | pure | `hero` (text)* | `value` (bool) | 
+| `notice_create` | Create notice: Sends a new custom notice card to the player | out | `notice_id` (text, main)*, `title` (text)*, `notice_body` (text)*, `notice_icon` (text, i)*, `notice_sound` (text, off)*, `notice_bar` (text)*, `notice_life` (number 20…240, 70)*, `notice_value` (number 0…1000000, 0)*, `notice_goal` (number 0…1000000, 0)* | - | 
+| `notice_update` | Update notice: Updates an existing notice card by id | out | `notice_id` (text, main)*, `title` (text)*, `notice_body` (text)*, `notice_icon` (text, i)*, `notice_sound` (text, off)*, `notice_bar` (text)*, `notice_life` (number 20…240, 70)*, `notice_value` (number 0…1000000, 0)*, `notice_goal` (number 0…1000000, 0)* | - | 
+| `notice_close` | Close notice: Closes an active notice card by id | out | `notice_id` (text, main)*, `title` (text)*, `notice_body` (text)*, `notice_icon` (text, i)*, `notice_sound` (text, off)*, `notice_bar` (text)*, `notice_life` (number 20…240, 70)*, `notice_value` (number 0…1000000, 0)*, `notice_goal` (number 0…1000000, 0)* | - | 
+| `start_quest` | Start quest: Starts a tracked quest for the player | out | `quest` (text)*, `title` (text)*, `goal` (number 1…1000000, 1)* | - | 
+| `advance_quest` | Advance quest: Adds progress to a quest and grants optional XP/origin rewards on completion | out | `quest` (text)*, `amount` (number 1…1000000, 1)*, `reward_origin` (text)*, `reward_xp` (number 0…1000000, 0)* | - | 
+| `quest_progress` | Quest progress: Reads the player's current progress on a quest | pure | `quest` (text)* | `value` (number) | 
+| `quest_goal` | Quest goal: Reads the target goal of a quest | pure | `quest` (text)* | `value` (number) | 
+| `quest_active` | Quest active?: Checks whether a quest is currently active and incomplete | pure | `quest` (text)* | `value` (bool) | 
+| `quest_done` | Quest done?: Checks whether a quest has been completed | pure | `quest` (text)* | `value` (bool) | 
+| `combo_advance` | Advance combo: Increments the player's combo counter within a tick window | out | `window` (number 5…200, 60)*, `max` (number 2…20, 4)* | - |
+| `combo_count` | Combo count: Reads the player's current combo count | pure | - | `value` (number) |
+| `combo_finisher_ready` | Finisher ready?: Checks if the player's combo finisher is ready | pure | - | `value` (bool) |
+| `combo_reset` | Reset combo: Clears the player's active combo chain | out | - | - |
+| `skill_rank` | Skill rank: Reads the player's current rank for a skill | pure | `skill` (text)* | `value` (number) |
+| `spawn_boss` | Spawn boss: Summons a boss from this hero's Boss Designer list | out | `boss` (text)* | - |
 
 ## text
 
@@ -325,10 +335,11 @@ Listed from `Graphs.TYPES` by `/mvhc docs`. A move graph runs at most 256 steps 
 | `break_block` | Break block: Break a nearby editable block, optionally dropping its items. | out | `at` (point, point)*, `drop_items` (bool, false)* | - |
 | `place_block` | Place block: Place a registered block only into a replaceable nearby space. | out | `at` (point, point)*, `block` (text, minecraft:stone) | - |
 | `spawn_entity` | Spawn vanilla entity: Spawn a summonable vanilla type at a safe point, up to eight per graph run. | out | `at` (point, point)*, `entity` (entity, minecraft:wolf), `count` (number 1…8, 1)* | `entity` (entity) |
-| `debris_burst` | Debris burst: Launches real world blocks into the air and auto-regenerates them block-by-block | out | `radius` (number 1…6, 3.5)*, `power` (number 0.3…3, 1.2)*, `regen_ticks` (number 40…2400, 200)* | - |
+| `debris_burst` | Debris burst: Launches real world blocks into the air and auto-regenerates them block-by-block | out | `radius` (number 1…6, 3.5)*, `power` (number 0.3…3, 1.2)*, `regen_ticks` (number 40…2400, 200)*, `quota` (number 1…128, 36)* | - | 
 | `time_field` | Time field: Opens a zone that freezes projectiles and slows mobs | out | `radius` (number 4…32, 14)*, `duration` (number 20…400, 100)* | - |
 | `combat_portal` | Combat portal: Opens a linked two-way portal ahead for instant traversal | out | `distance` (number 5…48, 16)*, `duration` (number 40…600, 160)* | - |
 | `mirror_dimension` | Mirror dimension: Opens a localized pocket battle zone around the caster | out | `radius` (number 6…36, 18)*, `duration` (number 40…1200, 200)* | - |
+| `break_blocks` | Break blocks (budgeted) | out | `radius` (number 1…8, 3)*, `quota` (number 1…128, 12)*, `regen_ticks` (number 40…2400, 200)* | - |
 
 `*` marks inputs that take a data wire or an `=` expression (graph format 3). Pin types: `exec` #FFFFFF, `number` #4C8DF6, `bool` #2EC4B6, `text` #5BC85B, `entity` #F28C28, `point` #A66CFF, `list` #F2A65A, `any` #9AA0A6.
 Limits per trigger: 1024 value reads, call depth 8, loops 256.

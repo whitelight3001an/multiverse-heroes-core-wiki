@@ -4,6 +4,77 @@ Back to [Home](README.md)
 
 Downloads: [CurseForge](https://www.curseforge.com/minecraft/mc-mods/multiverse-heroes-core/files)
 
+## 1.9.0 — 2026-12-14
+
+### Combat depth
+- **Reactions** (`reactions` in `pack.json`): a status on the victim plus a damage type triggers a reaction — bonus damage, status apply or clear, a per-reaction cooldown and the `on_reaction` graph event. Eight ready reactions ship in the library (freeze + physical → shatter, freeze + fire → steam burst, bleed + sonic → stagger, ...).
+- **Weakness sources:** heroes can declare `stats.weak_items` (item id, `#tag`, `ns:*`), `stats.weak_biomes` (biome id or `#tag`) and `stats.weak_mult`; carrying a weak item or standing in a weak biome lowers the hero's outgoing damage.
+- **Threat Director** (`threat` in hero JSON, off by default via `config.json` `threat_director`): hero damage builds attention; crossing a band spawns the configured counter team and their hits are typed as the hero's weakness.
+- **Street events** (`events` in `pack.json`): weighted, biome/time/cooldown-aware world events that spawn mobs or a boss, grant XP, show a notice and fire `on_street_event`.
+- **Budgeted destruction:** `debris_burst` gains a `quota` parameter; a new `break_blocks` node breaks up to a quota inside a radius and restores the blocks later; Java protectors (`WorldRegen.PROTECT`) can block edits.
+
+### Authors and Studio
+- **Heropack recipes** (`recipes/*.json`): `crafting_shaped` and `crafting_shapeless` recipes using vanilla items, pack items (`pack:id`), `#tags` or alternative lists. They are injected into the server recipe manager and work in the crafting table.
+- **Animation tools:** mirror the whole clip (`<id>_mirror`), per-key cubic-bezier `curve: [x1,y1,x2,y2]` with editor sliders, onion-skin previews of the previous/next key, and new `kick` and `dodge` presets (10 presets total).
+- **Graph profile heat map:** debugger traces carry per-node nanoseconds; execution path rows show the duration of every visit and the hottest nodes light up from green to red on the canvas.
+- **Single-hero share file (`.mvhchero`):** export one hero with its records and assets into one Ed25519-signed archive (`/mvhc share export`) and import it as a new pack (`/mvhc share import`).
+- **HUD behaviors:** HUD elements support `anim` (smoothing seconds), `ghost` (lagging ghost bar), `hit` (shake + glow on hurt), `ring` (cooldown ring) and graph variable/bar bindings (`var:name`, `bar:name`); all four are editable in the HUD designer.
+- **Pack tests:** heroes can declare `tests`; `/mvhc packtest start|stop` records a baseline and checks dummy damage/hits, bars and variables, firing `on_packtest`.
+- **Bedrock export:** `/mvhc export bedrock <pack> <path>` converts heropack items, recipes, item textures and language files into a `.mcaddon` (behavior + resource pack).
+- **Accessory slots:** items with `accessory_slot` can be equipped and unequipped by right-clicking; swapping returns the previous item.
+
+### Accessibility and polish
+- New **Reduce motion** setting; screen shake is capped at 60% and screen flash at 80%; Reduce motion zeroes shake, flash and impact feel.
+- Colour-blind friendly pattern strips on status chips; plain-text SFX subtitles are converted to generated language keys so vanilla subtitles show them.
+- **Photo Mode (F9):** pauses the single-player world, hides the HUD, switches to a third-person front camera with free camera movement (WASD/space/shift, drag to look, scroll for FOV), opens a pose library built from the animation presets (`[` `]` pose, `,` `.` pose time), `P` clean view, `R` reset. Closing restores camera type, HUD and poses.
+- Hero Codex lists weaknesses and pack recipes; `/mvhc codex` opens it. `/mvhc threat` shows the current threat band.
+- New graph nodes: `break_blocks`, `hitstop`, `spawn_boss`, `combo_advance`, `combo_reset`, `combo_count`, `combo_finisher_ready`, `on_combo_finisher`, `on_skill_unlock`, `skill_rank`, `on_achievement`.
+
+### Fixes
+- Key layout migration now includes the new Photo Mode key.
+- The graph debugger panel keeps its compact height on small screens (timings live in the execution path list).
+
+## 1.8.0 — 2026-12-13
+
+### Custom HUD Designer (new)
+- Press **F7** to open the HUD designer and build your own HUD instead of the core panel.
+- Four starting templates: **Core panel**, **List** (text lines top-left), **Edges** (bars bottom-left, power icons on the right) and **Corner** (compact bottom-right block).
+- Add text, bars, power lists, images and boxes; drag them anywhere. Elements snap to 9 screen anchors, so the layout keeps its place on every window size and GUI scale.
+- Text supports placeholders such as `{hero}`, `{health}`, `{level}`, and elements can show only when a condition is true.
+- Images and bar fills can use any texture from your heropack, including ones drawn in the pixel editor.
+- Save the layout for yourself, or attach it to a hero (`hud_layout`) so everyone who plays that hero gets it.
+- Undo (Ctrl+Z), arrow-key nudging, Delete, and a movable side panel.
+
+### Custom Boss Bars (new)
+- Bosses can use a custom bar: fill colour, width, height, optional frame and fill images, and phase notches.
+- Set it in the Boss Designer with a live preview, or in JSON with `"bar": {...}`. `"style": "vanilla"` keeps the normal bar.
+
+### Boss Designer (new)
+- Create bosses with health, bar colour and up to 8 phases (threshold, title, colour, damage boost, message, effect).
+- Test a boss in-world with one click. New `spawn_boss` graph node.
+
+### Training Dummy (new)
+- Spawn a 1000 HP training dummy from the Studio to test powers and see damage numbers. It heals itself.
+
+### Node editor
+- Press **H** for the undo history panel: every change is listed with a short label; click an entry to jump back to it.
+
+### Pack loading
+- Heropacks now load once while Minecraft starts, in the background. Joining a world no longer reloads anything.
+- After changing a pack while the game is open, refresh with **F8 → Reload Resources**, **Ctrl+R**, or `/mvhc reload`. A notice reminds you when packs changed.
+
+### Fixes and performance
+- Thread-safe caches for pack items, creative tabs and grants.
+- Text wrapping cache now respects the GUI scale (wrong line breaks after changing GUI scale).
+- Boss bars without a `bar` field no longer turn into a custom bar by accident.
+
+### Also in 1.8.0
+- **Damage numbers:** flying hit numbers with normal, critical (falling hits), heavy and blocked colours; client setting `damage_numbers`.
+- **Hero achievements** (`achievements`): goals on ability uses, level, skills, kills or active synergies; grants XP, a notice and the `on_achievement` event.
+- **Synergies** (`synergies`) and **team-ups** (`team_ups`): owned-skill combinations and nearby-partner bonuses that change cooldown/damage and unlock moves.
+- **Loadouts and skill codes:** save two skill builds (A / B) from the skill tree and copy/paste the tree as a `MVHC1.…` code (Ctrl+C / Ctrl+V).
+- **HUD layouts, bosses and boss bars** are documented on [Custom HUD and Boss Bars](Custom-HUD-and-Boss-Bars.md).
+
 ## 1.7.0 — 2026-12-12
 ### Skill Tree, rebuilt
 - **Any direction:** trees can grow top-down, bottom-up, sideways or out from the centre. Pipes bend along the main axis between two skills, so every layout reads correctly.

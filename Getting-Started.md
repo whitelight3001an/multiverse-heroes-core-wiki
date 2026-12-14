@@ -8,22 +8,20 @@ Back to [Home](README.md)
 2. Put `multiverseheroes-core-<version>.jar` (and Fabric API on Fabric) into `.minecraft/mods/`.
 3. Start the game and open a world.
 
-On the first launch the mod creates `.minecraft/mvhc/`, which holds:
+On the first launch the mod creates `.minecraft/mvhc/`, which holds `GUIDE_<language>.txt`, a short guide in your language. The world uses `mvhc/config.json` for [server settings](Commands-and-Settings.md).
 
-- `mvhc_example/`: the example heropack (**Storm Monk**, **Solar Sentinel**, **Volt Strider**, **Titan Vanguard**, **Astral Weaver**, and **Aegis Drone**)
-- `GUIDE_<language>.txt`: a short guide in your language
-
-The world uses `mvhc/config.json` for [server settings](Commands-and-Settings.md).
+The mod ships with **no bundled heroes**. Create one in F8 (**Wizard** / **New pack**, see [Your First Hero](Your-First-Hero.md)), or as an operator run `/mvhc example [archetype]` to generate a starter pack such as `ex_prism_wake` (archetypes: `prism_wake`, `cinder_stride`, `flint_bastion`, `knot_circle`, `rime_verse`, `keel_circuit`).
 
 Put a heropack folder or `.mvhcpack` archive in `.minecraft/mvhc/` before opening a singleplayer world. Pack textures, item icons, and creative tabs load automatically; you do not need to run `/reload`.
 
 ## Pick a hero
 
-Press **`\`** (backslash) to open **Hero select**, choose **Storm Monk** and press select. The hero panel appears in the top-left corner. It shows:
+Press **`\`** (backslash) to open **Hero select**, choose your hero and press select. The hero panel appears in the top-left corner. It shows:
 
 - health, energy, food and XP
 - your power cards and their keys
-- every custom bar of the hero (Storm Monk has **Chi**)
+- every custom bar of the hero (for example the Storm Monk example hero has **Chi**)
+- speed gears and extra bars inside the same panel; **F7** opens the HUD designer if you want a different layout
 
 Vanilla hearts, hunger and XP bars are hidden while you are a hero.
 
@@ -38,7 +36,9 @@ To stop being a hero, use **Hero select** again or run `/mvhc hero clear`.
 | [ | Switch power set |
 | ] | Skill tree |
 | \ | Hero select |
+| F7 | HUD designer |
 | F8 | MVHC Studio |
+| F9 | Photo Mode |
 
 All keys can be changed in Options → Controls. Some moves use other inputs instead of a power key, such as left click, right click, double jump or double sneak. The HUD shows the input next to the move.
 

@@ -24,7 +24,14 @@ Each hero is one file: `heroes/<hero_id>.json`. Every field is optional except t
   "passives": [ ],
   "functions": [ ],
   "grant": { },
-  "hud": [ ]
+  "hud": [ ],
+  "hud_layout": { },
+  "bosses": [ ],
+  "achievements": [ ],
+  "synergies": [ ],
+  "team_ups": [ ],
+  "threat": { },
+  "tests": [ ]
 }
 ```
 
@@ -63,13 +70,17 @@ Stats change the player directly, with no potions:
   "knockback_resistance": 20, "step": 0, "reach": 0, "safe_fall": 12,
   "no_fall_damage": false,
   "resist": { "fire": 0.5 },
-  "weak": { "ice": 1.5 }
+  "weak": { "ice": 1.5 },
+  "weak_items": [ "#minecraft:swords" ],
+  "weak_biomes": [ "minecraft:desert" ],
+  "weak_mult": 0.5
 }
 ```
 
 - `health`, `armor`, `toughness`, `damage`, `step`, `reach` and `safe_fall` are added to the vanilla value. `health: 10` means 5 extra hearts.
 - `walk_speed`, `sprint_speed`, `jump`, `scale` and `knockback_resistance` are percentages. `sprint_speed` only applies while sprinting, so normal walking stays at vanilla speed.
 - `resist` and `weak` change damage per damage type. See [Combat and Status Effects](Combat-and-Status.md).
+- `weak_items`, `weak_biomes` and `weak_mult` (1.9.0) weaken the hero's outgoing damage while they carry a listed item (`#tag` or `ns:*` allowed) or stand in a listed biome (`#tag` allowed). See [Combat and Status Effects](Combat-and-Status.md#weakness-sources-190).
 
 ## Bars
 
@@ -144,6 +155,8 @@ In game: type to search, arrows move, Enter unlocks, Home resets the view, respe
 
 A move with `"requires_skill": "<skill id>"` stays locked until that skill is bought. Hero level is `floor(sqrt(xp / 25))`, up to 50, with one point per level.
 
+Inside the skill tree screen, **Save** switches the **A** / **B** buttons between loading and saving two loadouts per hero (loading resets the tree and buys the saved skills back in order). **Code** copies the current tree as a `MVHC1.…` code; Ctrl+C copies it and Ctrl+V applies a pasted code for the same hero.
+
 ## Passives
 
 `passive` is one graph that always runs. Events: `on_activate`, `on_deactivate`, `on_tick`, `on_hit` and `on_hurt`.
@@ -185,6 +198,62 @@ Up to 8 extra rows under the hero bars:
 - `when`: optional condition.
 
 A `var` entry needs a variable with `"sync": true`.
+
+For a full custom HUD (or a per-hero layout), see [Custom HUD and Boss Bars](Custom-HUD-and-Boss-Bars.md): `hud_layout` may be a template name or an object of elements.
+
+## Bosses
+
+```json
+"bosses": [ { "id": "storm_warden", "name": "Storm Warden", "health": 300, "color": "blue",
+              "bar": { "color": "33CCFF", "width": 220, "height": 8, "marks": true },
+              "phases": [ { "at": 0.5, "title": "Phase II", "color": "red", "damage": 1.5, "message": "The storm rises!" } ] } ]
+```
+
+Up to 8 phases per boss (threshold `at` 0.01–0.99, optional `fx`, `damage` boost, `message`, `color`). Spawn one from a graph with `spawn_boss` (`boss` = id) or from the Boss Designer's **Test** button. Bar fields are described in [Custom HUD and Boss Bars](Custom-HUD-and-Boss-Bars.md#custom-boss-bars).
+
+## Achievements (1.8.0)
+
+```json
+"achievements": [
+  { "id": "first_blood", "name": "First Blood", "goal": { "type": "kills", "count": 1 }, "xp": 50 },
+  { "id": "palm_master", "name": "Palm Master", "goal": { "type": "uses", "ability": "palm_strike", "count": 50 }, "xp": 100 },
+  { "id": "level_ten", "name": "Level 10", "goal": { "type": "level", "value": 10 }, "xp": 200 },
+  { "id": "pair", "name": "Synergy", "goal": { "type": "synergies", "count": 2 }, "xp": 100 }
+]
+```
+
+- `goal.type`: `uses` (ability id in `ability`, target in `count`), `level` (`value`), `skills` (`count` of unlocked skills), `kills` (`count` of player kills) or `synergies` (`count` of active synergies).
+- When reached the achievement is marked done once: `xp` (0–100000) is granted, a gold notice is shown and `on_achievement` fires with `achievement`.
+
+## Synergies and team-ups (1.8.0)
+
+```json
+"synergies": [ { "id": "storm_echo", "name": "Storm Echo", "skills": [ "iron_body", "swift_feet" ],
+                 "ability": "", "cooldown_mult": 0.8, "damage_mult": 1.2, "unlock_abilities": [ "thunder_clap" ] } ],
+"team_ups": [ { "id": "storm_pair", "name": "Storm Pair", "with": [ "other_pack:hero" ],
+                "radius": 10, "cooldown_mult": 0.85, "damage_mult": 1.15, "unlock_abilities": [] } ]
+```
+
+- A **synergy** is active while every skill in `skills` is owned. Active synergies multiply cooldown and damage (`cooldown_mult`, `damage_mult`; `ability` empty = every move, otherwise that move id) and `unlock_abilities` makes moves usable without their skill.
+- A **team-up** works like a synergy while another hero player whose hero id is in `with` (`*` or empty = any hero) stands within `radius` (1–48, default 10). It is checked every 10 ticks and shows a notice when it turns on.
+- Both feed the `team_ups`/`synergies` fields used by `skill`/`requires` checks and the `synergies` achievement goal.
+
+## Threat (1.9.0)
+
+`"threat": { "enabled": true, "per_damage": 1, "decay": 0.05, "bands": [ ... ] }` — the optional Threat Director. See [Combat and Status Effects](Combat-and-Status.md#threat-director-190).
+
+## Pack tests (1.9.0)
+
+```json
+"tests": [
+  { "id": "palm_hits_dummy", "dummy_damage_min": 8, "dummy_hits_min": 1, "bar": "energy", "bar_max": 20 },
+  { "id": "charge_rises", "var": "charge", "var_min": 1 }
+]
+```
+
+- `dummy_damage_min` / `dummy_damage_max`, `dummy_hits_min` / `dummy_hits_max`: total damage and hit count on all training dummies within 64 blocks between `/mvhc packtest start` and `stop`.
+- `bar` with `bar_min` / `bar_max`, `var` with `var_min` / `var_max`: the current bar / graph variable value at `stop`.
+- Up to 32 tests. `stop` reports each result as a notice and fires `on_packtest` with `passed`, `failed` and `tests`.
 
 ## Tags
 

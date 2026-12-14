@@ -74,7 +74,7 @@ A graph is a list of **nodes** and the **links** between them:
 - A **link** says which node runs next. Most nodes have one `out` port. Some have more: `branch` has `yes` and `no`, `repeat` has `each` and `done`, `projectile` has `out` and `hit`, and `spend` has `out` and `fail`.
 - Targets flow along the run. `melee`, `cone` or `beam` set the targets, and the next nodes act on them, for example `particles` with `"at": "targets"`.
 
-All 226 nodes are listed in the [Node Reference](Node-Reference.md), grouped as event, flow, combat, move, self, show, logic, math, var, entity, hero, text and world.
+All 271 nodes are listed in the [Node Reference](Node-Reference.md), grouped as event, flow, combat, move, self, show, logic, math, var, entity, hero, text and world.
 
 ### Data wires (format 3+)
 

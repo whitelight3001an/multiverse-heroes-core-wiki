@@ -32,6 +32,7 @@ Each animation is a file in `animations/<name>.json`. Keyframes are set per bone
 | `scale` | Scale. |
 | `bend` | Elbow or knee bend, on arms and legs. |
 | `ease` | Curve to the next key: `linear`, `in`, `out`, `in_out`, `overshoot` or `hold`. |
+| `curve` | Optional `[x1, y1, x2, y2]` cubic-bezier easing to the next key (x values 0–1). When present it overrides `ease`; the Studio animation editor has sliders for it (1.9.0). |
 | `events` | Optional list of server-driven timeline marks: `{ "t": 6, "kind": "graph"\|"sfx"\|"fx", "ref": "...", "every_lap": false }`. |
 
 Channels (bones): `head`, `body`, `right_arm`, `left_arm`, `right_leg`, `left_leg`, `torso` (the upper body turns around the waist and carries the head and arms), `root` (the whole body), and any model group name.

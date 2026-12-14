@@ -16,6 +16,15 @@ You can share a pack in two ways:
 - **As a folder**: zip the `mvhc/<pack>/` folder. Anyone can open and edit it.
 - **As a `.mvhcpack` file**: export it from the Studio's **Build** tab. It loads straight from the file.
 
+## Sharing one hero (`.mvhchero`, 1.9.0)
+
+`/mvhc share export <hero> <path>` (operators) packs one hero into a single `.mvhchero` file:
+
+- `heroes/<hero>.json`, the pack's `pack.json`, every animation / model / effect / sound / item record the hero refers to, and the pack's `assets/<pack>/` files (each up to 256 KB, 2 MB total).
+- `share.json` with the format, pack and hero ids, author name and an **Ed25519 signature** (public key and fingerprint included; the sender's author key is created on first use).
+
+`/mvhc share import <path>` (operators) verifies the signature, validates the pack with the normal checks, writes it into `.minecraft/mvhc/<pack>/` and reloads the packs. Import refuses when the pack id already exists or the hero is a built-in hero, and rejects unsafe paths or oversized entries. Files keep the original pack id, so references inside the hero stay valid. The command reports whether the signature was verified.
+
 ## Sealing (author protection)
 
 Sealing protects the work of pack authors.

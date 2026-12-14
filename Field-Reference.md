@@ -10,19 +10,29 @@ Compact list of every heropack field, generated from the mod. Back to [Home](REA
 - `requires`: [{"pack": "other_pack", "min_version": "1.0"}] a pack whose needs are missing is not loaded
 - `mvhc_min`: "1.0.0" lowest core version
 - `damage_types`: [{"id", "name", "parent", "color"}] at most 32; custom damage types (built-in: `physical` `slash` `fire` `ice` `electric` `energy` `explosion` `poison` `sonic` `psychic` `magic`)
+- `reactions`: [{"id", "name", "status", "type", "damage_mult", "bonus_damage", "clear", "apply_status", "status_seconds", "status_level", "cooldown", "notify"}] at most 64; status + damage type reaction (1.9.0)
+- `events`: [{"id", "name", "time", "biome", "biomes", "weight", "cooldown", "mob", "count", "radius", "health", "boss", "xp", "message"}] at most 32; weighted street events (1.9.0)
 - `creative_tabs`: [{"id", "name", "icon_item", "icon_texture", "order", "layout"}] custom creative inventory tabs for pack items; `layout` is an ordered list of item ids (1.2.0+)
-- `items/<id>.json`: custom wearable armor, weapons, gadgets, icons, creative_tabs, and use_graph/equip_graph/attack_graph
+- `items/<id>.json`: custom wearable armor, weapons, gadgets, icons, creative_tabs, use_graph/equip_graph/attack_graph and `accessory_slot` (`ring` `amulet` `belt` `cape` `wrist`; right-click equip/unequip, 1.9.0)
+- `recipes/<id>.json`: {"type": "crafting_shaped"|"crafting_shapeless", "pattern"/"ingredients", "key", "result", "count"} crafting recipes for pack items (1.9.0)
 - `sfx/<id>.json`: custom layered sound events with volume/pitch variance, loop and .ogg files
 
 ## Hero
 
-- `stats`: {"health", "armor", "damage", "no_fall_damage", "resist": {"fire": 0.5}, "weak": {"sonic": 1.5}}
+- `stats`: {"health", "armor", "damage", "no_fall_damage", "resist": {"fire": 0.5}, "weak": {"sonic": 1.5}, "weak_items": [], "weak_biomes": [], "weak_mult": 0.5} (weakness sources 1.9.0)
 - `bars`: [{"id", "name", "max", "color", "regen", "delay", "start", "show"}] at most 8; regen per second, delay in seconds after spending
 - `vars`: [{"id", "default", "min", "max", "persistent", "sync"}] at most 32
 - `grant`: {"when": {"test":"marked_item","mark":"storm_suit"}, "priority": 0, "override": false} gives the hero while the condition holds and takes it back when it stops; a vanilla item gets a mark with `/give @s iron_chestplate[custom_data={mvhc:"storm_suit"}]`; a hero the player picked by hand is kept unless `override`
 - `hud`: [{"type": "var|active|text|icon", "var", "ability", "text", "texture", "name", "color", "max", "style": "bar|number|pips", "when"}] at most 8; drawn under the hero bars; a var needs "sync": true
 - `tags`: ["tech"] a tech hero loses its moves under emp
 - `passives`: [{"id", "name", "description", "graph"}] at most 16; toggleable per player (`on_activate`, `on_deactivate`, `on_tick`, `on_hit`, `on_hurt`)
+- `hud_layout`: template name or {"template", "clear_template", "replace_core", "elements": [{"type": "text|bar|powers|image|box", "anchor", "x", "y", "w", "h", "scale", "color", "back", "text", "value", "style", "texture", "fill_texture", "gap", "shadow", "when", "anim", "ghost", "hit", "ring"}]} (anim/ghost/hit/ring 1.9.0; `value`/`when` accept `var:name` and `bar:name`)
+- `bosses`: [{"id", "name", "health", "color", "bar": {"style", "color", "back", "width", "height", "text_color", "frame", "fill", "marks"}, "phases": [{"at", "id", "title", "color", "damage", "message", "fx"}]}] at most 8 phases (1.8.0)
+- `achievements`: [{"id", "name", "goal": {"type": "uses|level|skills|kills|synergies", "ability", "count", "value"}, "xp"}] (1.8.0)
+- `synergies`: [{"id", "name", "skills": [], "ability", "cooldown_mult", "damage_mult", "unlock_abilities": []}] (1.8.0)
+- `team_ups`: [{"id", "name", "with": [], "radius": 10, "cooldown_mult", "damage_mult", "unlock_abilities": []}] (1.8.0)
+- `threat`: {"enabled", "per_damage", "decay", "bands": [{"at", "name", "count", "mobs": [], "counter"}]} at most 8 bands; needs `threat_director` in config.json (1.9.0)
+- `tests`: [{"id", "dummy_damage_min", "dummy_damage_max", "dummy_hits_min", "dummy_hits_max", "bar", "bar_min", "bar_max", "var", "var_min", "var_max"}] at most 32 (1.9.0)
 
 ## Forms
 
@@ -32,7 +42,7 @@ Compact list of every heropack field, generated from the mod. Back to [Home](REA
   - `bend`: {"arms", "legs", "torso"}; `face`: {"layout": "calm|default|{...}", "expression", "look"}; `hair`: {"file": "pack:heads/x.json", "hide_with_helmet"}; `cape`: {"texture", "width", "length"}
   - expressions: `neutral` `determined` `angry` `effort` `pain` `surprised` `smile` `blow` `sad` `fury` `roar` `clench` `breath` `tired`
 - model: `groups` [{"name", "parent", "pivot", "rot"}], cube `group`, `faces` {"north": {"uv": [u0,v0,u1,v1], "rotation"}}
-- animation channels: `head` `body` `right_arm` `left_arm` `right_leg` `left_leg` `torso` `root` and model group names; key fields `rot` `pos` `scale` `bend`
+- animation channels: `head` `body` `right_arm` `left_arm` `right_leg` `left_leg` `torso` `root` and model group names; key fields `rot` `pos` `scale` `bend` `ease` `curve` ([x1,y1,x2,y2], 1.9.0)
 
 ## Move
 

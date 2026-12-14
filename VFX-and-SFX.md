@@ -93,6 +93,7 @@ A sound event can mix up to 16 layers:
 | `probability` | Chance that the layer plays. |
 | `weight` | Picks between files. |
 | `loop` | Loops on the entity until stopped with `stop_sfx`. |
+| `subtitle` | Shown by vanilla subtitles. Plain text is wrapped in a generated key `mvhc.subtitle.<pack>.<sfx>` and written to `assets/<pack>/lang/en_us.json` (1.9.0); a dotted translation key is used as-is. |
 
 Play it with the `play_sfx` node, or from an effect's `sound` layer. Custom `.ogg` files should be **mono**: Minecraft plays stereo files without position.
 

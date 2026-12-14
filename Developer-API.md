@@ -63,6 +63,8 @@ HeroApi.builtinPack("mymod", "My Mod Heroes", () -> content);
 | `DamageFlow.PROFILES` | Gives an entity resist/weak values (`DamageMath.Profile`). |
 | `DamageFlow.HITS` | Listens to typed hits. |
 | `DamageFlow.hurt(target, source, amount, type)` | Deals typed damage. |
+| `mvhc.combat.Reactions.library()` | The eight preset reaction JSON objects (`List<JsonObject>`). |
+| `mvhc.runtime.WorldRegen.PROTECT` | List of `WorldRegen.Protector` callbacks: return `true` to keep `debris_burst` / `break_blocks` from removing a block (claim hooks). |
 
 ## Status hooks (`mvhc.status`)
 

@@ -10,7 +10,7 @@ Commands marked **op** need operator rights. In singleplayer the world owner is 
 
 | Command | What it does | |
 |---|---|---|
-| `/mvhc reload [heroes\|items\|animations\|models\|fx\|sfx\|sounds\|textures\|lang]` | Reloads every pack, or only one part | op |
+| `/mvhc reload [heroes\|items\|animations\|models\|fx\|sfx\|recipes\|sounds\|textures\|lang]` | Reloads every pack, or only one part | op |
 | `/mvhc issues` | Lists every load problem with the file and the reason | op |
 | `/mvhc list` | Lists the loaded packs and heroes | |
 | `/mvhc docs` | Writes node, condition and field docs into `mvhc/_docs/` | op |
@@ -19,6 +19,12 @@ Commands marked **op** need operator rights. In singleplayer the world owner is 
 | `/mvhc pack verify <pack>` | Re-checks a sealed pack's files and signature | op |
 | `/mvhc perf start\|stop\|reset\|report` | Measures hero graph time, HUD frame time, and MVHC network traffic | op |
 | `/mvhc policy unsealed\|block\|unblock ...` | Manages server rules for unsealed packs and blocked packs/nodes | op |
+| `/mvhc codex` | Opens the 3D Hero Codex (powers, stats, weaknesses and pack recipes) | |
+| `/mvhc share export <hero> <path>` | Exports one hero with its records and assets as a signed `.mvhchero` file | op |
+| `/mvhc share import <path>` | Imports a `.mvhchero` file as a new pack | op |
+| `/mvhc export bedrock <pack> <path>` | Writes a `.mcaddon` from a pack's items, recipes, item icons and text | op |
+| `/mvhc packtest start\|stop\|status` | Records pack test baselines and checks the hero's `tests` list | |
+| `/mvhc threat` | Shows your current Threat Director heat and band | |
 
 ### Heroes
 
@@ -61,7 +67,7 @@ Commands marked **op** need operator rights. In singleplayer the world owner is 
 ## Server config (`.minecraft/mvhc/config.json`)
 
 ```json
-{ "pvp_damage": 1, "move_damage_cap": 0, "status_duration": 1, "particle_range": 96, "free_select": true, "allow_commands": true, "gore": true }
+{ "pvp_damage": 1, "move_damage_cap": 0, "status_duration": 1, "particle_range": 96, "free_select": true, "allow_commands": true, "gore": true, "allow_world_edit": true, "threat_director": false }
 ```
 
 | Key | Range | Meaning |
@@ -73,6 +79,8 @@ Commands marked **op** need operator rights. In singleplayer the world owner is 
 | `free_select` | true/false | When false, only operators can assign heroes |
 | `allow_commands` | true/false | When false, the `command` node is skipped |
 | `gore` | true/false | When false, dismemberment effects are off on the server |
+| `allow_world_edit` | true/false | When false, world-edit graph nodes (for example `set_block`, `break_block`, `summon`) are skipped and explosions no longer break blocks |
+| `threat_director` | true/false | Enables the Threat Director bands declared in hero `threat` data (default false) |
 
 If the file is missing, it is written with the defaults. If it is broken, the file is left untouched, the defaults are used, and operators get a warning when they join. A single bad key falls back to its own default only.
 
@@ -84,8 +92,13 @@ Open them from the **Settings** button on the Hero select screen. They are saved
 |---|---|
 | Gore | `full`, `low` or `off` |
 | Combat marks | on/off (wounds, cuts, scorch marks) |
-| Screen effects | 0–100% |
-| Screen shake | 0–100% |
+| Damage numbers | on/off (flying hit numbers; normal, critical, heavy, blocked) |
+| Colour-blind friendly | on/off (pattern strips on status chips, safe colours in the skill tree) |
+| Large text | on/off (bigger damage numbers) |
+| Reduce motion | on/off (zeroes screen shake, screen flash and impact feel; turns off HUD smoothing and hit shake) |
+| Screen effects | 0–100% (capped at 80%) |
+| Screen shake | 0–100% (capped at 60%) |
+| Impact feel | 0–100% |
 | Particles | 0–100% |
 | Sound effects | 0–100% |
 | HUD scale | 0.5–2.0 |
@@ -101,7 +114,9 @@ Open them from the **Settings** button on the Hero select screen. They are saved
 | [ | Switch power set |
 | ] | Skill tree |
 | \ | Hero select |
+| F7 | HUD Designer |
 | F8 | MVHC Studio |
+| F9 | Photo Mode |
 | Home | Notification Center |
 
 Change them in Options → Controls.

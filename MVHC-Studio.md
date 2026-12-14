@@ -67,7 +67,8 @@ At the top, the **hero switcher** changes the hero you are editing. It also has 
 |---|---|
 | **Hero** | Pack info, version, dependencies, damage types, creative tabs; the hero's name, color, tags, grant and HUD entries |
 | **Look** | Skin, PNG import, hidden body parts, models, body systems (bend, face, hair, cape). The **Forms** sub-tab edits forms and their transitions. |
-| **Items/Armor** | Every `items/*.json`; **+ Armor Set (4)**; **Get Item** and **Equip** to test in-game; creative tab picker; appearance and hidden layers; **Gen 16x16 Icon** from the skin; item graphs |
+| **Items/Armor** | Every `items/*.json`; **+ Armor Set (4)**; **Get Item** and **Equip** to test in-game; creative tab picker; appearance and hidden layers; **Gen 16x16 Icon** from the skin; item graphs; `accessory_slot` selector |
+| **Recipes** | `<pack>/recipes/*.json` are pack files; edit them as JSON (for example with the **Source JSON** view on the Build tab). There is no grid editor for recipes yet. |
 | **Stats** | Stats, resist/weak, bars and variables |
 | **Nodes** | Moves, passives and functions; **Open Node Editor** |
 | **Animations** | State assignment, clip editor, Blockbench import |
@@ -82,11 +83,15 @@ At the top, the **hero switcher** changes the hero you are editing. It also has 
 - The **Palette** (all nodes by category) and the **Inspector** (parameters of the selected node) can be collapsed.
 - The status line shows problems live, for example *No problems* or a missing link.
 
+### Node editor history
+
+Press **H** in the node editor to open the undo history panel: every change is listed with a short label and you can click any entry to jump back to that state.
+
 ### Debug a graph
 
 1. Build the pack, open the graph, and click **Debug → Record graph**. Moving nodes on the canvas does not require another build.
 2. To pause before an action, right-click it and choose **Add breakpoint**. Click **Try in world**, trigger the graph, and press **F8** to return to it.
-3. The debugger shows the last eight runs. Green marks the path taken, red marks runtime errors, and data wires show the last value actually read. **Execution path** lists visits in order with each exit port. The panel reports warnings and the step budget.
+3. The debugger shows the last eight runs. Green marks the path taken, red marks runtime errors, and data wires show the last value actually read. **Execution path** lists visits in order with each exit port and the time that visit took (µs). On the canvas, visited nodes are framed from green (cheapest) to red (hottest) by their total time relative to the slowest node; times include nested steps. The panel reports warnings and the step budget.
 4. While paused, read the local values and targets, then choose **Step**, **Continue**, or **Stop**. Only that run waits. **Stop** discards pending actions without undoing effects that have already happened. A pause resumes on the first server tick at or after 200 game ticks or 10 seconds, whichever comes first. Events that must return a decision to Minecraft immediately and other synchronous calls can be traced but cannot be paused mid-call.
 
 The server records only your own runs. Operators can trace open packs. For a sealed pack, the server must verify that you are its author, even if you are an operator. In multiplayer, only operators can set breakpoints.
@@ -115,11 +120,14 @@ From the **VFX** tab, click **VFX Studio** to open a dedicated live preview edit
 - **Interactive Timeline:** Click any layer bar to select it and scrub the playhead; toggle **Hidden** or **Solo** on individual layers.
 - **One-Click Presets & Recolor:** Pick from 8 multi-layer presets (`Telekinesis Swirl`, `Spiral Energy Beam`, `Forked Lightning`, `Ground Shatter`, `Orbital Energy Orb`, `Fire Comet`, `Energy Slash Wave`, `Power Aura Burst`) and recolor the entire effect with **Recolor All**.
 
-## Advanced Animation Studio (1.4.0)
+## Advanced Animation Studio (1.4.0, extended in 1.9.0)
 
 The **Animation Editor** now includes:
-- **8 Animation Presets:** Apply ready hero poses (`Telekinesis Cast`, `Beam Channel`, `Power Charge`, `Punch Combo`, `Hover Float`, `Hero Landing`, `Guard Block`, `Slash Swing`) in one click.
-- **Mirror L/R & Copy/Paste:** Mirror limb tracks between left and right arms/legs, or copy and paste keyframes across ticks and bones.
+- **10 Animation Presets:** Apply ready hero poses (`Telekinesis Cast`, `Beam Channel`, `Power Charge`, `Punch Combo`, `Hover Float`, `Hero Landing`, `Guard Block`, `Slash Swing`, `Kick`, `Dodge`) in one click.
+- **Mirror L/R & whole clip (1.9.0):** Mirror limb tracks between left and right arms/legs, or use **Mirror whole clip** to create `<clip>_mirror` with every left/right pair swapped and yaw/roll/X position mirrored.
+- **Cubic-bezier curves (1.9.0):** Each key can carry `curve: [x1, y1, x2, y2]`; turn it on for the selected key and move the four bezier sliders. When present it replaces `ease`.
+- **Onion skin (1.9.0):** Toggle **Onion skin** to see the previous and next key poses in two small previews above the model while paused.
+- **Keyframe Copy/Paste:** Copy and paste keyframes across ticks and bones.
 - **Direct Blockbench Import:** Paste a `.animation.json` or `.bbmodel` path directly inside the Animation Editor to import clips.
 - **Timeline Events (Graph, SFX, VFX) (1.6.0):** Attach **Graph** (`on_clip_mark`), **Sound (SFX)**, and **Visual Effect (VFX)** marks on the animation timeline. Marks run on the server on their exact tick; looping clips support per-mark **Every lap** firing. Drag marks on the strip, copy/remove them, undo with **Ctrl+Z** (32 steps), inspect **Uses** (and split off a clip's copy), create new effects directly into the FX Studio and return, and test live with **Try in world** + per-mark server trace.
 
