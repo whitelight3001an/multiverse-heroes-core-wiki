@@ -67,7 +67,14 @@ An item with `"accessory_slot": "ring"` (or `amulet`, `belt`, `cape`, `wrist`) i
 | `equip_sound` | Sound when put on. |
 | `render_mode` | `skin` draws the suit as a body skin layer, with bending limbs and inflate. `model` uses model bones. `vanilla` uses the normal armor renderer. `none` is invisible. |
 | `texture`, `equipment_asset`, `models`, `inflate` | What to draw. |
+| `camera_overlay` | Optional first-person overlay id. |
 | `hide_layers` | Body layers to hide while worn: `hair hat head body right_arm left_arm right_leg left_leg`. |
+
+### Suit durability 2.0 and typed resist (2.0.0)
+
+- A pack armor piece takes wear when the wearer is hurt if `durability > 0` and `unbreakable` is false: wear is `ceil(damage × 0.25 × (1 - min(0.6, toughness × 0.04)))` (at least 1). At zero durability the piece breaks off with sound, particles, a warning notice and the `SuitDurability.BROKEN` Java listener (no drop). Damage that bypasses armor or creative players do not wear it.
+- `SuitDurability.repair(player, amount)`, `repairAll(player)` and `repairItem(stack, amount)` are Java API hooks; 2.0.0 does not register a repair command or anvil recipe for suits.
+- **Resist tables:** add top-level `"resist": { "fire": 0.5 }` or put `resist` under `armor`. Worn pieces combine typed reductions (capped at 90%), stack with the hero's `stats.resist` and temporary typed buffs, and are reduced by an attacker's `stats.penetration`. Validation checks known damage types and 0–1 values.
 
 ### icon
 
@@ -108,9 +115,22 @@ Since 1.2.0 a tab can also have a `layout`: a list of item ids in the order they
 
 You do not have to write this by hand: the **Creative tab editor** in the Studio (see [MVHC Studio](MVHC-Studio.md)) saves it for you when you drag items around.
 
+## Custom blocks (2.0.0)
+
+Packs can declare custom blocks in `pack.json` `custom_blocks` (list or id-keyed map, up to 256). They use the eight families `stone`, `metal`, `glass`, `wood`, `ore`, `light`, `altar`, `pedestal`, each with built-in hardness/light/sound defaults, hardness 0–1000, light 0–15, optional `texture` (`pack:textures/block/name.png`, family vanilla texture fallback) and optional `on_use_ability` that runs a hero ability on right-click.
+
+- **Carriers:** the core registers 32 generic carrier blocks/items per family (`mvhc:pack_<family>_<slot>`). Each declared block claims a carrier slot; a second pack overflowing the same family slot is reported as a collision warning by validation.
+- **Item and drops:** each block has a matching block item; breaking the block drops that item carrying a `mvhc:pack_block_data` component (`pack`, `id`) so it places the same block back and keeps the declared name. Carriers are registered at load/reload; the item picks its display name from the component or current pack entry.
+- **Using it in graphs:** reference the block as `pack:block_id` in `place_block`, in inline `structure` palettes (`"A=my_heroes:storm_altar"`) and in `structures/*.json` template palettes. Validation rejects unknown ids, bad texture paths, light/hardness out of range and missing ability ids.
+- **Bedrock:** `gen_content.py` generates Bedrock block/item JSON, textures and language entries from the same `custom_blocks` data (see [Bedrock Parity](Bedrock-Parity.md)).
+
+## Pack entities as models (2.0.0)
+
+`pack.json` `entities` can set `model` to a pack model id (`models/<name>.json`); the Java client renders that model over the vanilla base entity (through `PackEntityModels`, with `glow`/`emissive` support), and `mount: true` lets the `mount` node spawn and ride that pack entity. `spawn_pack_entity` spawns them and returns the entity. Full field list: [Heropack Structure](Heropack-Structure.md#pack-entities-200).
+
 ## Item nodes
 
-`give_pack_item`, `give_item`, `take_item`, `equip_item`, `damage_item`, `get_item_in_slot`, `get_item_count` and `has_armor_set`. See the [Node Reference](Node-Reference.md).
+`give_pack_item`, `give_item`, `take_item`, `equip_item`, `damage_item`, `get_item_in_slot`, `get_item_count` and `has_armor_set`. 2.0.0 adds `place_block` custom-block placement support, `structure`/`structure_file` pack block palettes, and item `resist` tables. See the [Node Reference](Node-Reference.md).
 
 ## Recipes for pack items (1.9.0)
 

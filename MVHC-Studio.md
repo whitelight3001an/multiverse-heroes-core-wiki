@@ -156,3 +156,11 @@ The **Animation Editor** now includes:
 - **Power recipe** on an ability: pick four cards (comes from, shape, motion, effect) plus colour, damage, cooldown and range; Apply writes a normal graph.
 - **Copy / Paste** puts an ability or a skill tree on the clipboard as JSON; pasting keeps ids unique.
 - **Save as prefab** turns numeric node settings (damage, range, ticks…) into prefab settings; **Insert prefab** opens a form with a slider per setting.
+
+## 2.0.0 authoring notes
+
+- **New node families in the palette:** the node editor palette/search automatically includes the 104 new 2.0.0 nodes (shields, zones, senses, summons, telekinesis, advanced projectiles, pack status nodes, speedster/stretch/mount/decoy/charm/weather/time/portal, mimicry, pack entities, structures, appendage/disguise/substance, quests/dialogue, movement/senses/combat/world/companions/duels). Their parameters are validated by the same Build tab checks.
+- **Custom blocks and entities:** the Items → Block Creator writes `pack.json` `custom_blocks` entries; `pack.json` `entities`, `statuses`, `structures/`, `quests/` and `dialogues/` are pack files edited as JSON (Build tab → Source JSON). The Studio keeps unknown fields losslessly, as before.
+- **Look data:** `appearance.layers`, `morphs[]` and `appendages[]` are stored in the hero JSON and preserved by Studio saves; the Look and Model sub-tabs cover forms/transitions and model `glow`/`emissive`/`idle_animation`. The 3D preview renders skins and models; appendage rigs are server-synced and best previewed in-world.
+- **Recipes/quests/dialogues/structures:** still JSON files rather than grid editors (Recipes tab note applies); validation runs on Build and `/mvhc issues`.
+- **Bedrock:** the Studio edits the Java heropack format; the Bedrock add-on is generated from packs by the Bedrock build (`bedrock/tools/build.py`), not by Studio export.

@@ -73,6 +73,8 @@ Extra cube geometry goes in `models/<name>.json`, attached to body parts:
 
 - Coordinates are in model pixels, measured from the pivot of the chosen body part.
 - `glow` renders the model at full brightness.
+- `emissive` (2.0.0) is an optional emissive texture path (`pack:textures/...`) drawn at full brightness on top of the model.
+- `idle_animation` (2.0.0) names an animation clip to play while the model is shown (the Studio Model Editor exposes both fields).
 - `groups` nest under a body part or under another group, and can be animated by name.
 - A cube can use `faces` for UVs per face (`north`, `south`, `east`, `west`, `up`, `down`), each with `uv: [u0, v0, u1, v1]` and `rotation`.
 
@@ -123,7 +125,8 @@ Forms are transformations, such as a rage form, a powered-up suit or a giant for
 
 - The server checks the forms every 2 ticks and shows the highest-`priority` form whose `when` condition is true.
 - A form without `when` only comes from the `set_form` node or `/mvhc form <player> <form|auto>`.
-- A form's `appearance` is written over the base appearance. Keys of `body` are merged one by one.
+- A form's `appearance` is written over the base appearance. Keys of `body` are merged one by one; `appearance.layers` from the form add to base layers.
+- Forms may also set `appendages` (overrides the hero list while active) and `substance` (merged with the hero's base substance).
 - Test the current form in a condition with `{ "test": "form", "form": "rage" }`.
 - `on_form_change` runs with `from` and `to` when the form changes.
 
@@ -137,3 +140,73 @@ A form change is never an instant swap:
 - The `animation` clip and the `fx` effect play during the change.
 
 The hero-wide default transition is `form_transition` (10 ticks, `in_out`). The form does not change again while a transition is running.
+
+| `transition` field | Meaning |
+|---|---|
+| `ticks` | Blend length in ticks (default 10, max 200). |
+| `ease` | `linear`, `in`, `out`, `in_out`, `overshoot` or `hold`. |
+| `swap` | Point along the curve (0–1) where the skin flips. |
+| `animation` | Clip played during the transition. |
+| `fx` | Pack effect played at the hero's position when the form changes. |
+
+## Morphs (2.0.0)
+
+`morphs` is a second list (or object keyed by id) of transformation presets that is merged with `forms` and counts toward the 16-form limit. A morph uses the same fields as a form (`id`, `name`, `when`, `priority`, `appearance`, `scale`, `stats`, `animations`, `transition`, `appendages`, `substance`), so it can be automatic or forced with `set_form`/`/mvhc form`.
+
+`disguise_morph` looks up its `morph` parameter first in the caster's morphs/forms and then in the target hero's morphs/forms; the matched form's skin becomes the disguise skin. The `disguise` node uses plain target appearance/name copy without a morph preset.
+
+## Appearance layers (2.0.0)
+
+`appearance.layers` (and `forms.<id>.appearance.layers`) adds conditional overlays without duplicating whole forms. Up to 32 layers are allowed across the hero and its forms:
+
+```json
+"appearance": {
+  "layers": [
+    { "id": "charged_glow", "when": { "test": "bar_percent", "bar": "chi", "op": ">=", "value": 80 },
+      "models": [ "lightning_crest" ], "hide": [ "cape" ], "color": "67CAFF", "opacity": 0.85,
+      "body": { "cape": { "texture": "my_heroes:textures/charged_cape.png", "width": 9, "length": 18 } } }
+  ]
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `id` | Unique layer id (a–z, 0–9, `_`). |
+| `when` | Optional condition; evaluated with the hero's live facts. Missing means always active. |
+| `models` | Extra models added while the layer is active. |
+| `hide` | Vanilla body parts to hide: `head`, `body`, `right_arm`, `left_arm`, `right_leg`, `left_leg`. |
+| `body` | Body-system keys merged like a form's `body` (bend/face/hair/cape). |
+| `color` | Optional tint colour (6 or 8 hex digits). |
+| `opacity` | 0–1 layer alpha (default 1). |
+
+Active layer ids are synced to clients only when they change; during form transitions the previous form's layers stay synced so the client can blend them. A disguise suppresses layers while active.
+
+## Appendages (2.0.0)
+
+`appendages` (array, or object keyed by id) defines extra rigged limbs rendered around the hero and used by `appendage_attack`. The hero-level list is used normally; a form's `appendages` replaces it while that form is active. Limit 16 per scope.
+
+```json
+"appendages": [
+  { "id": "left_tendril", "type": "tendril", "bone": "body", "anchor": [ -0.1, 0.12, 0.12 ],
+    "segments": 6, "length": 2.0, "thickness": 0.18, "color": "1A1A22",
+    "physics": true, "sway": 0.5, "grab": false, "damage": 0, "reach": 5 }
+]
+```
+
+| Field | Meaning |
+|---|---|
+| `id` | a–z, 0–9, `_` (defaults to `appendage_<index>`). |
+| `type` | `tendril` (default), `arm`, `wing`, `hair`, `tail`, `branch`, `tentacle`. Each has its own width/taper/droop/stiffness profile and rest direction. |
+| `bone` | Attach point: `head`, `body` (default), `right_arm`, `left_arm`, `right_leg`, `left_leg`. |
+| `anchor` | Optional `[x, y, z]` offset in bone space; omitted uses the type/bone default. |
+| `segments` | 2–16 chain segments (default 6). |
+| `length` | 0.5–8 blocks total length (default 2). |
+| `thickness` | 0.05–0.6 base thickness (default 0.18). |
+| `color` | Hex colour `RRGGBB`/`#RRGGBB` (default `1A1A22`). |
+| `physics` | Sway with movement/wind/droop (default true). |
+| `sway` | 0–1 sway amplitude (default 0.5). |
+| `grab` | Whether the appendage is flagged as a grabber (default false; used as definition metadata). |
+| `damage` | 0–50 base damage metadata (default 0; the `appendage_attack` node's own `damage` parameter deals the hit). |
+| `reach` | 1–12 reach metadata (default 5; the node's own `range` parameter drives the hit cone). |
+
+`appendage_attack` finds the nearest valid living target in a 65° look cone up to `range`, applies typed damage, optional `pull` (0–1) and `stun_ticks` (0–100), and starts a 10–20 tick strike on the named appendage (or every active appendage when `appendage` is empty). Client rendering is done by the appendage layer from the synced state; Bedrock has server-side strike logic only.

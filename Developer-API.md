@@ -80,6 +80,30 @@ HeroApi.builtinPack("mymod", "My Mod Heroes", () -> content);
 | `Passives.register(hero, id, name, description)` | Lists a passive so players can switch it off. |
 | `Passives.enabled(player, hero, id)` | Checks whether the player has it on. |
 
+## 2.0.0 runtime APIs
+
+Server-side helpers added in 2.0.0; all are plain static entry points unless noted:
+
+| Class (package) | Useful calls |
+|---|---|
+| `mvhc.core.appendage.Appendages` / `AppendageMath` | `checkHero(hero)`, `attack(owner, appendageId, range, damage, damageType, pull, stunTicks)`, `AppendageMath.parse(hero)`, `TYPES`, `BONES` |
+| `mvhc.runtime.Substances` / `SubstanceState` | `start(owner, types, projectilePass, fallImmune, liquid, seconds)`, `end(owner)`, `blocks(victim, source)`, `hasFlag(entity, flag)`, `immuneTypes(entity)`, `SubstanceState.parse(json)` |
+| `mvhc.runtime.Disguises` / `DisguiseState` | `disguise(owner, target, seconds, copyName[, morph, skin])`, `end(owner)`, `active(owner)`, `state(entity)` |
+| `mvhc.runtime.PackEntities` | `resolve(ref, defaultPack)`, `parseDef(pack, id, json)`, `entries(meta)`, `modelFor(fullId)`, `checkPack(meta)` |
+| `mvhc.block.PackBlocks` | `readEntry(pack, id)`, `entries(pack, meta)`, `checkPack(meta)`, `triggerUseAbility(player, def)`, `reload()`, `BLOCK_DATA` component |
+| `mvhc.runtime.Structures` | `place(...)`, `placeTemplate(owner, packRef, templateRef, ...)`, `parseTemplate(text, defaultName)`, `loadTemplate(packRef, templateRef)`, `flush(server)`, `pendingCount()` |
+| `mvhc.combat.TypedArmor` | `add(player, type, reduction, seconds)`, `totalResist(victim, base, chain)`, `itemResist(victim, chain)`, `penetrate(attacker)`, `combineResist(a, b)` |
+| `mvhc.combat.DamageLog` | `recent(entity, limit)`, `last(entity)`, `record(entity, entry)`, `Entry` ring (32 per entity) |
+| `mvhc.combat.Reactions` | `library()` (8 legacy), `libraryAll()` (20 presets), `chainBonus(count)`, `chainStatusSeconds(seconds, count)` |
+| `mvhc.core.combat.SuitDurability` | `wear(entity, source, amount)`, `repair(player, amount)`, `repairAll(player)`, `BROKEN` listener list |
+| `mvhc.core.combat.BurnStages` | `stage(material, progress)`, `advance(...)`, `cool(...)`, `ignites(...)` |
+| `mvhc.core.gore.HitZones` | `multiplier(victim, source)`, `last(entity)`, `Zone` enum (HEAD/TORSO/ARM/LEG), `CUTTERS` |
+| `mvhc.runtime.CombatTempo` | `dodge(...)`, `parry(...)`, `incoming(victim, source, amount)`, `outgoing(attacker, victim, amount)` |
+| `mvhc.perf.RuntimePerf` / `PerfMeter` | `scope(name)`, `measure(scope, body)`, `listen(name, tick)`, `lines()`, `REQUIRED` scopes; `PerfMeter` start/stop/reset/log |
+
+- **Bedrock parity:** the Bedrock add-on (`bedrock/`) is a separate TypeScript Script API project; it mirrors node ids/parameters through `node_spec.json` rather than exposing Java APIs. See [Bedrock Parity](Bedrock-Parity.md).
+- **Damage-listener note:** `DamageFlow.HITS` now fires after shields/absorb/reactions, with the final hit amount. `DamageFlow.KINDS`, `PROFILES` and `WorldRegen.PROTECT` still work as before; 2.0.0 world-edit nodes (`quake`, `construct`, `structure`, `structure_file`, `surface`, `melt`, `lightning_strike`, `telekinesis_blocks`) all check `allow_world_edit`.
+
 ## Generated docs
 
 `/mvhc docs` writes `nodes`, `conditions` and `fields` Markdown files into `.minecraft/mvhc/_docs/`, in English or Turkish depending on the player's language. They always match the installed version.

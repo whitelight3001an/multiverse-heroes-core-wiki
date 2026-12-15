@@ -10,14 +10,14 @@ Commands marked **op** need operator rights. In singleplayer the world owner is 
 
 | Command | What it does | |
 |---|---|---|
-| `/mvhc reload [heroes\|items\|animations\|models\|fx\|sfx\|recipes\|sounds\|textures\|lang]` | Reloads every pack, or only one part | op |
+| `/mvhc reload [heroes\|items\|animations\|models\|fx\|sfx\|recipes\|quests\|dialogues\|sounds\|textures\|lang]` | Reloads every pack, or only one part | op |
 | `/mvhc issues` | Lists every load problem with the file and the reason | op |
 | `/mvhc list` | Lists the loaded packs and heroes | |
 | `/mvhc docs` | Writes node, condition and field docs into `mvhc/_docs/` | op |
 | `/mvhc example [archetype]` | Generates a starter example hero draft in your packs folder | op |
 | `/mvhc pack info <pack>` | Shows a pack's seal state, author, license and origin | |
 | `/mvhc pack verify <pack>` | Re-checks a sealed pack's files and signature | op |
-| `/mvhc perf start\|stop\|reset\|report` | Measures hero graph time, HUD frame time, and MVHC network traffic | op |
+| `/mvhc perf start\|stop\|reset\|report\|runtimes` | Measures hero graph time, HUD frame time, and MVHC network traffic; `runtimes` prints the `RuntimePerf` tick-scope stats (zones, shields, speedster, time_magic, portals, weathers, charms, decoys, pack_entities, appendages, disguise, combat_tempo and registered scopes) | op |
 | `/mvhc policy unsealed\|block\|unblock ...` | Manages server rules for unsealed packs and blocked packs/nodes | op |
 | `/mvhc codex` | Opens the 3D Hero Codex (powers, stats, weaknesses and pack recipes) | |
 | `/mvhc share export <hero> <path>` | Exports one hero with its records and assets as a signed `.mvhchero` file | op |
@@ -48,6 +48,9 @@ Commands marked **op** need operator rights. In singleplayer the world owner is 
 | `/mvhc status <targets> <status> <seconds> [level]` | Applies a status | op |
 | `/mvhc status <targets> clear [status]` | Clears statuses | op |
 | `/mvhc passive list` / `/mvhc passive <name> on\|off` | Switches your own passives on or off | |
+| `/mvhc mastery <player>` | Lists mastery level and points for a player's heroes | op |
+| `/mvhc mastery <player> <hero> xp\|level\|points <n>` | Sets mastery values (`xp` grants XP, `level` sets level and awards points, `points` sets unspent points) | op |
+| `/mvhc mastery <player> <hero> complete\|refund\|reset` | Completes current objectives, refunds spent nodes, or resets that hero's mastery | op |
 
 ### Items
 
@@ -63,6 +66,10 @@ Commands marked **op** need operator rights. In singleplayer the world owner is 
 | `/mvhc config get [key]` | Shows a setting | op |
 | `/mvhc config set <key> <value>` | Changes a setting | op |
 | `/mvhc config reload` | Reloads `config.json` | op |
+
+## Bedrock add-on commands
+
+The Bedrock port uses its own command namespace (`/mvhc:...`). From the 2.0.0 add-on source: `act`, `menu`, `skills`, `gear`, `heroskin`, `hero`, `xp`, `refresh`, `origin`, `quest`, `notice`, `codex`, `help`, `loadout`, `skillcode`, `dummy`, `packtest`, `accessibility`, `photo`. The `accessibility` command (`reduce_motion` or `colorblind`, `on|off|toggle`) exists only on Bedrock; Java exposes these as client settings instead. See [Bedrock Parity](Bedrock-Parity.md).
 
 ## Server config (`.minecraft/mvhc/config.json`)
 
@@ -82,7 +89,7 @@ Commands marked **op** need operator rights. In singleplayer the world owner is 
 | `allow_world_edit` | true/false | When false, world-edit graph nodes (for example `set_block`, `break_block`, `summon`) are skipped and explosions no longer break blocks |
 | `threat_director` | true/false | Enables the Threat Director bands declared in hero `threat` data (default false) |
 
-If the file is missing, it is written with the defaults. If it is broken, the file is left untouched, the defaults are used, and operators get a warning when they join. A single bad key falls back to its own default only.
+If the file is missing, it is written with the defaults. If it is broken, the file is left untouched, the defaults are used, and operators get a warning when they join. A single bad key falls back to its own default only. Version 2.0.0 adds no new `config.json` keys; the nine keys above are the full set (`allow_world_edit` also gates `structure`, `structure_file`, `quake`, `construct`, `surface`, `melt`, `lightning_strike` and `telekinesis_blocks`).
 
 ## Client settings
 

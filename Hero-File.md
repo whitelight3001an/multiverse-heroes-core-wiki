@@ -16,6 +16,9 @@ Each hero is one file: `heroes/<hero_id>.json`. Every field is optional except t
   "stats": { },
   "animations": { },
   "forms": [ ],
+  "morphs": [ ],
+  "appendages": [ ],
+  "substance": { },
   "bars": [ ],
   "vars": [ ],
   "powers": [ ],
@@ -58,6 +61,17 @@ Each hero is one file: `heroes/<hero_id>.json`. Every field is optional except t
 | `hide` | Vanilla body parts to hide: `head`, `body`, `right_arm`, `left_arm`, `right_leg`, `left_leg`. |
 | `models` | Extra cube models from `models/`. See [Forms, Animations and Models](Forms-Animations-Models.md). |
 | `body` | Body systems: bending limbs, animated face, hair parts, cloth cape. See [Forms, Animations and Models](Forms-Animations-Models.md#body-systems). |
+| `layers` | Conditional appearance layers (2.0.0): up to 32 `{id, when, models, hide, body, color, opacity}` objects merged when their condition holds. Forms may also redefine layers. See [Forms, Animations and Models](Forms-Animations-Models.md#appearance-layers-200). |
+
+## Appendages, morphs and substance (2.0.0)
+
+- **`appendages`** (hero-level, or overridden per form): up to 16 extra limbs/tendrils/wings/hair/tails/branches/tentacles rendered from rig definitions and used by `appendage_attack`. See [Forms, Animations and Models](Forms-Animations-Models.md#appendages-200).
+- **`morphs`** (array or object keyed by id): additional transformation presets merged with `forms` (the total is capped at 16). They use the same fields as forms (`id`, `name`, `when`, `appearance`, `scale`, `stats`, `animations`, `transition`, `appendages`, `substance`) and are what `disguise_morph` (`morph` parameter) selects as a preset.
+- **`substance`** (hero-level and optionally per form, merged): flags and damage immunities applied while a `substance` node is active or permanently declared:
+  ```json
+  "substance": { "immune_types": [ "fire", "ice" ], "projectile_pass": true, "fall_immune": true, "liquid": false }
+  ```
+  `immune_types` accepts built-in/custom type ids, comma strings or `all`/`any`/`*`; `projectile_pass` ignores projectiles, `fall_immune` ignores fall damage, `liquid` prevents drowning, restores air and extinguishes fire. The `substance` graph node adds timed flags, and `end_substance` clears them.
 
 ## Stats
 
@@ -73,13 +87,17 @@ Stats change the player directly, with no potions:
   "weak": { "ice": 1.5 },
   "weak_items": [ "#minecraft:swords" ],
   "weak_biomes": [ "minecraft:desert" ],
-  "weak_mult": 0.5
+  "weak_mult": 0.5,
+  "penetration": 0.25,
+  "resist_requires_armor": false
 }
 ```
 
 - `health`, `armor`, `toughness`, `damage`, `step`, `reach` and `safe_fall` are added to the vanilla value. `health: 10` means 5 extra hearts.
 - `walk_speed`, `sprint_speed`, `jump`, `scale` and `knockback_resistance` are percentages. `sprint_speed` only applies while sprinting, so normal walking stays at vanilla speed.
 - `resist` and `weak` change damage per damage type. See [Combat and Status Effects](Combat-and-Status.md).
+- `penetration` (2.0.0, 0–1, default 0) reduces the target's typed resist and vanilla armor effectiveness; it stacks with `penetration` bonuses from skills/forms.
+- `resist_requires_armor` (2.0.0, default false): when true, the hero's `stats.resist` table only applies while wearing armor (armor points > 0 or a pack armor piece).
 - `weak_items`, `weak_biomes` and `weak_mult` (1.9.0) weaken the hero's outgoing damage while they carry a listed item (`#tag` or `ns:*` allowed) or stand in a listed biome (`#tag` allowed). See [Combat and Status Effects](Combat-and-Status.md#weakness-sources-190).
 
 ## Bars
@@ -150,6 +168,16 @@ The tree has no fixed direction: place skills anywhere and pipes follow. Hero-le
 - `skill_style` recolours the three states (unlocked / unlockable / locked).
 - `skill_zones` draws named, coloured areas behind branches (in F8: *Zone from this branch*).
 - `mastery` (default on): each power gains levels I–V at 20/60/140/280/500 uses, +3% damage and −2% cooldown per level. Set `false` to turn it off.
+- **`mastery_talents`** (2.0.0): per-ability talent list keyed by ability id, plus `"*"` applied to every ability. Each entry unlocks at a mastery level (1–5) and multiplies parameters:
+  ```json
+  "mastery_talents": {
+    "storm_palm": [
+      { "level": 2, "cooldown_mult": 0.9, "damage_mult": 1.1, "cost_mult": 0.9, "range_mult": 1.1, "extra": { } }
+    ],
+    "*": [ { "level": 5, "damage_mult": 1.2 } ]
+  }
+  ```
+  `cooldown_mult`, `damage_mult`, `cost_mult` and `range_mult` stack multiplicatively; `extra` is passed through as data for custom consumers. Invalid/non-positive multipliers are ignored.
 
 In game: type to search, arrows move, Enter unlocks, Home resets the view, respec asks twice. The F8 Skill Tree editor adds skills by clicking empty cells, moves them by dragging and can auto-arrange the tree (top to bottom, bottom to top, left to right, right to left, from the centre, star, zigzag).
 
@@ -236,6 +264,14 @@ Up to 8 phases per boss (threshold `at` 0.01–0.99, optional `fx`, `damage` boo
 
 - A **synergy** is active while every skill in `skills` is owned. Active synergies multiply cooldown and damage (`cooldown_mult`, `damage_mult`; `ability` empty = every move, otherwise that move id) and `unlock_abilities` makes moves usable without their skill.
 - A **team-up** works like a synergy while another hero player whose hero id is in `with` (`*` or empty = any hero) stands within `radius` (1–48, default 10). It is checked every 10 ticks and shows a notice when it turns on.
+- **Team finisher (2.0.0):** add a `finisher` object (or `true`) to a team-up. The `team_up` node then arms a two-player finisher instead of plain bonus damage:
+  ```json
+  "team_ups": [ { "id": "storm_pair", "with": [ "other_pack:hero" ], "radius": 10,
+    "finisher": { "window": 40, "duration": 30, "cooldown": 200, "damage_mult": 1.5,
+                  "pose": "team_finisher", "anim": "pair_strike", "ability": "", "partner_ability": "",
+                  "event": "team_finisher" } } ]
+  ```
+  The first activation arms the pair (`window` ticks, 1–200), the partner's activation within the window starts the finisher for `duration` ticks (1–200) with `damage_mult` (0.1–10) and a shared `cooldown` (0–72000). `pose`/`anim` name the cinematic pose/clip, `ability`/`partner_ability` restrict which moves can trigger (`partner_ability` defaults to `ability`), and `event` names the custom event fired on completion.
 - Both feed the `team_ups`/`synergies` fields used by `skill`/`requires` checks and the `synergies` achievement goal.
 
 ## Threat (1.9.0)

@@ -111,3 +111,5 @@ Then, in the game:
 - Make a wearable suit that gives the hero. See [Items and Armor](Items-and-Armor.md).
 - Add a skill tree. See [Hero File](Hero-File.md#skills).
 - Translate names. Put `name` keys like `my_heroes.hero.ember_knight` in the JSON and the text in `assets/my_heroes/lang/en_us.json`.
+- Add a 2.0.0 power layer: try `shield` or `zone` for a defensive aura, `summon_ally` for companions, or `projectile_advanced` for a homing/ricochet shot. See the [2.0.0 additions](Node-Reference.md#200-additions-104-nodes).
+- Go beyond one hero: declare a `quests/storm_trial.json` + `dialogues/keeper.json`, a `structures/storm_gate.json` template, or a custom block in `pack.json` `custom_blocks` (see [Heropack Structure](Heropack-Structure.md)).

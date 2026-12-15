@@ -66,6 +66,14 @@ Open **F8 → VFX → VFX Studio** to author effects visually without closing th
 
 Limits: 24 layers, 400 ticks, 512 particles per effect. Players can turn particles, screen effects and shake down in the client settings.
 
+### 2.0.0 effect notes
+
+- **LOD and caps (P07):** distant particle effects reduce their particle counts and share a common FX cap. Client settings still scale particles 0–100%, screen effects are capped at 80% and screen shake at 60%; **Reduce motion** zeroes shake, flash and impact feel.
+- **Model effects:** pack models can add an `emissive` overlay texture and an `idle_animation` clip (see [Forms, Animations and Models](Forms-Animations-Models.md)).
+- **Hit feel (D02/M20):** heavy hits trigger `hitstop` frames and camera recoil/kick, first-person hand sway/trail and a hit marker (Java client); the `hitstop` node lets graphs request ticks/strength.
+- **Photo Mode 2.0 (F9):** filters/lens FOV/roll, pose timeline playback, NPC freeze and ready-frame presets on the Java client; the Bedrock port exposes filters/overlays through `/mvhc:photo` and `screenfx` (vignette, tint, scanlines, speed lines, chromatic, radial flash) on its HUD layer.
+- **Blood/gore 2.0 (D05):** surface flow, dripping and decaying puddles coloured by damage type; the server `gore` setting still controls dismemberment and the client **Gore** setting controls visual level.
+
 ## Sounds (`sfx/<name>.json`)
 
 A sound event can mix up to 16 layers:

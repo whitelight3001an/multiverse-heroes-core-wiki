@@ -4,6 +4,51 @@ Back to [Home](README.md)
 
 Downloads: [CurseForge](https://www.curseforge.com/minecraft/mc-mods/multiverse-heroes-core/files)
 
+## 2.0.0 — 2026-12-15
+
+The 2.0.0 release combines the hero-flexibility waves (G01–G27), the 50-item performance/systems/mechanics plan and the final 2.0.0 additions (formerly tracked as 2.1). **104 new graph nodes** are added; the node library grows from 271 to **375**. Full Java source scan also confirms the 79 condition leaves are unchanged.
+
+### Combat and power layer (Part 1 — 20 nodes)
+- **Shields and absorb pools:** `shield` (radius, seconds, absorb, types, allies, follow) and `absorb_energy` (types, cap, seconds, heal, bar, gain) in `Shields`/`Absorbers`. Damage flows through type factor → pack status multiplier → weakness/vulnerable/PvP → shield → absorb → reactions.
+- **Effect zones / auras:** `zone` applies damage, a pack status and/or a vanilla effect every 10 ticks to enemies, allies or everyone, optionally following the caster.
+- **Senses:** `sense` reveals nearby entities (through walls, hostile-only, glowing mark) and returns `targets`/`target`; `danger_sense` arms a dodge chance against incoming hits.
+- **Allies:** `summon_ally` spawns owned vanilla allies (`mvhc_ally` + owner tag) with follow/guard/attack AI and lifetime; `dismiss_allies` recalls them.
+- **Revives and healing:** `second_wind` grants lethal-damage charges; `heal_area` heals and cleanses allies, players or everyone.
+- **Telekinesis, carrying, grapple and flight aura:** `telekinesis_field`, `telekinesis_launch`, `telekinesis_blocks` (budgeted, regenerating), `carry_target`, `launch_carried`, `flight_aura`, `grapple`.
+- **Advanced projectiles:** `projectile_advanced` supports gravity, homing/turn, pierce, ricochet, multi-shot, spread, explosion, fire and block breaking.
+- **Pack statuses:** packs declare `statuses[]` in `pack.json` (stack mode, max level/ticks, per-type `damage_taken`, speed/jump/attack modifiers, damage-over-time, particle, mobs flag); `apply_pack_status`, `remove_pack_status`, `pack_status_level` and the `status` condition integrate with them.
+- **Phase flag and scale range:** `while_active.phase` lets the hero pass through entities and ignore projectiles; hero scale now allows 0.05–16.0.
+
+### Entity and world layer (Part 2 — 21 nodes)
+- **Speedster (G03):** `speedster` (speed multiplier up to 10×, optional slow field, afterimage trail), `speed_field`, `steal_speed`.
+- **Stretch (G04 gameplay):** `stretch_reach`, `stretch_grab`, `spring_jump`.
+- **Mounts (G07):** `mount` (vanilla base, speed multiplier, owner tags, persistence) and `dismount`.
+- **Decoys and charm (G09/G10):** `decoy`/`decoy_clear` spawn invulnerable aggro-pulling decoys; `charm`/`charm_end` convert hostile mobs into temporary allies with resistance rolls.
+- **Weather and terrain (G20):** `weather` (clear/rain/thunder, restores previous weather), `surface` (ice/fire with block budget and revert), `plant_growth`.
+- **Time manipulation (G21):** `time_stop`, `chrono_field`, `time_rewind`.
+- **Portals (G22):** `portal_mark`, `portal_open`, `portal_close`.
+- Visual/client layers for G04/G07/G09/G10 remain simplified (server state and particles).
+
+### Final 2.0.0 additions (4 nodes)
+- **Power mimicry and drain (G11):** `power_drain` (typed damage, self-heal, bar gain, player silence) and `mimic_hero` (temporarily copies another player's active hero through `Grants`, restores the original on expiry, disconnect or server stop, enforces hero player caps and rolls back on rejection).
+- **Data-driven pack entities and bosses (G26):** `pack.json` `entities` (map or list) with vanilla `base`, `name`, `health` (1–1024), `damage`, `speed`, `scale` (0.0625–16), `ai` (`melee|ranged|flying|stationary|guard`), `persistent`, `boss`, `model`, `mount`; `spawn_pack_entity` with ownership tags, 8/cast and 16/owner budgets, guard follow and validation.
+- **Structure templates (G23 partial):** `structure` builds inline pattern/palette walls (9×9, 0/90/180/270, 512-block budget, `allowWorldEdit`, revert queue, chunk-safe flush). Persistent custom blocks are still open.
+- **Stability patch:** 14 review findings fixed (overlapping structure reverts, ghost revert entries, chunk-unload tracking, ownership/budget leaks on death/disconnect, mimicry restore order and cap checks, spectator/respawn handling, vanilla attribute limits).
+
+### 50-item release: performance, systems and new mechanics (59 further nodes: V220–V240)
+- **Performance P01–P12:** `RuntimePerf` scopes and `/mvhc perf runtimes`; adaptive zone/shield/sense scan pruning; sync deduplication (appearance layers, stretch, disguise); queue caps and unload-safe cleanup; `LruCache` graph topology cache; `RenderCache`/`FxLod`/`HudCache`; packet coalescing/throttling; chunk-load safety; leak cleanups and regression tests.
+- **Systems D01–D15:** melee `HitZones` (head 1.6×, torso 1.0×, arm 0.8×, leg 0.75×); CombatTempo hitstop/kick and damage numbers; suit durability wear/break/repair; material burn stages; blood/gore 2.0 (surface flow, dripping, puddles, damage-type colors); weather wet/melt/`lightning_strike`; Threat Director 2.0; multi-wave street events; quest engine 2.0; dialogue 2.0; ally commands; charm/decoy variants; mount attack/boost/durability; time/portal 2.0; structure templates (`structure_file`, rotation, mirror, pack block support).
+- **New mechanics M01–M23:** web swinging, wall/ceiling crawl, vision modes (thermal/xray/detective), stealth, disguise morphs, player possession, perfect dodge/parry, element constructs (ice/fire/earth), aerial dash/hover/lock, speedster afterimage, quake/debris, pocket arena, mastery talents (`mastery_talents`), team finisher config (`team_ups.finisher`), weakness scan/exploit (`scan_target`), 20-reaction library with chain bonus, boss AI 2.0 (phases, enrage, telegraphed attacks, hazards, loot), companions, typed armor/penetration/damage log, first-person feel, Photo Mode 2.0 (filters, lens, pose timeline, presets), pack test scenarios, and arena duels (`duel_*` nodes).
+- **V220–V240 nodes:** `appendage_attack`; `disguise`, `end_disguise`, `substance`, `end_substance`; quest/dialogue nodes and 5 events (`on_dialogue_action`, `on_dialogue_end`, `on_quest_start`, `on_quest_complete`, `on_quest_failed`); `lightning_strike`, `melt`, `structure_file`, `ally_command`, `charm_mode`, `decoy_variant`, `decoy_trigger`; and the V240 movement/sense/disguise/combat/world/companion/weakness/duel set. See the [Node Reference](Node-Reference.md#200-additions-104-nodes).
+- **Verification (final 2.0.0 run, 2026-12-15):** `gate.py --quick` — hygiene 5/5, 1132 core + 331 hero = **1463/1463** unit tests; full core GameTest suite PASS (32 tests, BUILD SUCCESSFUL 5m 5s) including V190–V240, V250Armor, V250FirstPerson and V260Gallery; 375 nodes confirmed by scanning `graph/nodes/*.java`.
+- **Limits:** some client visuals (climbing pose, afterburner trail, speedster vibration layer, distant LOD endpoints) exist only as server state/particles; NeoForge in-game, multiplayer and real Bedrock client verification remain open.
+
+### Bedrock parity waves
+- **Node spec and handlers:** 321 entries (166 action + 125 pure + 30 events; 291 handlers + 30 events) with 0 missing handlers among spec entries. This covers 1.9.0, V191 Part 1, V192 Part 2, V210 (mimicry, pack entities, structures) and the five V220 nodes. V230 and V240 nodes (54 ids) are **not** in the Bedrock spec yet.
+- **Runtime:** systems for pack statuses, shields/absorb, zones, senses, allies, revives, advanced projectiles, V192 modules, reactions/weakness/synergies/achievements, recipes generator, accessories, notice center, loadouts/skill codes, training dummy/pack tests, skill tree 3.0, custom block/entity content generation, boss bars, photo mode and screenfx overlays, quest tracker and custom HUD slots, clip-mark fx/sfx, and accessibility settings.
+- **Commands and screens:** `mvhc:act`, `menu`, `skills`, `gear`, `heroskin`, `hero`, `xp`, `refresh`, `origin`, `quest`, `notice`, `codex`, `help`, `loadout`, `skillcode`, `dummy`, `packtest`, `accessibility`, `photo`; ActionForm screens for codex, notice center, dialogue, help, menus.
+- **Verification (final 2.0.0 run):** build PASS (package 705 KB), **25 parity suites / 241 tests PASS**, BDS simulation **43/43 PASS**. Wave 12 added photo mode and screen effects (`photo.ts`, `screenfx.ts`, `parity_photo.test.ts`). See [Bedrock Parity](Bedrock-Parity.md) for feature status and gaps.
+
 ## 1.9.0 — 2026-12-14
 
 ### Combat depth

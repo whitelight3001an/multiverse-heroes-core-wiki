@@ -43,7 +43,7 @@ Left and right click moves only cancel the vanilla action when the move actually
 
 - `modifiers`: `attribute` is one of `speed jump damage attack_speed armor toughness health scale gravity step reach block_reach knockback_resistance safe_fall swim_speed oxygen mining_speed`. `operation` is `add`, `multiply_base` or `multiply_total`. They are applied as temporary attribute modifiers, with no potions.
 - `immune`: `fire fall drowning explosion freezing lightning projectile`
-- flags: `slow_fall`, `walk_on_fluids`, `invisible`, `glowing`, `glide`, `wall_climb`, `hover`
+- flags: `slow_fall`, `walk_on_fluids`, `invisible`, `glowing`, `glide`, `wall_climb`, `hover`, `phase` (2.0.0: pass through entities and ignore projectiles while moving)
 - `flight`: `true` or `{ "speed": 0.01–0.5, "sprint": 1–6, "start": true }`
 - `drain`: `{ "bar", "per_second" }`
 
@@ -74,7 +74,7 @@ A graph is a list of **nodes** and the **links** between them:
 - A **link** says which node runs next. Most nodes have one `out` port. Some have more: `branch` has `yes` and `no`, `repeat` has `each` and `done`, `projectile` has `out` and `hit`, and `spend` has `out` and `fail`.
 - Targets flow along the run. `melee`, `cone` or `beam` set the targets, and the next nodes act on them, for example `particles` with `"at": "targets"`.
 
-All 271 nodes are listed in the [Node Reference](Node-Reference.md), grouped as event, flow, combat, move, self, show, logic, math, var, entity, hero, text and world.
+All 375 nodes are listed in the [Node Reference](Node-Reference.md): the 271 nodes of 1.9.0 grouped as event, flow, combat, move, self, show, logic, math, var, entity, hero, text and world, plus a 2.0.0 section with 104 additions grouped by family (power layer V191, entity/world layer V192, mimicry/pack entities/structures V210, appendages/disguise/substance V220, quests/dialogue/world V230, and movement/senses/combat/duels V240).
 
 ### Data wires (format 3+)
 
@@ -129,7 +129,12 @@ fail if var.charge < 1
 
 ### Limits
 
-A graph runs at most 256 steps per tick and 4096 in one run, with up to 256 waiting `delay` nodes per run. If a node throws an error, the run stops and the error is logged once; the server keeps running.
+A graph runs at most 256 steps per tick and 4096 in one run, with up to 256 waiting `delay` nodes per run. If a node throws an error, the run stops and the error is logged once; the server keeps running. Graph topology caches (LRU) and coalesced network packets are part of the 2.0.0 performance work; the step limits are unchanged.
+
+### New events in 2.0.0
+
+- `on_dialogue_action`, `on_dialogue_end`, `on_quest_start`, `on_quest_complete`, `on_quest_failed` (quest/dialogue engine; data outputs listed in the Node Reference).
+- Existing item/custom/form/combo/skill/achievement events are unchanged. Event nodes are passive/active/press-capable as before.
 
 ## Native actions
 

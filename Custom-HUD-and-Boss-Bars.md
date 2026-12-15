@@ -105,4 +105,12 @@ Spawn a boss with the `spawn_boss` node or the *Test* button in the Boss Designe
 
 ## Training dummy
 
-Studio → Node editor → *Dummy* spawns a 1000 HP training dummy in front of you. It does not move, heals every 2 seconds and shows damage numbers, so you can tune powers.
+Studio → Node editor → *Dummy* spawns a 1000 HP training dummy in front of you. It does not move, heals every 2 seconds and shows damage numbers, so you can tune powers. In 2.0.0 the `/mvhc dummy` command, pack test scenarios and the Java `TestDummy` runtime back the `tests` flow; Bedrock provides the same training dummy and pack tests through `/mvhc:dummy` and `/mvhc:packtest`.
+
+## Boss AI 2.0 (2.0.0)
+
+Boss definitions under `bosses[]` now drive runtime encounters (`BossEncounter`): `phases` support enrage thresholds and damage/speed boosts, `attacks` are telegraphed with windup, cooldown, radius, damage, optional statuses/effects/fx/particles/sounds, and `hazards` spawn timed zone/lightning/particle hazards. `loot` entries (`item`, `min`, `max`, `chance`) and `loot_xp` drop on death. Pack entities with `boss: true` (from `pack.json` `entities`) use the same visual/tagging path and can also be registered with a boss definition.
+
+## Bedrock HUD additions
+
+The Java HUD designer and boss bars above are unchanged from 1.9.0 apart from the boss encounter hooks. The Bedrock add-on implements a JSON-UI HUD with the hero panel, notices, boss bar rows (`boss_show`, `bossN_name`, `bossN_phase`, `bossN_fill`, `bossN_color`, `bossN_on`), a quest tracker panel (`quest_show`, `quest_title`, `quest_line`, `quest_fill`) and configurable custom HUD slots; notice cards support priority, merge keys and a 50-entry persistent history, and the photo/screenfx overlays add their own wire fields. See [Bedrock Parity](Bedrock-Parity.md) for the limits (custom HUD layout support is a subset of Java).

@@ -47,7 +47,19 @@ In the hero's `stats`:
 - `resist` is 0–1. Damage taken is multiplied by `1 − resist`.
 - `weak` is a multiplier from 0 to 10.
 
-The final damage is: type → resist/weak → `vulnerable` status → PvP and weakness-source multipliers → reaction → (hero players hitting players: PvP multiplier, server setting). Move damage can also be capped with `move_damage_cap`.
+The final damage is: type → resist/weak → `vulnerable` status → PvP and weakness-source multipliers → reaction → (hero players hitting players: PvP multiplier, server setting). Move damage can also be capped with `move_damage_cap`. In 2.0.0 the full `DamageFlow.modify` order is: type factor (typed resist/weak + penetration) → pack status damage-taken multiplier → vulnerable/PvP/weakness-source multipliers → hit-zone multiplier → perfect dodge/parry window (`CombatTempo.incoming`) → shields → absorb pools → reactions → counter-damage window (`CombatTempo.outgoing`) → blood/log → vanilla armor penetration.
+
+### Typed armor, penetration and damage log (2.0.0)
+
+- **Armor resist tables:** pack item JSON can declare `"resist": { "fire": 0.5 }` or `"armor": { "resist": { ... } }`. Worn armor pieces combine their per-type reductions (capped at 90%), and stack with the hero's `stats.resist` and temporary typed resist buffs.
+- **`stats.penetration`** (0–1, default 0): an attacker's hits reduce the victim's typed resist by that fraction and partially pierce vanilla armor. It sums with skill/form `penetration` bonuses.
+- **`stats.resist_requires_armor`** (boolean, default false): makes the hero's own `stats.resist` table apply only while armor is worn.
+- **Damage log:** `DamageLog` keeps a per-entity ring of the last 32 typed hit entries with time, attacker, type, raw and final amounts; tests and debugging hooks read it through Java API.
+
+### Shields and absorb pools (2.0.0)
+
+- `shield` creates a damage shield (up to 8 per owner) around the caster with radius, duration, absorb capacity, damage-type filter (`all` or comma list / wildcards), ally coverage and follow flag. Shields intercept damage before absorb pools and reactions; remaining capacity and expiry are tracked per shield.
+- `absorb_energy` intercepts incoming typed damage up to a cap, optionally converting absorbed damage into healing (`heal` per point, capped at max health) and into a hero bar (`bar` + `gain` per point). Absorbers run after shields; reactions then see whatever damage remains.
 
 ### Weakness sources (1.9.0)
 
@@ -94,6 +106,8 @@ Apply a status with the `status` node:
 
 Test for one in a condition with `{ "test": "status", "status": "stun" }`. Operators can use `/mvhc status <targets> <status> <seconds> [level]` and `/mvhc status <targets> clear [status]`.
 
+Packs can add up to 64 **pack statuses** in `pack.json` `statuses[]` (2.0.0): stack mode, max level/ticks, `damage_per_second`, speed/jump/attack multipliers, per-type `damage_taken`, `mobs` flag and particle. They apply and clear with `apply_pack_status`/`remove_pack_status`, are read with `pack_status_level` and the `status` condition, and use local ids (`fear`) or cross-pack ids (`pack:fear`). See [Heropack Structure](Heropack-Structure.md#pack-statuses-200) for fields.
+
 ## Reactions (1.9.0)
 
 A pack can declare `reactions` in `pack.json` (up to 64). Each reaction watches for a status on the victim plus the incoming damage type and changes the hit:
@@ -121,7 +135,7 @@ A pack can declare `reactions` in `pack.json` (up to 64). Each reaction watches 
 
 - The first matching reaction in pack order wins; one reaction per hit.
 - When the attacker is a player, the graph event `on_reaction` fires with `reaction` (`pack:id`), `target` and `amount`.
-- The library in `Reactions.library()` holds eight ready presets. Copy them into your `pack.json`:
+- **Reaction chains (2.0.0):** alternating reaction ids on the same victim from the same caster within 100 ticks build a chain up to 5 links. Each extra link adds +15% reaction damage and +25% applied status duration (capped at 60 s); `Reactions.libraryAll()` holds **20** presets (the 8 legacy ones plus 12 new: `shatter_slash`, `cauterize`, `stun_crush`, `hex_blind`, `echo_break`, `cripple_smash`, `root_burst`, `mind_shatter`, `power_surge`, `stagger_cut`, `toxin_lock`, `ice_shard`). The first eight:
 
 ```json
 "reactions": [
@@ -135,6 +149,32 @@ A pack can declare `reactions` in `pack.json` (up to 64). Each reaction watches 
   { "id": "blood_chill", "status": "bleed", "type": "ice", "apply_status": "cripple", "status_seconds": 4, "cooldown": 30 }
 ]
 ```
+
+## Zones and senses (2.0.0)
+
+- **Zones:** the `zone` node creates an aura (`Zones`) that ticks every 10 ticks for its duration, optionally following the caster, affecting enemies, allies or everyone. Each pulse can deal typed damage, apply a pack-defined status, and/or apply a vanilla potion effect.
+- **Senses:** `sense` scans a radius (optionally through walls, hostile-only), marks revealed entities with glowing for `mark_seconds` and returns them as `targets`/`target`. `danger_sense` arms a chance to dodge the next incoming hits.
+- **Weakness exploit:** `scan_target` inspects a target for weaknesses and remembers the discovered damage types for 30 s (5–120 s). Subsequent hits of a discovered type deal a bonus (via `Weakness.exploitBonus`) until the scan expires; `types` returns a comma list and `count` how many were found.
+
+## Hit zones and combat feel (2.0.0)
+
+- **Hit zones:** melee and projectile hits are matched against the victim's hitbox: `HEAD` ×1.6, `TORSO` ×1.0, `ARM` ×0.8, `LEG` ×0.75. Cutting attackers can mark a hit as cutting for gore effects. (`HitZones`, D01.)
+- **Combat tempo:** heavy hits drive `hitstop` frames, camera kick and damage-number integration (`CombatTempo`). The graph `hitstop` node controls ticks/strength.
+- **Perfect dodge and parry:** `perfect_dodge` and `parry` open a short timing window (`window_ticks` 8, `slow_ticks` 20/10, `counter_mult` 1.5, `counter_ticks` 20). A hit inside the window triggers slow-time on the attacker (Slowness), a HUD notice/screen effect and a counter-damage bonus window: a perfect dodge negates the hit (×0 damage), while a parry reduces it to ×0.25. The next outgoing hit within `counter_ticks` is multiplied by `counter_mult`.
+- **Quake:** `quake` (M11) shakes the ground in a radius for typed damage and knock-up, converting up to `max_blocks` blocks into debris with a `regen_ticks` restore queue; it respects `allow_world_edit`.
+- **Constructs:** `construct` builds an ice, fire or earth wall (length/height/seconds) with durability and optional world-edit gating; fire constructs ignite/burn nearby non-owner entities, earth blocks are sturdier.
+- **Gore / blood 2.0 (D05):** `BloodFlow` adds surface flow direction, dripping intervals, puddle radius/decay and damage-type-based colours (plus puddle caps and cleanup); the server `gore` setting still gates dismemberment.
+- **Suit durability 2.0 (D03):** pack armor with `durability > 0` and `unbreakable: false` wears by `ceil(damage × 0.25 × (1 - min(0.6, toughness × 0.04)))` per hit. A piece that reaches its max damage breaks with sound, particles, a notice and a `SuitDurability.BROKEN` listener callback. `SuitDurability.repair/repairAll` are exposed on the Java API; the server durability system does not expose a repair command in 2.0.0.
+- **Burn stages (D04):** suit pieces track scorch (25%), char (60%) and ignite (100% for burn-weak materials) progress with idle cooling back to normal; `BurnStages` drives the client overlay.
+- **Boss AI 2.0 (M17):** boss definitions under `bosses[]` can declare `phases` with enrage thresholds (`enrage`/`enrage_at`, `enrage_damage`, `enrage_speed`), telegraphed `attacks` (`windup`/`telegraph`, `cooldown`, `radius`, `damage`, `phase`, statuses/effects, `fx`, `strike_fx`, particle/sound), `hazards` (zone/lightning/particles with `every`, `warning`, `duration`, `interval`, target arena/player/boss, damage/status) and `loot` (`items` with `min`/`max`/`chance`, plus `xp`). `BossEncounter` ticks attacks/hazards and drops loot on death.
+
+## Mounts, companions and weather (2.0.0)
+
+- **Mounts:** `mount` spawns a rideable vanilla base (default horse) with owner tags and speed multiplier; `dismount` removes it, and mounts are cleaned up after their lifetime or when the owner leaves. `mount_attack` performs a radius attack while mounted (hits return count); `mount_boost` gives a jump/boost with its own cooldown.
+- **Companions:** `companion_summon` creates a persistent named companion that follows at `follow_distance` and revives after `revive_seconds` when killed; `companion_command` accepts `follow`, `stay`, `attack` or `recall`; `companion_dismiss` removes it.
+- **Allies vs companions:** `summon_ally` spawns short-lived AI-tagged allies (`follow`/`guard`/`attack`, `lifetime`); `ally_command` issues orders (`follow`, `guard`, `attack`, `hold`, `recall`) with an optional search radius.
+- **Weather interactions:** rain makes entities `wet` (`Weathers.wet`), which lowers fire resistance; `melt` removes snow/ice with optional revert; `lightning_strike` calls down 1–4 typed (`electric`) lightning strikes at a target/point with optional fire and `allow_world_edit` checks.
+- **Arena duels:** `duel_challenge`/`duel_accept`/`duel_decline`/`duel_cancel` manage a challenged duel with optional XP wager, reward item/count, radius and teleport anchor; `duel_active`, `duel_phase` and `duel_remaining` report state.
 
 ## Threat Director (1.9.0)
 

@@ -2,6 +2,8 @@
 
 Multiverse Heroes Core (mod id `mvhc`) is a data-driven superhero framework for **Fabric & NeoForge, Minecraft 26.3 and 26.4**. You build heroes as **heropacks**: folders of JSON, textures and sounds. You can also build them in-game with **MVHC Studio** (F8), no Java needed.
 
+Version **2.0.0** adds 104 graph nodes (375 total), the power/entity/world flexibility layers from the 200-hero audit (shields, zones, senses, allies, pack entities, structures, power mimicry, quests/dialogues, appendages, disguises, duels and more), the 50-item performance/systems/mechanics release, and a Bedrock add-on port with 321 node spec entries.
+
 This wiki covers everything a pack author, a server owner and a mod developer needs.
 
 ## Start here
@@ -12,35 +14,45 @@ This wiki covers everything a pack author, a server owner and a mod developer ne
 | [Your First Hero](Your-First-Hero.md) | Step-by-step: a new pack with one hero and one move, by hand and in the Studio |
 | [MVHC Studio](MVHC-Studio.md) | The in-game editor: Simple Mode, pixel editor, creative tab editor, and Expert Mode tab by tab |
 | [Custom HUD and Boss Bars](Custom-HUD-and-Boss-Bars.md) | Design your own HUD (F7), per-hero layouts, HUD behaviors, custom boss bars, boss designer, training dummy |
-| [Changelog](CHANGELOG.md) | What changed in each version (latest: **1.9.0**) |
+| [Changelog](CHANGELOG.md) | What changed in each version (latest: **2.0.0**) |
+| [Bedrock Parity](Bedrock-Parity.md) | The Bedrock add-on port: node/spec coverage, tests, supported features and honest limits |
 
 ## Making heropacks
 
 | Page | What you learn |
 |---|---|
-| [Heropack Structure](Heropack-Structure.md) | Folders, `pack.json`, versions, dependencies, `.mvhcpack` archives |
+| [Heropack Structure](Heropack-Structure.md) | Folders, `pack.json`, custom blocks, pack entities, structures, quests, dialogues, `.mvhcpack` archives |
 | [Hero File](Hero-File.md) | Name, look, stats, bars, variables, skills, passives, grants, HUD entries, achievements, synergies, team-ups, threat, pack tests |
 | [Moves and Graphs](Moves-and-Graphs.md) | Power sets, move modes and inputs, costs, node graphs, data wires, expressions, scripts, functions |
 | [Conditions Reference](Conditions-Reference.md) | Every condition test for `requires`, `branch` and forms |
-| [Node Reference](Node-Reference.md) | All 271 nodes with their parameters and outputs |
-| [Forms, Animations and Models](Forms-Animations-Models.md) | Transformations, curve-based animation, extra model parts, capes, faces, hair, Blockbench import |
-| [Items and Armor](Items-and-Armor.md) | Wearable suits that grant a hero, weapons, gadgets, accessories, recipes, icons, creative tabs |
+| [Node Reference](Node-Reference.md) | All 375 nodes with their parameters and outputs (2.0.0 additions grouped at the end) |
+| [Forms, Animations and Models](Forms-Animations-Models.md) | Transformations, morphs, appearance layers, appendages, curve-based animation, extra model parts, capes, faces, hair, Blockbench import |
+| [Items and Armor](Items-and-Armor.md) | Wearable suits that grant a hero, weapons, gadgets, accessories, custom blocks, recipes, icons, creative tabs |
 | [VFX and SFX](VFX-and-SFX.md) | 19 effect layer types and layered sounds |
-| [Combat and Status Effects](Combat-and-Status.md) | Damage types, resistances, weaknesses, reactions, the Threat Director and the 11 status effects |
+| [Combat and Status Effects](Combat-and-Status.md) | Damage types, typed armor/penetration, shields, reactions, the Threat Director, pack statuses and conditions |
 | [Field Reference](Field-Reference.md) | A short list of every field |
 
 ## Running a server
 
 | Page | What you learn |
 |---|---|
-| [Commands and Settings](Commands-and-Settings.md) | Every `/mvhc` command, `config.json`, client settings |
+| [Commands and Settings](Commands-and-Settings.md) | Every `/mvhc` command, `config.json`, client settings, Bedrock commands |
 | [Sharing and Pack Protection](Sharing-and-Protection.md) | Multiplayer sync, sealed packs, author keys, remix permission, single-hero `.mvhchero` share files |
 
 ## For mod developers
 
 | Page | What you learn |
 |---|---|
-| [Developer API](Developer-API.md) | Java events, native actions, damage hooks |
+| [Developer API](Developer-API.md) | Java events, native actions, damage hooks, 2.0 runtime APIs |
+
+## 2.0.0 at a glance
+
+- **Power layer (Part 1, 20 nodes):** `shield`, `absorb_energy`, `zone`, `sense`/`danger_sense`, `summon_ally`/`dismiss_allies`, `second_wind`/`heal_area`, telekinesis/carry/grapple nodes, `projectile_advanced`, pack status nodes, `while_active.phase`, scale 0.05–16.
+- **Entity and world layer (Part 2, 21 nodes):** speedster, stretch, mounts, decoys, charm, weather/surface/plant growth, time stop/chrono field/rewind, portals.
+- **Final 2.0.0 additions (4 nodes):** `power_drain`/`mimic_hero` (power mimicry), `spawn_pack_entity` (data-driven pack entities and bosses), `structure` (inline structure templates).
+- **50-item release (59 further nodes across V220–V240):** appendages, disguise/substance, quests and dialogues (2.0 quest engine, events), weather strikes/melting, `structure_file`, ally commands, charm/decoy variants, melee hit zones, typed armor/penetration/damage log, suit durability, blood 2.0, boss AI 2.0 (phases, telegraphs, enrage, hazards, loot), perfect dodge/parry, quake, constructs, pocket arenas, wall crawl, web swinging, aerial combat, vision modes, stealth, possession, companions, mounts and duels.
+- **Performance (P01–P12):** `RuntimePerf` tick scopes and `/mvhc perf runtimes`, adaptive scan pruning, sync deduplication, queue caps, graph/render/HUD caches, packet coalescing and leak cleanup.
+- **Bedrock parity:** add-on 2.0.0 with a 321-entry node spec (291 handlers + 30 events, 0 missing among spec entries), 25 parity suites (241 tests), build PASS (package 705 KB), BDS simulation 43/43, custom block/entity generation, boss bar, photo/screenfx, accessories, loadouts, dummy/pack tests and accessibility. See [Bedrock Parity](Bedrock-Parity.md) for the honest gap list (V230/V240 nodes and client visuals are not ported).
 
 ## Quick facts
 
@@ -48,3 +60,4 @@ This wiki covers everything a pack author, a server owner and a mod developer ne
 - Packs live in `.minecraft/mvhc/<pack_id>/` (with no 16 MB asset cap). They load once while Minecraft starts; after changing a pack run `/mvhc reload` (or F8 → Reload Resources, Ctrl+R).
 - A broken pack never stops other packs from loading. `/mvhc issues` tells you the file and the reason.
 - The mod ships with **no heroes**. Build your own in F8, or run `/mvhc example [archetype]` (operator) to generate a starter pack for one of the six archetypes: `prism_wake`, `cinder_stride`, `flint_bastion`, `knot_circle`, `rime_verse`, `keel_circuit`.
+- Hard limits commonly hit by 2.0 data: 16 forms/morphs, 16 appendages per hero/form, 32 appearance layers, 64 pack statuses per pack, 256 custom blocks per pack, 512 blocks per structure placement, 9×9 inline patterns, 16 pack entities per owner (8 per cast), 79 condition leaves.

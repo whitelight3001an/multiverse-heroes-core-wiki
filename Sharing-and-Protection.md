@@ -8,6 +8,7 @@ Back to [Home](README.md)
 - The server sends hero definitions to players and shares the pack's `assets/` files (textures, sounds), which clients cache. If a texture or sound is missing on a client, put the same pack into that player's `.minecraft/mvhc/` folder too.
 - Only operators can build packs from the Studio on a server.
 - With `free_select: false` in `config.json`, only operators can assign heroes.
+- 2.0.0 specifics: `pack.json` `custom_blocks`/`entities`/`statuses` and the `quests/`, `dialogues/`, `structures/` folders are loaded on the server like the other pack data. Appearance layers and appendages sync to clients automatically; client visuals and custom entity **models** need the pack's `models/` and textures available on each client (the asset share covers them as before). The Java `/mvhc export bedrock` command still converts only items/recipes/icons/text; the separate Bedrock add-on build compiles the full pack including custom blocks and entities.
 
 ## Sharing a pack
 
@@ -66,6 +67,11 @@ What it does stop:
 - sending logic to other clients
 
 It also proves who the author is.
+
+## 2.0.0 notes
+
+- Sealing, author keys and `.mvhchero` share files still cover the 2.0 pack data. A sealed pack's graphs (including the new V191–V240 nodes) stay server-side; the client only receives synced state (appearance layers, appendages, disguises, shields/bars, etc.).
+- Bedrock add-on parity is a build-time port (`bedrock/`); sealed pack limits on Bedrock follow the add-on's compiled output, not the Java security model. See [Bedrock Parity](Bedrock-Parity.md).
 
 ## Commands
 

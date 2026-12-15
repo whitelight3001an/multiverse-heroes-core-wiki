@@ -345,3 +345,142 @@ Listed from `Graphs.TYPES` by `/mvhc docs`. A move graph runs at most 256 steps 
 Limits per trigger: 1024 value reads, call depth 8, loops 256.
 
 Events `on_start`, `on_tick` and `on_stop` drive toggle and hold moves; `on_use` and `on_release` drive press moves. Item events `on_item_use`, `on_item_attack`, `on_equip`, `on_unequip`, form event `on_form_change`, and signal `on_custom_event` / `emit_event` work across heroes and pack items. Combat nodes accept `damage_type` (built-in: `physical` `slash` `fire` `ice` `electric` `energy` `explosion` `poison` `sonic` `psychic` `magic` or `pack:id`).
+
+## 2.0.0 additions (104 nodes)
+
+The tables above list the 271 nodes of 1.9.0. Version 2.0.0 adds **104** more (node library total **375**), extracted from `V191*Nodes.java` through `V240*Nodes.java`. `*` after a parameter marks a data-wire/expression input as before. Event nodes have no `out` port; their listed data outputs are event values.
+
+### Part 1 — Power layer (20 nodes, V191)
+
+| node | kind | purpose | parameters (default) | outputs / data |
+|---|---|---|---|---|
+| `shield` | action | Damage shield around the caster | `radius` 4 (1–32), `seconds` 8 (1–300), `absorb` 0 (0–10000), `types` "all", `allies` false, `follow` true | out |
+| `absorb_energy` | action | Convert incoming typed damage to heal/bar up to a cap | `types` "all", `cap` 100 (1–10000), `seconds` 10 (1–300), `heal` 0 (0–2), `bar` "", `gain` 0 (0–10) | out |
+| `zone` | action | Persistent aura applying damage, pack status and/or vanilla effect every 10 ticks | `radius` 5 (1–32), `seconds` 5 (1–120), `follow` true, `damage` 0 (0–50), `damage_type` "", `status` "", `status_seconds` 2, `effect` "", `effect_seconds` 5, `effect_level` 1, `targets` enemies/allies/all | out |
+| `sense` | action | Reveal nearby entities and mark them | `radius` 24 (2–96), `through_walls` true, `hostile_only` false, `mark` true, `mark_seconds` 5 (1–30) | out; `targets` list, `target` entity |
+| `danger_sense` | action | Arm a dodge chance against the next hits | `seconds` 10 (1–120), `chance` 0.5 (0.05–1) | out |
+| `summon_ally` | action | Spawn owned vanilla allies with AI and lifetime | `entity` "minecraft:wolf", `count` 1 (1–8), `radius` 3 (2–16), `ai` follow/guard/attack, `lifetime` 60 (5–600), `follow_distance` 6 (2–24) | out |
+| `dismiss_allies` | action | Remove the caster's summoned allies | - | out |
+| `second_wind` | action | Grant lethal-damage survival charges | `charges` 1 (1–3), `health` 6 (1–20) | out |
+| `heal_area` | action | Heal and cleanse in a radius | `radius` 6 (1–24), `amount` 4 (0.5–200), `targets` all/allies/players, `cleanse` true | out |
+| `telekinesis_field` | action | Hold up to N targets in the air | `radius` 8 (2–24), `max_targets` 4 (1–12), `seconds` 6 (1–20), `hold_distance` 4.5 (2–12) | out |
+| `telekinesis_launch` | action | Launch held targets for typed damage | `speed` 2.5 (0.5–8), `damage` 10 (0–120), `damage_type` "" | out |
+| `telekinesis_blocks` | action | Lift nearby blocks (budgeted, auto-regen) | `radius` 5 (2–12), `max_blocks` 6 (1–16), `regen_ticks` 200 (40–1200), `damage` 6 (0–40), `damage_type` ""; worldEdit | out |
+| `carry_target` | action | Carry a target entity in front of the caster | `target` (target pin), `seconds` 10 (1–300), `distance` 2.5 (1–6), `up` 0.5 (0–4) | out |
+| `launch_carried` | action | Throw the carried target | `speed` 2.5 (1–8), `damage` 8 (0–120), `damage_type` "" | out |
+| `flight_aura` | action | Let nearby allies fly for a duration | `radius` 10 (2–24), `seconds` 10 (1–120), `speed` 0.08 (0.02–0.5) | out |
+| `grapple` | action | Hook a surface/entity and pull | `range` 24 (6–64), `speed` 1.1 (0.2–3), `pull_self` true, `seconds` 5 (1–20) | out |
+| `apply_pack_status` | action | Apply a pack-defined status | `status` "fear", `seconds` 3 (0.5–60), `level` 1 (1–10), `on` targets/self | out |
+| `remove_pack_status` | action | Clear a pack-defined status | `status` "fear", `on` targets/self | out |
+| `pack_status_level` | pure | Read a pack status level on an entity | `entity` target, `status` "fear" | `value` number |
+| `projectile_advanced` | action | Configurable projectile (homing, pierce, ricochet, multishot, explode) | `speed` 2.0 (0.2–8), `gravity` 0.02 (0–0.3), `radius` 0.4, `life` 60 (5–400), `damage` 6 (0–200), `particle` flame, `damage_type` "", `homing` false, `turn` 0.25 (0–1), `pierce` 0, `ricochet` 0, `shots` 1 (1–8), `spread` 0 (0–90), `explode` 0 (0–8), `fire` false, `break_blocks` false | out |
+
+### Part 2 — Entity and world layer (21 nodes, V192)
+
+| node | kind | purpose | parameters (default) | outputs / data |
+|---|---|---|---|---|
+| `speedster` | action | Sprint speed boost, optional slow field and afterimage trail | `speed_mult` 3 (1–10), `seconds` 8 (1–120), `slow_radius` 0 (0–16), `slow_percent` 30 (0–90), `afterimage` true | out |
+| `speed_field` | action | Slow enemies in a radius | `radius` 8 (1–24), `slow_percent` 40 (5–90), `seconds` 6 (1–120), `follow` true | out |
+| `steal_speed` | action | Slow a target and speed up the caster | `target` "", `percent` 40 (5–90), `seconds` 6 (1–60) | out |
+| `stretch_reach` | action | Extend interaction reach | `seconds` 8 (1–120), `reach_mult` 2 (1–8) | out |
+| `stretch_grab` | action | Pull a target to the caster | `target` "", `range` 16 (2–48) | out |
+| `spring_jump` | action | Springy jump along the look direction | `power` 1.5 (0.5–4), `up` 0.8 (0–2) | out |
+| `mount` | action | Summon and ride a vanilla mount | `entity` "minecraft:horse", `speed_mult` 1.25 (0.5–3), `seconds` 60 (5–300) | out |
+| `dismount` | action | Dismount and remove the mount | - | out |
+| `decoy` | action | Spawn invulnerable decoys that pull aggro | `count` 1 (1–4), `seconds` 8 (1–30), `radius` 3 (1–8), `entity` "minecraft:zombie" | out |
+| `decoy_clear` | action | Remove the caster's decoys | - | out |
+| `charm` | action | Temporarily charm hostile mobs into allies | `radius` 8 (1–24), `max_targets` 4 (1–16), `seconds` 10 (1–120), `resist_chance` 0 (0–100) | out; `count` number |
+| `charm_end` | action | Release charmed mobs | - | out |
+| `time_stop` | action | Freeze mobs and optionally projectiles in a radius | `radius` 12 (2–32), `seconds` 5 (1–30), `freeze_projectiles` true | out |
+| `chrono_field` | action | Percentage slow field with projectile freeze | `radius` 8 (2–24), `slow_percent` 50 (5–90), `seconds` 6 (1–60), `freeze_projectiles` true, `follow` true | out |
+| `time_rewind` | action | Return to position/health from N seconds ago | `seconds` 2 (0.5–5) | out |
+| `portal_mark` | action | Save the caster's position for a portal | - | out |
+| `portal_open` | action | Open a two-way portal ahead of the caster | `distance` 12 (2–48), `radius` 1.5 (0.5–4), `seconds` 10 (1–120), `two_way` true | out |
+| `portal_close` | action | Close the portal and clear the mark | - | out |
+| `weather` | action | Change weather and restore it later | `mode` clear/rain/thunder, `seconds` 15 (1–120) | out |
+| `surface` | action | Freeze water to ice or ignite air above solid ground | `kind` ice/fire, `radius` 6 (1–16), `max_blocks` 64 (1–256), `seconds` 20 (1–120), `revert` true; worldEdit | out |
+| `plant_growth` | action | Grow vanilla plants on soil | `radius` 5 (1–16), `max_blocks` 32 (1–256); worldEdit | out |
+
+### Final 2.0.0 — Mimicry, pack entities and structure templates (4 nodes, V210)
+
+| node | kind | purpose | parameters (default) | outputs / data |
+|---|---|---|---|---|
+| `power_drain` | action | Typed damage target, self-heal, fill bar and optionally silence | `target` "", `damage` 6 (0–100), `damage_type` "", `heal` 3 (0–100), `bar` "", `gain` 10 (0–100), `silence_ticks` 0 (0–200) | out |
+| `mimic_hero` | action | Temporarily copy another player's active hero | `target` "", `seconds` 10 (1–60) | out |
+| `spawn_pack_entity` | action | Spawn a pack-defined entity/boss from `pack.json` `entities` | `entity` (pack:id), `count` 1 (1–8), `radius` 2 (1–8) | out; `entity` entity |
+| `structure` | action | Build an inline pattern/palette wall | `pattern` "AAA/A.A/AAA" (max 9×9), `palette` "A=minecraft:stone", `distance` 3 (0–16), `rotation` 0/90/180/270, `seconds` 30 (1–300), `revert` true; worldEdit | out |
+
+### V220 — Appendages, disguise and substance (5 nodes)
+
+| node | kind | purpose | parameters (default) | outputs / data |
+|---|---|---|---|---|
+| `appendage_attack` | action | Strike with a configured appendage (cone/reach) | `appendage` "" (id), `range` 5 (1–16), `damage` 4 (0–50), `damage_type` "", `pull` 0 (0–1), `stun_ticks` 0 (0–100) | out |
+| `disguise` | action | Disguise as a target (name copy, skin/prefix) | `target` "", `seconds` 10 (1–120), `copy_name` true | out |
+| `end_disguise` | action | End the active disguise | - | out |
+| `substance` | action | Become a fluid/body substance: damage immunity and pass-through flags | `immune_types` "", `projectile_pass` false, `fall_immune` false, `liquid` false, `seconds` 10 (1–300) | out |
+| `end_substance` | action | End the active substance state | - | out |
+
+### V230 — Quests, dialogue, weather, world and ally commands (20 nodes)
+
+| node | kind | purpose | parameters (default) | outputs / data |
+|---|---|---|---|---|
+| `start_quest_spec` | action | Start a quest from an inline spec or registered quest id | `quest` "", `title` "", `spec` "" (JSON) | out |
+| `advance_quest_typed` | action | Advance a typed objective and grant origin/XP rewards | `quest` "", `objective_type` "", `objective_target` "", `amount` 1, `reward_origin` "", `reward_xp` 0 | out |
+| `fail_quest` | action | Fail a quest with a reason | `quest` "", `reason` "" | out |
+| `complete_quest` | action | Mark a quest complete | `quest` "" | out |
+| `quest_failed` | pure | Whether a quest failed | `quest` "" | `value` bool |
+| `quest_remaining` | pure | Remaining quest time in ticks (0 if none) | `quest` "" | `value` number |
+| `start_dialogue` | action | Open a dialogue tree (npc id or inline spec) | `npc` "", `spec` "" (JSON) | out |
+| `dialogue_choice` | action | Pick a dialogue choice | `npc` "", `node` "", `index` 0 (0–3) | out |
+| `on_dialogue_action` | event | A dialogue choice fired an action | - | `npc` text, `node` text, `choice` text, `action` text, `target` text, `amount` number, `text` text |
+| `on_dialogue_end` | event | Dialogue closed | - | `npc`, `node`, `choice`, `reason` (text) |
+| `on_quest_start` | event | Quest started | - | `quest` text, `title` text, `progress` number, `goal` number, `status` text |
+| `on_quest_complete` | event | Quest completed | - | same as `on_quest_start` |
+| `on_quest_failed` | event | Quest failed | - | same as `on_quest_start` + `reason` text |
+| `lightning_strike` | action | Strike lightning at a target/point with typed damage | `target` "", `range` 24 (1–64), `damage` 5 (0–60), `fire` false, `count` 1 (1–4); worldEdit | out |
+| `melt` | action | Melt snow/ice blocks with optional revert | `kind` all/snow/ice, `radius` 8 (1–16), `max_blocks` 64 (1–256), `seconds` 30 (1–120), `revert` true; worldEdit | out |
+| `structure_file` | action | Place a `structures/<id>.json` template | `pack` "", `template` "", `distance` 3 (0–16), `rotation` 0/90/180/270, `mirror` false, `seconds` 30 (1–300), `revert` true; worldEdit | out |
+| `ally_command` | action | Order summoned allies | `order` follow/guard/attack/hold/recall, `radius` 0 (0–32) | out; `count` number |
+| `charm_mode` | action | Charm with behaviour mode and optional point | `mode` redirect/fear/attract/confuse, `radius` 8 (1–24), `max_targets` 4 (1–16), `seconds` 10 (1–120), `resist_chance` 0 (0–100), `point` self | out; `count` number |
+| `decoy_variant` | action | Spawn decoy variants (explosive/illusion/trap) | `variant` base/explosive/illusion/trap, `count` 1 (1–4), `seconds` 8 (1–30), `radius` 3 (1–8), `entity` "minecraft:zombie", `copy_mode` name/owner/none | out; `spawned` number |
+| `decoy_trigger` | action | Trigger the caster's trap decoys | - | out; `count` number |
+
+### V240 — Movement, senses, disguise, combat, world, companions, weakness and duels (34 nodes)
+
+| node | kind | purpose | parameters (default) | outputs / data |
+|---|---|---|---|---|
+| `web_swing_anchor` | action | Web-swing anchor with pendulum pull | `range` 24 (6–64), `pull` 1.0 (0–3), `seconds` 12 (1–30) | out |
+| `web_swing_swap` | action | Swap swing anchor mid-swing | `range` 24, `pull` 1.0, `seconds` 12 | out |
+| `web_swing_release` | action | Release swing with a boost | `boost` 0.45 (0–2) | out |
+| `wall_crawl` | action | Wall/ceiling crawl | `seconds` 5 (0.5–30), `speed` 0.55 (0.1–2), `allow_ceiling` true | out |
+| `aerial_dash` | action | Mid-air dash | `power` 2.2 (0.4–5) | out |
+| `hover` | action | Hover in place | `seconds` 4 (0.5–30) | out |
+| `lock_target` | pure | Find the best target in a look cone | `entity` self, `range` 24 (2–64), `cone` 35 (5–180) | `value` entity |
+| `speedster_afterimage` | action | Afterimage trail effect | `seconds` 4 (0.5–30) | out |
+| `vision_mode` | action | Thermal/x-ray/detective vision mode | `mode` thermal/xray/detective, `seconds` 15 (1–120), `radius` 24 (4–64), `mark` true | out |
+| `stealth` | action | Stealth visibility/noise level | `seconds` 10 (1–120), `level` 0.5 (0–1) | out |
+| `disguise_morph` | action | Disguise using a morph preset/skin | `target` "", `seconds` 10 (1–120), `copy_name` true, `morph` "", `skin` "" | out; `applied` bool |
+| `possess_player` | action | Possess/move another player (allowed target) | `target` "", `seconds` 10 (1–60), `mode` walk/control, `speed` 1 (0.5–2) | out; `possessed` bool |
+| `possess_end` | action | End possession | - | out; `released` bool |
+| `perfect_dodge` | action | Timed dodge window with slow/counter bonus | `window_ticks` 8 (2–40), `slow_ticks` 20 (0–80), `counter_mult` 1.5 (1–5), `counter_ticks` 20 (5–80) | out |
+| `parry` | action | Timed parry window with slow/counter bonus | `window_ticks` 8, `slow_ticks` 10, `counter_mult` 1.5, `counter_ticks` 20 | out |
+| `quake` | action | Ground quake damage and block debris | `radius` 6 (2–12), `max_blocks` 24 (1–128), `damage` 10 (0–100), `damage_type` "", `knockup` 0.6 (0–2), `regen_ticks` 200 (40–2400); worldEdit | out |
+| `construct` | action | Build an ice/fire/earth construct wall | `kind` ice/fire/earth, `distance` 4 (0–16), `length` 5 (1–12), `height` 3 (1–8), `seconds` 10 (1–120), `durable` true, `world_edit` true; worldEdit | out |
+| `pocket_save` | action | Save a pocket arena at offset/radius | `distance` 0 (0–256), `height` 0 (-64–128), `radius` 8 (2–32) | out |
+| `pocket_enter` | action | Enter the saved pocket arena | `ally_radius` 4 (0–16) | out |
+| `pocket_exit` | action | Exit the pocket arena | `ally_radius` 4 (0–16) | out |
+| `pocket_clear` | action | Clear the pocket, optionally return home | `return_home` true | out |
+| `mount_attack` | action | Mount performs an area attack | `damage` 6 (1–30), `radius` 3 (1–8), `knockback` 0.6 (0–2) | out; `hits` number |
+| `mount_boost` | action | Mount jump/boost with cooldown | `power` 1.2 (0.2–3), `lift` 0.5 (0–2), `cooldown` 2 (0.5–30) | out; `boosted` bool |
+| `companion_summon` | action | Summon a persistent companion with revive | `entity` "minecraft:wolf", `name` "", `follow_distance` 6 (2–24), `revive_seconds` 5 (1–120) | out; `summoned` bool |
+| `companion_command` | action | Order the companion | `order` follow/stay/attack/recall | out; `active` bool |
+| `companion_dismiss` | action | Dismiss the companion | - | out; `dismissed` bool |
+| `scan_target` | action | Scan a target's weaknesses for exploit bonus | `target` "", `range` 24 (1–64), `seconds` 30 (5–120) | out; `count` number, `types` text |
+| `duel_challenge` | action | Challenge a player to a duel (wager/reward/teleport anchor) | `target` target pin, `seconds` 60 (5–600), `wager_xp` 0 (0–10000), `radius` 12 (0–64), `reward_item` "", `reward_count` 1, `teleport` false, `anchor` self | out, fail |
+| `duel_accept` | action | Accept a pending duel | - | out, fail |
+| `duel_decline` | action | Decline a pending duel | - | out, fail |
+| `duel_cancel` | action | Cancel your duel | - | out, fail |
+| `duel_active` | pure | Whether a duel is pending/countdown/active | `entity` self | `value` bool |
+| `duel_phase` | pure | Current duel phase text | `entity` self | `value` text |
+| `duel_remaining` | pure | Remaining duel ticks | `entity` self | `value` number |
+

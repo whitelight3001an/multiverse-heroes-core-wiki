@@ -5,6 +5,8 @@ Back to [Home](README.md) · [Moves and Graphs](Moves-and-Graphs.md)
 
 Used by `branch` (`params.condition`), a move's `requires` and while-active checks. Empty means always true.
 
+The 2.0.0 source still has the same **79 condition leaves** (verified against `Condition.java` / `/mvhc docs`; no new tests were added in 2.0.0). Notes for 2.0.0 data: `status` also accepts pack-defined status ids (`fear` or `pack:fear`), `form` matches both `forms` and `morphs`, and `mastery_level` compares the core mastery-tree level for the referenced hero (`{"test":"mastery_level","hero":"pack:hero","op":">=","value":5}`).
+
 - `{"all": [ ... ]}` every part is true (a plain list means the same)
 - `{"any": [ ... ]}` at least one part is true
 - `{"not": { ... }}` the part is false
