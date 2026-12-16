@@ -4,6 +4,8 @@ Back to [Home](README.md) · [Changelog](CHANGELOG.md)
 
 Multiverse Heroes Core ships a Bedrock add-on port under `bedrock/` (core-only Script API add-on, target 1.26.60 by the project docs). It is a separate implementation from the Java mod: heropacks are compiled into the add-on at build time, and some Java features are intentionally approximate or not present. This page summarizes what the 2.0.0 parity waves cover and where the gaps are.
 
+> **Bedrock Edition 1.0.0 is out (released 2026-12-16) — first release, early build.** The add-on has its own version number: its first release is 1.0.0 (the Java mod is 2.0.0). New to it? Start with the [Hero Tutorial](Hero-Tutorial.md#part-2-bedrock-edition). Expect bugs and rough edges, and please report every issue you find.
+
 ## Numbers at a glance
 
 | Item | Value | Note |
@@ -14,7 +16,7 @@ Multiverse Heroes Core ships a Bedrock add-on port under `bedrock/` (core-only S
 | Java nodes not in the Bedrock spec | **0** | V230/V240 parity landed: duels, companions, move 2.4, tempo, quakes, possession, vision/stealth/scan, constructs, pockets |
 | Parity test suites | **27 suites / 276 tests PASS** | Executed for final 2.0.0 verification on 2026-12-16 (`parity_v230.test.ts` 13, `parity_v240.test.ts` 22) |
 | BDS simulation (`tools/bds_sim.py`) | **43 / 43 PASS** | Executed for final 2.0.0 verification on 2026-12-16 |
-| Build | `tools/build.py` PASS (package 754 KB, 771,914 bytes) | Executed for final 2.0.0 verification on 2026-12-16 |
+| Build | `tools/build.py` PASS (package 757 KB, 774,800 bytes) | Executed for final 2.0.0 verification on 2026-12-16 |
 
 These numbers come from the source tree: `bedrock/src/core/generated/node_spec.json` was counted directly (375 entries: 209 action, 131 pure, 35 events), the Java node scan found 375 ids, and the Bedrock test counts come from the test files. The Java counts were verified from source; the Bedrock build, all 27 suites (276 tests) and the BDS simulation were executed for the final 2.0.0 verification on 2026-12-16.
 
@@ -39,4 +41,4 @@ These numbers come from the source tree: `bedrock/src/core/generated/node_spec.j
 - **Client visuals:** faces/eyes/eyebrows, bending limbs/fingers, hair/beard pieces, suit tear/burn layers, first-person action arm, full gore/limb dismemberment, and surface blood flow are missing or partial. `fx.ts` covers shockwave/emitter/beam/ring as particle layers; custom shaders are not available; camera roll and real screen shaders are approximated or absent.
 - **Pack content:** pack loading happens at add-on build time; there is no in-game `/mvhc reload` of new packs. Custom block/entity/geometry support is generated, but Bedrock-specific runtime limitations remain (e.g. no script-driven custom entity components beyond generated JSON).
 - **Mechanics approximations:** some systems are labelled "approximate" in the compatibility matrix: `senses` (no xray/thermal layer), `ally`/`summon_ally` (vanilla mob base, no custom model), mount/scale ranges in generated component groups (`SCALES` 1.00–3.00 vs Java 0.05–16.0), `wall_run`/`slide`/`phase`/`flight_profile` (instant impulse, limited persistent hero state), jump stat, armor/resist approximation, statuses (11 fixed + vanilla effects).
-- **Verification scope:** Java counts were verified from source; the Bedrock build (package 754 KB), all 27 test suites (276 tests) and the BDS simulation (43/43) passed on 2026-12-16. Real Bedrock client verification of late-wave features (boss bar, photo/screenfx, custom content, HUD quest tracker, V230/V240 systems) was not completed: the dev_cycle client stopped at the Microsoft sign-in screen, so only BDS simulation and script tests were run.
+- **Verification scope:** Java counts were verified from source; the Bedrock build (package 757 KB), all 27 test suites (276 tests) and the BDS simulation (43/43) passed on 2026-12-16. Real Bedrock client check (2026-12-16): the 1.0.0 add-on joined a real Bedrock client (1.26.60) in 31 s with no script errors; the core HUD, power cards, resource bars and rage health were checked on screenshots, and powers were triggered and filmed in-game. Late-wave features (V230/V240 nodes) and Bedrock multiplayer were not tried on the real client yet.

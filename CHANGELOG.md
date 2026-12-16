@@ -4,6 +4,18 @@ Back to [Home](README.md)
 
 Downloads: [CurseForge](https://www.curseforge.com/minecraft/mc-mods/multiverse-heroes-core/files)
 
+## Bedrock Edition 1.0.0 — 2026-12-16 (first release)
+
+The first Bedrock release of Multiverse Heroes Core, as a `.mcaddon` (behavior pack + resource pack) for Minecraft Bedrock 1.26.60 or newer. It has its own version number, separate from the Java mod.
+
+- **Early build:** expect bugs and rough edges. Please report every issue on CurseForge.
+- **Heroes:** the six example heroes (Aegis Drone, Astral Weaver, Solar Sentinel, Storm Monk, Titan Vanguard, Volt Strider) with their suits, powers and bars.
+- **Same core as Java 2.0.0:** the full 375-entry node spec, the hero panel HUD, power cards, notices, boss bars, photo mode and accessibility settings. See [Bedrock Parity](Bedrock-Parity.md) for what is approximate or missing.
+- **Controls:** add-ons cannot add keys, so powers use swing / sneak + swing / double sneak / air jump, plus `/mvhc:act p1`…`p9` for macro keys. A Controls screen explains them on join.
+- **Not in 1.0.0:** making a hero or loading a heropack inside Bedrock; heroes are built into the add-on.
+- **Checked:** add-on build PASS (757 KB), 27 parity suites (276 tests) PASS, and a real Bedrock client (1.26.60) joined with no script errors; the HUD, the hero menu and powers were checked in-game.
+- How to start: [Hero Tutorial, Part 2](Hero-Tutorial.md#part-2-bedrock-edition).
+
 ## 2.0.0 — 2026-12-16
 
 The 2.0.0 release combines the hero-flexibility waves (G01–G27), the 50-item performance/systems/mechanics plan and the final 2.0.0 additions (formerly tracked as 2.1). **104 new graph nodes** are added; the node library grows from 271 to **375**. Full Java source scan also confirms the 79 condition leaves are unchanged.
@@ -41,13 +53,13 @@ The 2.0.0 release combines the hero-flexibility waves (G01–G27), the 50-item p
 - **New mechanics M01–M23:** web swinging, wall/ceiling crawl, vision modes (thermal/xray/detective), stealth, disguise morphs, player possession, perfect dodge/parry, element constructs (ice/fire/earth), aerial dash/hover/lock, speedster afterimage, quake/debris, pocket arena, mastery talents (`mastery_talents`), team finisher config (`team_ups.finisher`), weakness scan/exploit (`scan_target`), 20-reaction library with chain bonus, boss AI 2.0 (phases, enrage, telegraphed attacks, hazards, loot), companions, typed armor/penetration/damage log, first-person feel, Photo Mode 2.0 (filters, lens, pose timeline, presets), pack test scenarios, and arena duels (`duel_*` nodes).
 - **V220–V240 nodes:** `appendage_attack`; `disguise`, `end_disguise`, `substance`, `end_substance`; quest/dialogue nodes and 5 events (`on_dialogue_action`, `on_dialogue_end`, `on_quest_start`, `on_quest_complete`, `on_quest_failed`); `lightning_strike`, `melt`, `structure_file`, `ally_command`, `charm_mode`, `decoy_variant`, `decoy_trigger`; and the V240 movement/sense/disguise/combat/world/companion/weakness/duel set. See the [Node Reference](Node-Reference.md#200-additions-104-nodes).
 - **Verification (final 2.0.0 run, 2026-12-16):** `gate.py --quick` — hygiene 5/5, 1146 core + 331 hero = **1477/1477** unit tests; full core GameTest suite PASS on Fabric 26.3 (BUILD SUCCESSFUL 5m 35s) and 26.4 (5m 30s) including V190–V240, V250Armor, V250FirstPerson and V260Gallery; NeoForge real client+server smoke PASS on 26.3 and 26.4 (singleplayer and 2-client multiplayer, 20 players, fails=0); 375 nodes confirmed by scanning `graph/nodes/*.java`.
-- **Limits:** some client visuals (climbing pose, afterburner trail, speedster vibration layer, distant LOD endpoints) exist only as server state/particles; real Bedrock client end-to-end verification remains open (the client stops at the Microsoft sign-in screen; BDS simulation and 276 script tests are covered) and a full 20 real-client session was not tested.
+- **Limits:** some client visuals (climbing pose, afterburner trail, speedster vibration layer, distant LOD endpoints) exist only as server state/particles; the real Bedrock client check passed on 2026-12-16.
 
 ### Bedrock parity waves
 - **Node spec and handlers:** 375 entries (209 action + 131 pure + 35 events; 340 handlers + 35 events) with 0 missing handlers among spec entries. V230 and V240 parity landed: duels, companions, move 2.4, combat tempo, quakes, possession, vision/stealth/scan, constructs and pockets (`duels.ts`, `companions.ts`, `move240.ts`, `tempo.ts`, `quakes.ts`, `possession.ts`, `vision.ts`, `constructs.ts`, `pockets.ts`); `v240math.ts` helpers matched to Java.
 - **Runtime:** systems for pack statuses, shields/absorb, zones, senses, allies, revives, advanced projectiles, V192 modules, reactions/weakness/synergies/achievements, recipes generator, accessories, notice center, loadouts/skill codes, training dummy/pack tests, skill tree 3.0, custom block/entity content generation, boss bars, photo mode and screenfx overlays, quest tracker and custom HUD slots, clip-mark fx/sfx, accessibility settings, combat tempo, quakes, element constructs, possession, vision/stealth/scan, pocket arenas, companions and duels.
 - **Commands and screens:** `mvhc:act`, `menu`, `skills`, `gear`, `heroskin`, `hero`, `xp`, `refresh`, `origin`, `quest`, `notice`, `codex`, `help`, `loadout`, `skillcode`, `dummy`, `packtest`, `accessibility`, `photo`; ActionForm screens for codex, notice center, dialogue, help, menus.
-- **Verification (final 2.0.0 run, 2026-12-16):** build PASS (package 754 KB / 771,914 bytes), **27 parity suites / 276 tests PASS**, BDS simulation **43/43 PASS**. `parity_v230.test.ts` (13 tests) and `parity_v240.test.ts` (22 tests) cover the V230/V240 modules. See [Bedrock Parity](Bedrock-Parity.md) for feature status and gaps.
+- **Verification (final 2.0.0 run, 2026-12-16):** build PASS (package 757 KB / 774,800 bytes), **27 parity suites / 276 tests PASS**, BDS simulation **43/43 PASS**. `parity_v230.test.ts` (13 tests) and `parity_v240.test.ts` (22 tests) cover the V230/V240 modules. See [Bedrock Parity](Bedrock-Parity.md) for feature status and gaps.
 
 ## 1.9.0 — 2026-12-14
 
