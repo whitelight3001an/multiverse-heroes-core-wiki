@@ -4,6 +4,16 @@ Back to [Home](README.md)
 
 Downloads: [CurseForge](https://www.curseforge.com/minecraft/mc-mods/multiverse-heroes-core/files)
 
+## 2.0.2 and Bedrock 1.0.2 — 2026-12-17
+
+- **Body-part origins:**
+  - Ten aimed nodes take `origin`, which can be `eye` (default), `main_hand`, `off_hand`, `both_hands`, `chest`, `back`, `feet` or `head`.
+  - The nodes are `beam`, `projectile`, `projectile_advanced`, `beam_clash`, `telekinesis_grab`, `throw_return`, `grapple_swing`, `combat_portal`, `teleport` and `pull_self`.
+  - Shots still go where the crosshair points.
+  - `eye` keeps the old behavior.
+- **Bosses and suit pedestals:** they accept the same `fx_*` / `sfx_*` / `look_color` / `look_scale` fields as power nodes.
+- **Build check:** every core runtime system now passes the "no hard-coded vanilla effect" check.
+
 ## 2.0.1 and Bedrock 1.0.1 — 2026-12-17
 
 First small patch. From now on updates come as small, frequent patches (2.0.1 → 2.0.2 …); Java and Bedrock are updated together, and heropacks stay compatible across 2.0.x.
