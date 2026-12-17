@@ -4,6 +4,23 @@ Back to [Home](README.md)
 
 Downloads: [CurseForge](https://www.curseforge.com/minecraft/mc-mods/multiverse-heroes-core/files)
 
+## 2.0.1 and Bedrock 1.0.1 — 2026-12-17
+
+First small patch. From now on updates come as small, frequent patches (2.0.1 → 2.0.2 …); Java and Bedrock are updated together, and heropacks stay compatible across 2.0.x.
+
+- **Everything customizable:**
+  - 63 system nodes take your own start, loop and end effects and sounds, plus color and scale. See [VFX and SFX](VFX-and-SFX.md#your-own-look-for-every-system-looks-201).
+  - Empty fields keep the built-in look.
+  - A new build check stops core systems from hard-coding vanilla particles or sounds that packs cannot replace.
+- **Portal 2.0 (`portal_place`, `portal_close_pair`):**
+  - Look somewhere to open portal A, then look somewhere else to open portal B.
+  - Portals sit flat on walls, floors and ceilings, or float in the air facing you.
+  - Crossing happens at the surface. Velocity and view direction are turned through the portal.
+  - Shape, size, lifetime, one-way or two-way, who can pass, rim style, opening time and color are all set per node.
+  - Java draws an animated portal surface and spark rim. Bedrock uses particles.
+  - Seeing the other side through the portal is planned for a later 2.0.x patch on Java; the `see_through` field is already there.
+- The node library grows from 375 to **377**. The old `portal_mark` / `portal_open` / `portal_close` nodes still work and accept the new effect fields.
+
 ## Bedrock Edition 1.0.0 — 2026-12-16 (first release)
 
 The first Bedrock release of Multiverse Heroes Core, as a `.mcaddon` (behavior pack + resource pack) for Minecraft Bedrock 1.26.60 or newer. It has its own version number, separate from the Java mod.

@@ -6,7 +6,7 @@
 
 Multiverse Heroes Core (mod id `mvhc`) is a data-driven superhero framework for **Fabric & NeoForge, Minecraft 26.3 and 26.4**. You build heroes as **heropacks**: folders of JSON, textures and sounds. You can also build them in-game with **MVHC Studio** (F8), no Java needed.
 
-Version **2.0.0** adds 104 graph nodes (375 total), the power/entity/world flexibility layers from the 200-hero audit (shields, zones, senses, allies, pack entities, structures, power mimicry, quests/dialogues, appendages, disguises, duels and more), the 50-item performance/systems/mechanics release, and a Bedrock add-on port with 375 node spec entries.
+Version **2.0.1** adds Portal 2.0 and custom effects/sounds for 63 system nodes (377 nodes total). Version **2.0.0** added 104 graph nodes, the power/entity/world flexibility layers from the 200-hero audit (shields, zones, senses, allies, pack entities, structures, power mimicry, quests/dialogues, appendages, disguises, duels and more), the 50-item performance/systems/mechanics release, and a Bedrock add-on port with 375 node spec entries.
 
 This wiki covers everything a pack author, a server owner and a mod developer needs.
 
@@ -30,7 +30,7 @@ This wiki covers everything a pack author, a server owner and a mod developer ne
 | [Hero File](Hero-File.md) | Name, look, stats, bars, variables, skills, passives, grants, HUD entries, achievements, synergies, team-ups, threat, pack tests |
 | [Moves and Graphs](Moves-and-Graphs.md) | Power sets, move modes and inputs, costs, node graphs, data wires, expressions, scripts, functions |
 | [Conditions Reference](Conditions-Reference.md) | Every condition test for `requires`, `branch` and forms |
-| [Node Reference](Node-Reference.md) | All 375 nodes with their parameters and outputs (2.0.0 additions grouped at the end) |
+| [Node Reference](Node-Reference.md) | All 377 nodes with their parameters and outputs (2.0.0 additions grouped at the end) |
 | [Forms, Animations and Models](Forms-Animations-Models.md) | Transformations, morphs, appearance layers, appendages, curve-based animation, extra model parts, capes, faces, hair, Blockbench import |
 | [Items and Armor](Items-and-Armor.md) | Wearable suits that grant a hero, weapons, gadgets, accessories, custom blocks, recipes, icons, creative tabs |
 | [VFX and SFX](VFX-and-SFX.md) | 19 effect layer types and layered sounds |
@@ -57,7 +57,7 @@ This wiki covers everything a pack author, a server owner and a mod developer ne
 - **Final 2.0.0 additions (4 nodes):** `power_drain`/`mimic_hero` (power mimicry), `spawn_pack_entity` (data-driven pack entities and bosses), `structure` (inline structure templates).
 - **50-item release (59 further nodes across V220–V240):** appendages, disguise/substance, quests and dialogues (2.0 quest engine, events), weather strikes/melting, `structure_file`, ally commands, charm/decoy variants, melee hit zones, typed armor/penetration/damage log, suit durability, blood 2.0, boss AI 2.0 (phases, telegraphs, enrage, hazards, loot), perfect dodge/parry, quake, constructs, pocket arenas, wall crawl, web swinging, aerial combat, vision modes, stealth, possession, companions, mounts and duels.
 - **Performance (P01–P12):** `RuntimePerf` tick scopes and `/mvhc perf runtimes`, adaptive scan pruning, sync deduplication, queue caps, graph/render/HUD caches, packet coalescing and leak cleanup.
-- **Bedrock parity:** Bedrock Edition add-on **1.0.0** (first release, early build: expect bugs) with a 375-entry node spec (340 handlers + 35 events, 0 missing), 27 parity suites (276 tests), build PASS (package 757 KB), BDS simulation 43/43, custom block/entity generation, boss bar, photo/screenfx, accessibility, plus V230/V240 parity (duels, companions, move 2.4, tempo, quakes, possession, vision/stealth/scan, constructs, pockets). See [Bedrock Parity](Bedrock-Parity.md) for the gap list (client visuals remain partly approximate; the real Bedrock client check passed on 2026-12-16).
+- **Bedrock parity:** Bedrock Edition add-on **1.0.1** (early build: expect bugs) with a 377-entry node spec (342 handlers + 35 events, 0 missing), 27 parity suites (276 tests), build PASS (package 757 KB), BDS simulation 43/43, custom block/entity generation, boss bar, photo/screenfx, accessibility, plus V230/V240 parity (duels, companions, move 2.4, tempo, quakes, possession, vision/stealth/scan, constructs, pockets). See [Bedrock Parity](Bedrock-Parity.md) for the gap list (client visuals remain partly approximate; the real Bedrock client check passed on 2026-12-16).
 
 ## Quick facts
 

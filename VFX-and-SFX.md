@@ -2,6 +2,23 @@
 
 Back to [Home](README.md)
 
+## Your own look for every system (Looks, 2.0.1)
+
+Since 2.0.1, every core power system can use your pack's effects and sounds instead of the built-in vanilla ones. 63 nodes take the same eight fields, including shields, zones, telekinesis, carrying, grapple and web swing, wall crawl and wall run, flight and hover, speedster, stretch, time magic, pockets, constructs, charms, decoys, quakes, senses, team-ups and both portal systems.
+
+| Field | When it plays |
+|---|---|
+| `fx_open` / `sfx_open` | when the power starts |
+| `fx_loop` / `sfx_loop` | while it runs (every half second for lasting systems, or on each pass, such as walking through a portal) |
+| `fx_close` / `sfx_close` | when it ends, breaks or expires |
+| `look_color` | tint passed to the effect (hex, such as `#7FD3FF`) |
+| `look_scale` | size of the effect (0.05–8, default 1) |
+
+- `fx_*` takes an effect name from `fx/` (`my_shield_pop` or `mypack:my_shield_pop`).
+- `sfx_*` takes a sound name from `sfx/`.
+- Leave a field empty and the built-in look plays for that moment, so older packs look exactly the same.
+- Example: a shield that opens with your own sound but keeps the built-in ring: set only `sfx_open`.
+
 ## Effects (`fx/<name>.json`)
 
 An effect is a stack of **layers** that play together on a timeline:

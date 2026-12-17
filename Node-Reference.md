@@ -348,7 +348,7 @@ Events `on_start`, `on_tick` and `on_stop` drive toggle and hold moves; `on_use`
 
 ## 2.0.0 additions (104 nodes)
 
-The tables above list the 271 nodes of 1.9.0. Version 2.0.0 adds **104** more (node library total **375**), extracted from `V191*Nodes.java` through `V240*Nodes.java`. `*` after a parameter marks a data-wire/expression input as before. Event nodes have no `out` port; their listed data outputs are event values.
+The tables above list the 271 nodes of 1.9.0. Version 2.0.0 adds **104** more (node library total **375**; 2.0.1 adds `portal_place` and `portal_close_pair` for **377**), extracted from `V191*Nodes.java` through `V240*Nodes.java`. `*` after a parameter marks a data-wire/expression input as before. Event nodes have no `out` port; their listed data outputs are event values.
 
 ### Part 1 — Power layer (20 nodes, V191)
 
@@ -397,6 +397,8 @@ The tables above list the 271 nodes of 1.9.0. Version 2.0.0 adds **104** more (n
 | `portal_mark` | action | Save the caster's position for a portal | - | out |
 | `portal_open` | action | Open a two-way portal ahead of the caster | `distance` 12 (2–48), `radius` 1.5 (0.5–4), `seconds` 10 (1–120), `two_way` true | out |
 | `portal_close` | action | Close the portal and clear the mark | - | out |
+| `portal_place` | action | Portal 2.0: open portal A where you look, then portal B somewhere else; crossing the surface carries entities, velocity and view to the other side | `slot` auto/a/b, `distance` 24 (2–64), `width` 2 and `height` 3 (0.5–8), `shape` circle/oval/rect, `seconds` 0 (0–600, 0 = until closed), `two_way` true, `pass` all/allies/owner, `rim` sparks/glow/none, `see_through` true, `open_ticks` 14 (0–100), `color` #FF9A2E, plus the Looks fields | out |
+| `portal_close_pair` | action | Close the caster's Portal 2.0 pair | - | out |
 | `weather` | action | Change weather and restore it later | `mode` clear/rain/thunder, `seconds` 15 (1–120) | out |
 | `surface` | action | Freeze water to ice or ignite air above solid ground | `kind` ice/fire, `radius` 6 (1–16), `max_blocks` 64 (1–256), `seconds` 20 (1–120), `revert` true; worldEdit | out |
 | `plant_growth` | action | Grow vanilla plants on soil | `radius` 5 (1–16), `max_blocks` 32 (1–256); worldEdit | out |
