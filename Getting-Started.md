@@ -14,7 +14,7 @@ The mod ships with **no bundled heroes**. Create one in F8 (**Wizard** / **New p
 
 Put a heropack folder or `.mvhcpack` archive in `.minecraft/mvhc/` before opening a singleplayer world. Pack textures, item icons, and creative tabs load automatically; you do not need to run `/reload`.
 
-**2.0.0 notes:** the mod now exposes 377 graph nodes (2.0.1) (including shields, zones, summons, weather/time/portals, pack entities, quests, appendages, disguises, duels) and loads extra pack data from `pack.json` (`statuses`, `custom_blocks`, `entities`) and `quests/`, `dialogues/`, `structures/`. A separate Bedrock add-on port is built from the same packs with `/mvhc:...` commands; see [Bedrock Parity](Bedrock-Parity.md). If a 2.0 pack does not load, `/mvhc issues` names the file and field.
+**2.0.0 notes:** the mod now exposes 392 graph nodes (2.0.2) (including shields, zones, summons, weather/time/portals, pack entities, quests, appendages, disguises, duels) and loads extra pack data from `pack.json` (`statuses`, `custom_blocks`, `entities`) and `quests/`, `dialogues/`, `structures/`. A separate Bedrock add-on port is built from the same packs with `/mvhc:...` commands; see [Bedrock Parity](Bedrock-Parity.md). If a 2.0 pack does not load, `/mvhc issues` names the file and field.
 
 ## Pick a hero
 

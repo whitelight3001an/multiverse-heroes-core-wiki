@@ -4,6 +4,16 @@ Back to [Home](README.md)
 
 Downloads: [CurseForge](https://www.curseforge.com/minecraft/mc-mods/multiverse-heroes-core/files)
 
+## 2.0.2 and Bedrock 1.0.2 — 2026-12-17
+
+- **Build your own systems, or change the built-in ones** (see [Moves and Graphs](Moves-and-Graphs.md#build-your-own-systems-202)):
+  - `on_system` fires when a built-in system starts, runs or ends.
+  - `on_system_before` runs just before a built-in system starts: `cancel_event` stops it, `set_event_value` changes any of its values for that one use.
+  - `instance_spawn` and 12 more nodes let a pack build turrets, traps, totems or its own shields and portals from nodes only, with tick/enter/exit/end events, variables and effects.
+- **Custom effects on 17 more Java nodes:** zone, mount, dismount, mount_attack, mount_boost, portal_mark, portal_close, weather, surface, plant_growth, lightning_strike, melt, appendage_attack, stealth, scan_target, projectile and projectile_advanced.
+- **Bedrock 1.0.2:** the same events and world objects; the node spec is regenerated from Java (392 entries), and seven nodes now use the correct 64-block reach limit.
+- The node library grows from 377 to **392**.
+
 ## 2.0.1 and Bedrock 1.0.1 — 2026-12-17
 
 First small patch. From now on updates come as small, frequent patches (2.0.1 → 2.0.2 …); Java and Bedrock are updated together, and heropacks stay compatible across 2.0.x.

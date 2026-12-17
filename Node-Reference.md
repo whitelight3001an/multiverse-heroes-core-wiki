@@ -348,7 +348,7 @@ Events `on_start`, `on_tick` and `on_stop` drive toggle and hold moves; `on_use`
 
 ## 2.0.0 additions (104 nodes)
 
-The tables above list the 271 nodes of 1.9.0. Version 2.0.0 adds **104** more (node library total **375**; 2.0.1 adds `portal_place` and `portal_close_pair` for **377**), extracted from `V191*Nodes.java` through `V240*Nodes.java`. `*` after a parameter marks a data-wire/expression input as before. Event nodes have no `out` port; their listed data outputs are event values.
+The tables above list the 271 nodes of 1.9.0. Version 2.0.0 adds **104** more (node library total **375**; 2.0.1 adds `portal_place` and `portal_close_pair` for **377**; 2.0.2 adds 15 more for **392**), extracted from `V191*Nodes.java` through `V240*Nodes.java`. `*` after a parameter marks a data-wire/expression input as before. Event nodes have no `out` port; their listed data outputs are event values.
 
 ### Part 1 — Power layer (20 nodes, V191)
 
@@ -486,3 +486,25 @@ The tables above list the 271 nodes of 1.9.0. Version 2.0.0 adds **104** more (n
 | `duel_phase` | pure | Current duel phase text | `entity` self | `value` text |
 | `duel_remaining` | pure | Remaining duel ticks | `entity` self | `value` number |
 
+
+### 2.0.2 — System events, before-hooks and pack-built world objects (15 nodes, V202)
+
+| Node | Kind | What it does | Parameters | Outputs |
+|---|---|---|---|---|
+| `on_system` | event | A built-in system plays its start, running or end moment | `system` "" (empty or `*` = any, e.g. `shield`), `moment` any/open/loop/close | `system` text, `moment` text, `position` point |
+| `on_system_before` | event | Runs just before a built-in system node starts; `cancel_event` stops it, `set_event_value` changes any of its values for that run | `system` "" | `system` text, `position` point, plus every parameter of that node |
+| `instance_spawn` | action | Create a pack-built world object (turret, trap, totem, bubble) | `name` "", `at` self, `seconds` 10 (0–1800, 0 = until ended), `radius` 0 (0–32), `follow` none, `tick_every` 20 (1–200), `fx_*`/`sfx_*`/`look_color`/`look_scale` | out; `instance` number |
+| `instance_end` | action | End one object, or every object with a name when `instance` is 0 | `instance` 0, `name` "" | out |
+| `instance_move` | action | Move an object | `instance`, `at` | out |
+| `instance_set` | action | Store a value on an object | `instance`, `key`, `value` | out |
+| `instance_get` | pure | Read a stored value | `instance`, `key` | `value` any |
+| `instance_position` | pure | Position of an object | `instance` | `value` point |
+| `instance_alive` | pure | Whether an object still exists | `instance` | `value` bool |
+| `instances_of` | pure | Your objects with a name | `name` | `list` list |
+| `instance_count` | pure | How many objects with a name you have | `name` | `value` number |
+| `on_instance_tick` | event | Every `tick_every` ticks of an object | `name` "" filter | `instance`, `name`, `position`, `age` |
+| `on_instance_enter` | event | A living entity entered the object's radius | `name` "" filter | `instance`, `name`, `position`, `age`, `target` |
+| `on_instance_exit` | event | A living entity left the object's radius | `name` "" filter | `instance`, `name`, `position`, `age`, `target` |
+| `on_instance_end` | event | The object ended (lifetime, `instance_end`, follow target gone) | `name` "" filter | `instance`, `name`, `position`, `age` |
+
+Limits: 64 objects per hero (the oldest ends first), 30 minutes per object; objects end when the owner dies, leaves or changes hero, and are not saved with the world. Node library total in 2.0.2: **392**.

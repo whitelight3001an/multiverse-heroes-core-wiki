@@ -74,7 +74,7 @@ A graph is a list of **nodes** and the **links** between them:
 - A **link** says which node runs next. Most nodes have one `out` port. Some have more: `branch` has `yes` and `no`, `repeat` has `each` and `done`, `projectile` has `out` and `hit`, and `spend` has `out` and `fail`.
 - Targets flow along the run. `melee`, `cone` or `beam` set the targets, and the next nodes act on them, for example `particles` with `"at": "targets"`.
 
-All 377 nodes are listed in the [Node Reference](Node-Reference.md): the 271 nodes of 1.9.0 grouped as event, flow, combat, move, self, show, logic, math, var, entity, hero, text and world, plus a 2.0.0 section with 104 additions grouped by family (power layer V191, entity/world layer V192, mimicry/pack entities/structures V210, appendages/disguise/substance V220, quests/dialogue/world V230, and movement/senses/combat/duels V240).
+All 392 nodes are listed in the [Node Reference](Node-Reference.md): the 271 nodes of 1.9.0 grouped as event, flow, combat, move, self, show, logic, math, var, entity, hero, text and world, plus a 2.0.0 section with 104 additions grouped by family (power layer V191, entity/world layer V192, mimicry/pack entities/structures V210, appendages/disguise/substance V220, quests/dialogue/world V230, and movement/senses/combat/duels V240) and the 2.0.2 system events and world objects (V202).
 
 ### Data wires (format 3+)
 
@@ -135,6 +135,35 @@ A graph runs at most 256 steps per tick and 4096 in one run, with up to 256 wait
 
 - `on_dialogue_action`, `on_dialogue_end`, `on_quest_start`, `on_quest_complete`, `on_quest_failed` (quest/dialogue engine; data outputs listed in the Node Reference).
 - Existing item/custom/form/combo/skill/achievement events are unchanged. Event nodes are passive/active/press-capable as before.
+
+### Build your own systems (2.0.2)
+
+Your hero does not need a built-in system for its idea. Three tools let a heropack change the built-in systems or build new ones from nodes only (Java and Bedrock):
+
+- **Watch a system:** `on_system` fires when a built-in system (shield, zone, portal, grapple, mount, weather and every other system with `fx_*` fields) starts (`open`), runs (`loop`, at most twice a second) or ends (`close`). Filter with `system` and `moment`.
+- **Change or replace a system:** `on_system_before` runs just before a built-in system node starts. It gets every parameter of that node as an event value.
+  - `set_event_value` changes any of them for that one run.
+  - `cancel_event` stops the built-in system, so your own graph can do the job instead.
+- **Build a new system:** `instance_spawn` places a world object with a position, lifetime, radius, follow target, its own variables and start/loop/end effects. Its graph runs through `on_instance_tick`, `on_instance_enter`, `on_instance_exit` and `on_instance_end`; `instance_set` / `instance_get` keep its state.
+
+Example: every shield of this hero lasts 30 seconds, and its zones are replaced by a pack-built field.
+
+```json
+"passive": {
+  "nodes": [
+    { "id": "b", "type": "on_system_before", "params": { "system": "shield" } },
+    { "id": "v", "type": "set_event_value", "params": { "key": "seconds", "value": 30 } },
+    { "id": "z", "type": "on_system_before", "params": { "system": "zone" } },
+    { "id": "c", "type": "cancel_event", "params": {} },
+    { "id": "f", "type": "instance_spawn", "params": { "name": "field", "seconds": 8, "radius": 5, "tick_every": 10 } },
+    { "id": "t", "type": "on_instance_enter", "params": { "name": "field" } },
+    { "id": "h", "type": "damage", "params": { "amount": 2 } }
+  ],
+  "links": [ { "from": "b", "to": "v" }, { "from": "z", "to": "c" }, { "from": "c", "to": "f" }, { "from": "t", "to": "h" } ]
+}
+```
+
+Limits: 64 objects per hero, 30 minutes per object; objects end when the owner dies, leaves or changes hero, and are not saved with the world.
 
 ## Native actions
 
