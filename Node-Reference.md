@@ -508,3 +508,13 @@ The tables above list the 271 nodes of 1.9.0. Version 2.0.0 adds **104** more (n
 | `on_instance_end` | event | The object ended (lifetime, `instance_end`, follow target gone) | `name` "" filter | `instance`, `name`, `position`, `age` |
 
 Limits: 64 objects per hero (the oldest ends first), 30 minutes per object; objects end when the owner dies, leaves or changes hero, and are not saved with the world. Node library total in 2.0.2: **392**.
+
+### 2.0.3 — Tuning (3 nodes, V203)
+
+| Node | Kind | What it does | Parameters | Outputs |
+|---|---|---|---|---|
+| `tuning_get` | pure | Current value of a tuning key for an entity | `key` (any of the 97 [tuning keys](Tuning.md)), `entity` self | `value` number |
+| `tuning_set` | action | Override a tuning key on an entity; clamped to the key's range | `key`, `value`, `seconds` 0 (0–3600, 0 = until hero change or death), `entity` self | out |
+| `tuning_reset` | action | Remove overrides; empty `key` removes all | `key` "", `entity` self | out |
+
+Node library total in 2.0.3: **395**.

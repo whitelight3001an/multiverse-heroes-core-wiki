@@ -4,6 +4,14 @@ Back to [Home](README.md)
 
 Downloads: [CurseForge](https://www.curseforge.com/minecraft/mc-mods/multiverse-heroes-core/files)
 
+## 2.0.3 and Bedrock 1.0.3 — 2026-12-18
+
+- **Tuning** (see [Tuning](Tuning.md)): 97 gameplay values that were fixed in code (flight hover and dash, web swing, parry/dodge, speedster, stretch, mounts, allies, companions, decoys, charms, stealth, weather lightning, possession, movement, homing) can now be set in `pack.json` or a hero file under `"tuning"`.
+  - Priority: `tuning_set` override, hero file, `pack.json`, built-in default. Every value is clamped to a safe range; unknown keys are warnings, old packs still load.
+  - New nodes `tuning_get`, `tuning_set` (temporary, e.g. a 10-second power-up) and `tuning_reset`.
+- **Bedrock 1.0.3:** the same keys, priority and nodes; 79 of the 97 keys have a matching Bedrock system (the rest are accepted and ignored there).
+- The node library grows from 392 to **395**.
+
 ## 2.0.2 and Bedrock 1.0.2 — 2026-12-17
 
 - **Build your own systems, or change the built-in ones** (see [Moves and Graphs](Moves-and-Graphs.md#build-your-own-systems-202)):

@@ -10,15 +10,15 @@ Multiverse Heroes Core ships a Bedrock add-on port under `bedrock/` (core-only S
 
 | Item | Value | Note |
 |---|---|---|
-| Bedrock node spec (`node_spec.json`) | **392** | 215 action + 136 pure + 41 events |
+| Bedrock node spec (`node_spec.json`) | **395** | 217 action + 137 pure + 41 events |
 | Handlers wired in `nodes.ts` | **340 / 340** action+pure | 0 missing; every spec event has a trigger (35/35) |
-| Java node total in this tree | **392** | Matches the Bedrock spec entry for entry |
+| Java node total in this tree | **395** | Matches the Bedrock spec entry for entry |
 | Java nodes not in the Bedrock spec | **0** | V230/V240 parity landed: duels, companions, move 2.4, tempo, quakes, possession, vision/stealth/scan, constructs, pockets |
 | Parity test suites | **27 suites / 276 tests PASS** | Executed for final 2.0.0 verification on 2026-12-16 (`parity_v230.test.ts` 13, `parity_v240.test.ts` 22) |
 | BDS simulation (`tools/bds_sim.py`) | **43 / 43 PASS** | Executed for final 2.0.0 verification on 2026-12-16 |
 | Build | `tools/build.py` PASS (package 757 KB, 774,800 bytes) | Executed for final 2.0.0 verification on 2026-12-16 |
 
-These numbers come from the source tree: `bedrock/src/core/generated/node_spec.json` was counted directly (392 entries: 215 action, 136 pure, 41 events), the Java node scan found 375 ids, and the Bedrock test counts come from the test files. The Java counts were verified from source; the Bedrock build, all 27 suites (276 tests) and the BDS simulation were executed for the final 2.0.0 verification on 2026-12-16.
+These numbers come from the source tree: `bedrock/src/core/generated/node_spec.json` was counted directly (395 entries: 217 action, 137 pure, 41 events), the Java node scan found 375 ids, and the Bedrock test counts come from the test files. The Java counts were verified from source; the Bedrock build, all 27 suites (276 tests) and the BDS simulation were executed for the final 2.0.0 verification on 2026-12-16.
 
 ## What is ported
 
@@ -37,7 +37,7 @@ These numbers come from the source tree: `bedrock/src/core/generated/node_spec.j
 
 ## Known limits (honest status)
 
-- **Node coverage:** every Java node (392) is in the Bedrock node spec and wired in `nodes.ts` (`ACTIONS` + `PURES`), including the V230/V240 modules listed above. Parity tests cover the pure math and handler behavior; runtime details can still differ from Java in edge cases.
+- **Node coverage:** every Java node (395) is in the Bedrock node spec and wired in `nodes.ts` (`ACTIONS` + `PURES`), including the V230/V240 modules listed above. Parity tests cover the pure math and handler behavior; runtime details can still differ from Java in edge cases.
 - **Client visuals:** faces/eyes/eyebrows, bending limbs/fingers, hair/beard pieces, suit tear/burn layers, first-person action arm, full gore/limb dismemberment, and surface blood flow are missing or partial. `fx.ts` covers shockwave/emitter/beam/ring as particle layers; custom shaders are not available; camera roll and real screen shaders are approximated or absent.
 - **Pack content:** pack loading happens at add-on build time; there is no in-game `/mvhc reload` of new packs. Custom block/entity/geometry support is generated, but Bedrock-specific runtime limitations remain (e.g. no script-driven custom entity components beyond generated JSON).
 - **Mechanics approximations:** some systems are labelled "approximate" in the compatibility matrix: `senses` (no xray/thermal layer), `ally`/`summon_ally` (vanilla mob base, no custom model), mount/scale ranges in generated component groups (`SCALES` 1.00–3.00 vs Java 0.05–16.0), `wall_run`/`slide`/`phase`/`flight_profile` (instant impulse, limited persistent hero state), jump stat, armor/resist approximation, statuses (11 fixed + vanilla effects).
