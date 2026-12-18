@@ -4,6 +4,12 @@ Back to [Home](README.md)
 
 Downloads: [CurseForge](https://www.curseforge.com/minecraft/mc-mods/multiverse-heroes-core/files)
 
+## 2.0.4 and Bedrock 1.0.4 — 2026-12-18
+
+- **Bedrock heropacks, no Java needed** (see [Bedrock Heropacks](Bedrock-Heropacks.md)): a heropack is its own Bedrock add-on (behavior + resource pack) with the same hero JSON as Java. The core loads it when the world opens, keeps 64 skin and 32 cape slots for heropacks, and `/scriptevent mvhc:packs` lists loaded packs, warnings and slots. Template download: [MVHC-Heropack-Template.mcaddon](downloads/MVHC-Heropack-Template.mcaddon). Custom 3D models, animation clips and HUD icons are not available to Bedrock heropacks yet.
+- **Stability (Java):** allies, companions, decoys, mounts and charms are cleaned up when the server stops, after world changes are saved; leftover summoned mobs are removed when their chunk loads. Graph projectiles are capped per owner (32); area/raycast queries cost more of the evaluation budget; `wait_until` checks every 2 ticks; graph text variables are capped at 256 characters. Homing scans every 4 ticks, and the `projectiles.homing_range` maximum is now 32 (was 64). Senses check the closest entities first (at most 128 line-of-sight checks).
+- **Stability (Bedrock 1.0.4):** one shared graph step budget per tick (4096), nested calls included; per-owner limits for waiting steps (64), graph projectiles (32), zones, boomerangs, summons and time zones; radius/reach clamped to 32/64 blocks; the `command` node blocks dangerous commands (also inside `execute … run`) and runs at most 64 per tick; oversized saved data is reported once.
+
 ## 2.0.3 and Bedrock 1.0.3 — 2026-12-18
 
 - **Tuning** (see [Tuning](Tuning.md)): 97 gameplay values that were fixed in code (flight hover and dash, web swing, parry/dodge, speedster, stretch, mounts, allies, companions, decoys, charms, stealth, weather lightning, possession, movement, homing) can now be set in `pack.json` or a hero file under `"tuning"`.

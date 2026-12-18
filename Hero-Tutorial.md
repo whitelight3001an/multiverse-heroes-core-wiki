@@ -168,7 +168,7 @@ More commands: `/mvhc:skills` (skill tree), `/mvhc:photo` (photo mode), `/mvhc:a
 
 ### 6. Your own heroes on Bedrock
 
-In Bedrock 1.0.0 heroes are built into the add-on when it is made, so you cannot create a hero or load a heropack inside Bedrock yet. To make heroes, use the Java Studio (Part 1). What works on Bedrock and what is still different from Java is listed in [Bedrock Parity](Bedrock-Parity.md).
+Since add-on 1.0.4 you can make and load your own heropacks on Bedrock, no Java needed. A Bedrock heropack is its own add-on (a behavior pack and a resource pack) that uses the same hero JSON as Java. Start from the template and follow [Bedrock Heropacks](Bedrock-Heropacks.md). What works on Bedrock and what is still different from Java is listed in [Bedrock Parity](Bedrock-Parity.md).
 
 ### Reporting bugs
 

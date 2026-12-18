@@ -168,7 +168,7 @@ Diğer komutlar: `/mvhc:skills` (yetenek ağacı), `/mvhc:photo` (fotoğraf modu
 
 ### 6. Bedrock'ta kendi kahramanların
 
-Bedrock 1.0.0'da kahramanlar eklenti hazırlanırken içine yerleştirilir; bu yüzden Bedrock içinde henüz kahraman yapılamaz ya da heropack yüklenemez. Kahraman yapmak için Java Stüdyo'yu kullan (1. bölüm). Bedrock'ta neyin çalıştığı ve Java'dan neyin farklı olduğu [Bedrock Parity](../Bedrock-Parity.md) sayfasında.
+Eklenti 1.0.4'ten beri Bedrock'ta kendi heropack'ini yapıp yükleyebilirsin, Java gerekmez. Bedrock heropack'i kendi başına bir eklentidir (bir davranış paketi ve bir kaynak paketi) ve Java ile aynı kahraman JSON'unu kullanır. Hazır şablondan başla ve [Bedrock Heropacks](../Bedrock-Heropacks.md) sayfasındaki adımları izle. Bedrock'ta neyin çalıştığı ve Java'dan neyin farklı olduğu [Bedrock Parity](../Bedrock-Parity.md) sayfasında.
 
 ### Hata bildirme
 
