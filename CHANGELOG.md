@@ -4,6 +4,12 @@ Back to [Home](README.md)
 
 Downloads: [CurseForge](https://www.curseforge.com/minecraft/mc-mods/multiverse-heroes-core/files)
 
+## 2.0.5 and Bedrock 1.0.5 — 2026-12-19
+
+- **Custom nodes** (see [Custom Nodes](Custom-Nodes.md)): a heropack can have a `nodes` folder; each `nodes/<id>.json` has inputs with default values and a graph that starts with `on_call`. The new `custom_node` node runs it: set inputs by name or wire `a`–`d` into the first four, and read its `return` value from `result`. Inside, inputs are `=event.<input>` or `event_value`. Every hero in the pack can use the pack's nodes; `pack:id` uses another pack's node, and `call` finds pack nodes too. Pack checks report a missing `on_call`, more than 16 inputs or bad input names. The Studio lists every usable node. Example: `shock_burst` and Titan Vanguard's Titan Shock. The node library grows from 395 to **396**.
+- **Graph profiling:** `/mvhc profile start [seconds] [pack]`, `/mvhc profile` and `/mvhc profile stop` (operators) show server time per pack and the slowest hero powers with runs, steps and step-budget hits. Bedrock: `/scriptevent mvhc:profile start 30`, `/scriptevent mvhc:profile`.
+- **Bedrock 1.0.5:** custom nodes and `call` work as on Java, in built-in packs and external heropacks; values passed to a function can also be read with `event_value`; external heropacks report custom node problems in `/scriptevent mvhc:packs`.
+
 ## 2.0.4 and Bedrock 1.0.4 — 2026-12-18
 
 - **Bedrock heropacks, no Java needed** (see [Bedrock Heropacks](Bedrock-Heropacks.md)): a heropack is its own Bedrock add-on (behavior + resource pack) with the same hero JSON as Java. The core loads it when the world opens, keeps 64 skin and 32 cape slots for heropacks, and `/scriptevent mvhc:packs` lists loaded packs, warnings and slots. Template download: [MVHC-Heropack-Template.mcaddon](downloads/MVHC-Heropack-Template.mcaddon). Custom 3D models, animation clips and HUD icons are not available to Bedrock heropacks yet.

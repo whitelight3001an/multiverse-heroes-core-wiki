@@ -518,3 +518,11 @@ Limits: 64 objects per hero (the oldest ends first), 30 minutes per object; obje
 | `tuning_reset` | action | Remove overrides; empty `key` removes all | `key` "", `entity` self | out |
 
 Node library total in 2.0.3: **395**.
+
+### 2.0.5 — Custom nodes (1 node, V205)
+
+| Node | Kind | What it does | Parameters | Outputs |
+|---|---|---|---|---|
+| `custom_node` | action | Runs a [custom node](Custom-Nodes.md) from a pack's `nodes` folder; inputs not given use their defaults | `node` (id, or `pack:id`), any input by name, `a` `b` `c` `d` (fill the first four inputs), `target` target | out, `result` any |
+
+Node library total in 2.0.5: **396**.

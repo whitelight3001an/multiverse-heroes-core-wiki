@@ -19,6 +19,7 @@ A heropack is a folder in `.minecraft/mvhc/`. The folder name is the **pack id**
   quests/<id>.json           quest definitions (2.0.0)
   dialogues/<id>.json        dialogue trees (2.0.0)
   structures/<id>.json       structure templates for `structure_file` (2.0.0)
+  nodes/<id>.json            custom nodes for every hero in the pack (2.0.5, see Custom-Nodes.md)
   heads/<name>.json          hair / head parts
   assets/<pack_id>/
     textures/...             skins, model textures, icons
@@ -29,7 +30,7 @@ A heropack is a folder in `.minecraft/mvhc/`. The folder name is the **pack id**
 
 A folder without `pack.json` is skipped. The `assets/` folder is loaded as a resource pack automatically. The mod also generates item models, equipment files and `sounds.json` entries in memory, so you do not have to write them. Files you write by hand always win.
 
-Packs load once while Minecraft starts (joining a world does not reload them). `/mvhc reload` refreshes everything, and `/mvhc reload <part>` reloads only one part: `heroes`, `items`, `animations`, `models`, `fx`, `sfx`, `recipes`, `quests`, `dialogues`, `sounds`, `textures` or `lang`. In game, F8 → **Reload Resources** (or Ctrl+R) does the same. Recipes are picked up when the server recipe manager loads, so rejoin the world after editing `recipes/`. Structure templates in `structures/` are read when a `structure_file` node runs, so no separate reload step is needed.
+Packs load once while Minecraft starts (joining a world does not reload them). `/mvhc reload` refreshes everything, and `/mvhc reload <part>` reloads only one part: `heroes`, `items`, `animations`, `models`, `fx`, `sfx`, `recipes`, `quests`, `dialogues`, `nodes`, `sounds`, `textures` or `lang`. In game, F8 → **Reload Resources** (or Ctrl+R) does the same. Recipes are picked up when the server recipe manager loads, so rejoin the world after editing `recipes/`. Structure templates in `structures/` are read when a `structure_file` node runs, so no separate reload step is needed.
 
 ## pack.json
 

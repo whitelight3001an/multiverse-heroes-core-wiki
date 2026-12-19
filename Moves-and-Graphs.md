@@ -74,7 +74,7 @@ A graph is a list of **nodes** and the **links** between them:
 - A **link** says which node runs next. Most nodes have one `out` port. Some have more: `branch` has `yes` and `no`, `repeat` has `each` and `done`, `projectile` has `out` and `hit`, and `spend` has `out` and `fail`.
 - Targets flow along the run. `melee`, `cone` or `beam` set the targets, and the next nodes act on them, for example `particles` with `"at": "targets"`.
 
-All 395 nodes are listed in the [Node Reference](Node-Reference.md): the 271 nodes of 1.9.0 grouped as event, flow, combat, move, self, show, logic, math, var, entity, hero, text and world, plus a 2.0.0 section with 104 additions grouped by family (power layer V191, entity/world layer V192, mimicry/pack entities/structures V210, appendages/disguise/substance V220, quests/dialogue/world V230, and movement/senses/combat/duels V240) and the 2.0.2 system events and world objects (V202).
+Reusable graphs for a whole pack: see [Custom Nodes](Custom-Nodes.md) (2.0.5). All 396 nodes are listed in the [Node Reference](Node-Reference.md): the 271 nodes of 1.9.0 grouped as event, flow, combat, move, self, show, logic, math, var, entity, hero, text and world, plus a 2.0.0 section with 104 additions grouped by family (power layer V191, entity/world layer V192, mimicry/pack entities/structures V210, appendages/disguise/substance V220, quests/dialogue/world V230, and movement/senses/combat/duels V240) and the 2.0.2 system events and world objects (V202).
 
 ### Data wires (format 3+)
 

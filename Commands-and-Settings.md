@@ -17,6 +17,7 @@ Commands marked **op** need operator rights. In singleplayer the world owner is 
 | `/mvhc example [archetype]` | Generates a starter example hero draft in your packs folder | op |
 | `/mvhc pack info <pack>` | Shows a pack's seal state, author, license and origin | |
 | `/mvhc pack verify <pack>` | Re-checks a sealed pack's files and signature | op |
+| `/mvhc profile [start [seconds] [pack]\|stop\|report]` | **2.0.5:** records how much server time graphs use for up to 600 s and lists packs and the slowest hero powers (runs, steps, step-budget hits); see [Custom Nodes](Custom-Nodes.md#graph-profiling) | op |
 | `/mvhc perf start\|stop\|reset\|report\|runtimes` | Measures hero graph time, HUD frame time, and MVHC network traffic; `runtimes` prints the `RuntimePerf` tick-scope stats (zones, shields, speedster, time_magic, portals, weathers, charms, decoys, pack_entities, appendages, disguise, combat_tempo and registered scopes) | op |
 | `/mvhc policy unsealed\|block\|unblock ...` | Manages server rules for unsealed packs and blocked packs/nodes | op |
 | `/mvhc codex` | Opens the 3D Hero Codex (powers, stats, weaknesses and pack recipes) | |

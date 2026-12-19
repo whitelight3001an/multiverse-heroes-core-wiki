@@ -38,7 +38,7 @@ Everything lives in `<id>_BP/scripts/heropack.js`. The file starts with `export 
 | `lang` | text per language: `{"en_us": {"key": "text"}, "tr_tr": {...}}` |
 | `bedrock` | the Bedrock-only part: which skin and cape slot each texture uses (see below) |
 
-Powers, node graphs, bars, forms, skills, passives, tuning and quests work just as they do on Java. Every one of the 395 nodes is available on Bedrock.
+Powers, node graphs, bars, forms, skills, passives, tuning and quests work just as they do on Java. Every one of the 396 nodes is available on Bedrock, and a heropack's `nodes` folder works too ([Custom Nodes](Custom-Nodes.md)).
 
 ### 3. Skins and capes
 
