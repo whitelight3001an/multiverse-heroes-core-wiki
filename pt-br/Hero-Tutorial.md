@@ -4,17 +4,17 @@
 
 [Voltar ao início](../README.md) (o resto da wiki está em inglês)
 
-Esta página leva você de uma instalação nova até jogar com o seu próprio herói. A parte 1 é o Minecraft **Java Edition** (Fabric ou NeoForge), onde você cria heróis dentro do jogo só com o mouse. A parte 2 é o Minecraft **Bedrock Edition**, onde você joga com heróis pelo add-on.
+Esta página leva você de uma instalação nova até jogar com o seu próprio herói. A parte 1 é o Minecraft **Java Edition** (Fabric, NeoForge ou Forge; Minecraft 26.3, 26.4, 1.21.1 ou 1.20.1), onde você cria heróis dentro do jogo só com o mouse. A parte 2 é o Minecraft **Bedrock Edition**, onde você joga com heróis pelo add-on.
 
 No jogo, os menus do Studio estão em inglês; este guia usa os mesmos nomes em **negrito**.
 
-| | Java Edition (mod 2.0.6) | Bedrock Edition (add-on 1.0.0) |
+| | Java Edition (mod 2.0.6) | Bedrock Edition (add-on 1.0.5) |
 |---|---|---|
-| Criar um herói novo no jogo | Sim: MVHC Studio (F8) | Não na 1.0.0 |
+| Criar um herói novo no jogo | Sim: MVHC Studio (F8) | Não: crie um heropack de Bedrock como arquivos (parte 2, passo 6) |
 | Jogar com heróis | Sim | Sim: os seis heróis de exemplo |
 | Poderes, HUD, árvore de habilidades | Sim | Sim |
 
-> **Bedrock 1.0.0 é a primeira versão.** É uma versão inicial: espere bugs e detalhes sem acabamento, e por favor relate cada problema na página do CurseForge.
+> **O add-on de Bedrock ainda é uma versão inicial.** Espere bugs e detalhes sem acabamento, e por favor relate cada problema na página do CurseForge.
 
 ---
 
@@ -22,7 +22,7 @@ No jogo, os menus do Studio estão em inglês; este guia usa os mesmos nomes em 
 
 ### 1. Instalação
 
-1. Instale o **Minecraft 26.3 ou 26.4** com **Fabric Loader 0.20.1+ e Fabric API**, ou com **NeoForge**. É necessário Java 25.
+1. Instale o **Minecraft 26.3 ou 26.4** (Fabric Loader 0.20.1+ com Fabric API, ou NeoForge; Java 25), **1.21.1** (Fabric com Fabric API, NeoForge ou Forge; Java 21) ou **1.20.1** (Fabric com Fabric API, ou Forge; Java 17).
 2. Coloque o jar do Multiverse Heroes Core (e a Fabric API no Fabric) em `.minecraft/mods/`.
 3. Inicie o jogo e abra um **mundo singleplayer**.
 
@@ -125,7 +125,7 @@ Ao entrar, uma tela **Controls** explica os controles (mais no passo 4).
 
 ### 2. Pegue um traje
 
-O Bedrock 1.0.0 vem com seis heróis: **Aegis Drone, Astral Weaver, Solar Sentinel, Storm Monk, Titan Vanguard** e **Volt Strider**. No inventário criativo, pesquise o nome do herói para achar as peças do traje.
+O add-on de Bedrock vem com seis heróis: **Aegis Drone, Astral Weaver, Solar Sentinel, Storm Monk, Titan Vanguard** e **Volt Strider**. No inventário criativo, pesquise o nome do herói para achar as peças do traje.
 
 ![Pesquisa no inventário criativo: o traje do Storm Monk](../images/tutorial/bedrock_inventory.jpg)
 
@@ -170,8 +170,8 @@ Mais comandos: `/mvhc:skills` (árvore de habilidades), `/mvhc:photo` (modo foto
 
 ### 6. Seus próprios heróis no Bedrock
 
-No Bedrock 1.0.0 os heróis são embutidos no add-on quando ele é gerado, então ainda não dá para criar um herói nem carregar um heropack dentro do Bedrock. Para criar heróis, use o Studio do Java (parte 1). O que funciona no Bedrock e o que ainda é diferente do Java está em [Bedrock Parity](../Bedrock-Parity.md).
+Desde o add-on 1.0.4 você pode criar e carregar seus próprios heropacks no Bedrock, sem Java. Um heropack de Bedrock é um add-on próprio (um pacote de comportamento e um pacote de recursos) e usa o mesmo JSON de herói do Java. Comece pelo modelo e siga [Bedrock Heropacks](../Bedrock-Heropacks.md). O que funciona no Bedrock e o que ainda é diferente do Java está em [Bedrock Parity](../Bedrock-Parity.md).
 
 ### Relatar bugs
 
-Esta é a primeira versão para Bedrock. Se algo quebrar, relate na página do CurseForge com a sua versão do Bedrock, o herói e o poder que você usava e o que aconteceu. Uma captura de tela ajuda muito.
+O add-on de Bedrock ainda é uma versão inicial. Se algo quebrar, relate na página do CurseForge com a sua versão do Bedrock, o herói e o poder que você usava e o que aconteceu. Uma captura de tela ajuda muito.
