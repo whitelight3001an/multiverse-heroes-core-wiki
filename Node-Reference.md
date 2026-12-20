@@ -348,7 +348,7 @@ Events `on_start`, `on_tick` and `on_stop` drive toggle and hold moves; `on_use`
 
 ## 2.0.0 additions (104 nodes)
 
-The tables above list the 271 nodes of 1.9.0. Version 2.0.0 adds **104** more (node library total **375**; 2.0.1 adds `portal_place` and `portal_close_pair` for **377**; 2.0.2 adds 15 more for **392**), extracted from `V191*Nodes.java` through `V240*Nodes.java`. `*` after a parameter marks a data-wire/expression input as before. Event nodes have no `out` port; their listed data outputs are event values.
+The tables above list the 271 nodes of 1.9.0. Version 2.0.0 adds **104** more (node library total **375**; 2.0.1 adds `portal_place` and `portal_close_pair` for **377**; 2.0.2 adds 15 more for **392**; 2.0.3 adds 3 for **395**; 2.0.5 adds `custom_node` for **396**), extracted from `V191*Nodes.java` through `V240*Nodes.java`. `*` after a parameter marks a data-wire/expression input as before. Event nodes have no `out` port; their listed data outputs are event values.
 
 ### Part 1 — Power layer (20 nodes, V191)
 

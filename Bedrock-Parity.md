@@ -4,7 +4,7 @@ Back to [Home](README.md) · [Changelog](CHANGELOG.md)
 
 Multiverse Heroes Core ships a Bedrock add-on port under `bedrock/` (core-only Script API add-on, target 1.26.60 by the project docs). It is a separate implementation from the Java mod. Since 1.0.4, heropacks can also ship as their own add-ons and load at runtime (see [Bedrock Heropacks](Bedrock-Heropacks.md)), and some Java features are intentionally approximate or not present. This page summarizes what the 2.0.0 parity waves cover and where the gaps are.
 
-> **Bedrock Edition 1.0.0 is out (released 2026-12-16) — first release, early build.** The add-on has its own version number: its first release is 1.0.0 (the Java mod is 2.0.0). New to it? Start with the [Hero Tutorial](Hero-Tutorial.md#part-2-bedrock-edition). Expect bugs and rough edges, and please report every issue you find.
+> **Current Bedrock add-on: 1.0.5** (first release 1.0.0 on 2026-12-16; still an early build). The add-on has its own version number (the Java mod is 2.0.6). New to it? Start with the [Hero Tutorial](Hero-Tutorial.md#part-2-bedrock-edition). Expect bugs and rough edges, and please report every issue you find.
 
 ## Numbers at a glance
 
@@ -18,7 +18,7 @@ Multiverse Heroes Core ships a Bedrock add-on port under `bedrock/` (core-only S
 | BDS simulation (`tools/bds_sim.py`) | **43 / 43 PASS** | Executed for final 2.0.0 verification on 2026-12-16 |
 | Build | `tools/build.py` PASS (package 757 KB, 774,800 bytes) | Executed for final 2.0.0 verification on 2026-12-16 |
 
-These numbers come from the source tree: `bedrock/src/core/generated/node_spec.json` was counted directly (395 entries: 217 action, 137 pure, 41 events), the Java node scan found 375 ids, and the Bedrock test counts come from the test files. The Java counts were verified from source; the Bedrock build, all 27 suites (276 tests) and the BDS simulation were executed for the final 2.0.0 verification on 2026-12-16.
+These numbers come from the source tree: `bedrock/src/core/generated/node_spec.json` was counted directly (396 entries: 218 action, 137 pure, 41 events, as of 1.0.5), the Java node library has 396 nodes, and the Bedrock test counts come from the test files. The Java counts were verified from source; the Bedrock build, all 27 suites (276 tests) and the BDS simulation were executed for the final 2.0.0 verification on 2026-12-16.
 
 ## What is ported
 

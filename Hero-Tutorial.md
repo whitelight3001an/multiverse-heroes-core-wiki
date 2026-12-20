@@ -20,8 +20,8 @@ This page takes you from a fresh install to playing your own hero. Part 1 is Min
 
 ### 1. Install
 
-1. Install **Minecraft 26.3 or 26.4** with **Fabric Loader 0.20.1+ and Fabric API**, or with **NeoForge**. Java 25 is required.
-2. Put the Multiverse Heroes Core jar (and Fabric API on Fabric) into `.minecraft/mods/`.
+1. Install **Minecraft 26.3 or 26.4** (Fabric Loader 0.20.1+ with Fabric API, or NeoForge; Java 25), **1.21.1** (Fabric with Fabric API, NeoForge or Forge; Java 21) or **1.20.1** (Fabric with Fabric API, or Forge; Java 17).
+2. Put the Multiverse Heroes Core jar for your Minecraft version and loader (and Fabric API on Fabric) into `.minecraft/mods/`.
 3. Start the game and open a **singleplayer world**.
 
 The mod ships with no heroes. You make them yourself, which is what the rest of this part is about.
