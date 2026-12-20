@@ -20,7 +20,7 @@ Bu sayfa seni sıfır kurulumdan kendi kahramanınla oynamaya kadar götürür. 
 
 ### 1. Kurulum
 
-1. **Minecraft 26.3 ya da 26.4**'ü **Fabric Loader 0.20.1+ ve Fabric API** ile ya da **NeoForge** ile kur. Java 25 gerekir.
+1. **Minecraft 26.3 ya da 26.4** (Fabric Loader 0.20.1+ ve Fabric API ya da NeoForge; Java 25), **1.21.1** (Fabric ve Fabric API, NeoForge ya da Forge; Java 21) ya da **1.20.1** (Fabric ve Fabric API ya da Forge; Java 17) kur.
 2. Multiverse Heroes Core jar dosyasını (Fabric'te Fabric API'yi de) `.minecraft/mods/` klasörüne koy.
 3. Oyunu başlat ve bir **tek oyunculu dünya** aç.
 
