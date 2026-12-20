@@ -4,17 +4,17 @@
 
 [Volver al inicio](../README.md) (el resto de la wiki está en inglés)
 
-Esta página te lleva desde una instalación nueva hasta jugar con tu propio héroe. La parte 1 es Minecraft **Java Edition** (Fabric o NeoForge), donde creas héroes dentro del juego solo con el ratón. La parte 2 es Minecraft **Bedrock Edition**, donde juegas con héroes mediante el add-on.
+Esta página te lleva desde una instalación nueva hasta jugar con tu propio héroe. La parte 1 es Minecraft **Java Edition** (Fabric, NeoForge o Forge; Minecraft 26.3, 26.4, 1.21.1 o 1.20.1), donde creas héroes dentro del juego solo con el ratón. La parte 2 es Minecraft **Bedrock Edition**, donde juegas con héroes mediante el add-on.
 
 En el juego, los menús del Studio están en inglés; esta guía usa los mismos nombres en **negrita**.
 
-| | Java Edition (mod 2.0.6) | Bedrock Edition (add-on 1.0.0) |
+| | Java Edition (mod 2.0.6) | Bedrock Edition (add-on 1.0.5) |
 |---|---|---|
-| Crear un héroe nuevo en el juego | Sí: MVHC Studio (F8) | No en 1.0.0 |
+| Crear un héroe nuevo en el juego | Sí: MVHC Studio (F8) | No: crea un heropack de Bedrock como archivos (parte 2, paso 6) |
 | Jugar con héroes | Sí | Sí: los seis héroes de ejemplo |
 | Poderes, HUD, árbol de habilidades | Sí | Sí |
 
-> **Bedrock 1.0.0 es la primera versión.** Es una versión temprana: espera errores y detalles sin pulir, y por favor informa de cada problema en la página de CurseForge.
+> **El add-on de Bedrock sigue siendo una versión temprana.** Espera errores y detalles sin pulir, y por favor informa de cada problema en la página de CurseForge.
 
 ---
 
@@ -22,7 +22,7 @@ En el juego, los menús del Studio están en inglés; esta guía usa los mismos 
 
 ### 1. Instalación
 
-1. Instala **Minecraft 26.3 o 26.4** con **Fabric Loader 0.20.1+ y Fabric API**, o con **NeoForge**. Se necesita Java 25.
+1. Instala **Minecraft 26.3 o 26.4** (Fabric Loader 0.20.1+ con Fabric API, o NeoForge; Java 25), **1.21.1** (Fabric con Fabric API, NeoForge o Forge; Java 21) o **1.20.1** (Fabric con Fabric API, o Forge; Java 17).
 2. Pon el jar de Multiverse Heroes Core (y Fabric API en Fabric) en `.minecraft/mods/`.
 3. Inicia el juego y abre un **mundo de un jugador**.
 
@@ -125,7 +125,7 @@ Al entrar, una pantalla **Controls** explica los controles (más en el paso 4).
 
 ### 2. Consigue un traje
 
-Bedrock 1.0.0 trae seis héroes: **Aegis Drone, Astral Weaver, Solar Sentinel, Storm Monk, Titan Vanguard** y **Volt Strider**. En el inventario creativo, busca el nombre del héroe para encontrar las piezas de su traje.
+El add-on de Bedrock trae seis héroes: **Aegis Drone, Astral Weaver, Solar Sentinel, Storm Monk, Titan Vanguard** y **Volt Strider**. En el inventario creativo, busca el nombre del héroe para encontrar las piezas de su traje.
 
 ![Búsqueda en el inventario creativo: el traje de Storm Monk](../images/tutorial/bedrock_inventory.jpg)
 
@@ -170,8 +170,8 @@ Más comandos: `/mvhc:skills` (árbol de habilidades), `/mvhc:photo` (modo foto)
 
 ### 6. Tus propios héroes en Bedrock
 
-En Bedrock 1.0.0 los héroes se integran en el add-on cuando se prepara, así que todavía no puedes crear un héroe ni cargar un heropack dentro de Bedrock. Para crear héroes usa el Studio de Java (parte 1). Lo que funciona en Bedrock y lo que aún es distinto de Java está en [Bedrock Parity](../Bedrock-Parity.md).
+Desde el add-on 1.0.4 puedes crear y cargar tus propios heropacks en Bedrock, sin Java. Un heropack de Bedrock es su propio add-on (un paquete de comportamiento y un paquete de recursos) y usa el mismo JSON de héroe que Java. Empieza con la plantilla y sigue [Bedrock Heropacks](../Bedrock-Heropacks.md). Lo que funciona en Bedrock y lo que aún es distinto de Java está en [Bedrock Parity](../Bedrock-Parity.md).
 
 ### Informar de errores
 
-Es la primera versión de Bedrock. Si algo falla, infórmalo en la página de CurseForge con tu versión de Bedrock, el héroe y el poder que usabas y qué pasó. Una captura de pantalla ayuda mucho.
+El add-on de Bedrock sigue siendo una versión temprana. Si algo falla, infórmalo en la página de CurseForge con tu versión de Bedrock, el héroe y el poder que usabas y qué pasó. Una captura de pantalla ayuda mucho.
