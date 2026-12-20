@@ -4,8 +4,15 @@ Back to [Home](README.md)
 
 ## Install
 
-1. Install **Fabric Loader 0.20.1+** (with **Fabric API**) or **NeoForge 26.3+ / 26.4+** for **Minecraft 26.3** or **26.4**. Java 25 is required.
-2. Put `multiverseheroes-core-<version>.jar` (and Fabric API on Fabric) into `.minecraft/mods/`.
+1. Install a loader for your Minecraft version:
+
+   | Minecraft | Loaders | Java |
+   |---|---|---|
+   | 26.3 / 26.4 | Fabric Loader 0.20.1+ (with Fabric API), NeoForge 26.3+ / 26.4+ | 25 |
+   | 1.21.1 | Fabric Loader 0.15+ (with Fabric API), NeoForge 21.1+, Forge 52+ | 21 |
+   | 1.20.1 | Fabric Loader 0.15+ (with Fabric API), Forge 47+ | 17 |
+
+2. Put `multiverseheroes-core-<loader>-<minecraft>-<version>.jar` (and Fabric API on Fabric) into `.minecraft/mods/`. Heropacks are the same on every version.
 3. Start the game and open a world.
 
 On the first launch the mod creates `.minecraft/mvhc/`, which holds `GUIDE_<language>.txt`, a short guide in your language. The world uses `mvhc/config.json` for [server settings](Commands-and-Settings.md).

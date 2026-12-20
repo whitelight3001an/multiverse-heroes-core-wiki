@@ -4,6 +4,14 @@ Back to [Home](README.md)
 
 Downloads: [CurseForge](https://www.curseforge.com/minecraft/mc-mods/multiverse-heroes-core/files)
 
+## 2.0.6 — 2026-12-21
+
+- **Minecraft 1.21.1 and 1.20.1:** new files for 1.21.1 (Fabric + Fabric API, NeoForge, Forge 52+; Java 21) and 1.20.1 (Fabric + Fabric API, Forge 47+; Java 17), next to 26.3 and 26.4. Heropacks are the same on every version.
+- Everything from 26.x works there: heroes, powers and all 396 nodes, forms, animations, models, pack items and armor, MVHC Studio (F8) with Simple Mode and the pixel editor, the codex, skill trees, the hero HUD, custom health bars, notices, boss bars, pack recipes, photo mode and `/mvhc` commands. The helmet camera overlay is hidden while using a spyglass, as on 26.x.
+- On 1.20.1, sounds and particles that only exist in 1.21+ (breeze, wind charge, mace, trial spawner and others) play as the closest 1.20.1 sound or particle, so packs need no changes.
+- **Fixes (all versions):** long power names in the hero panel no longer overlap the next row at larger HUD scales; the codex preview shows the selected hero even while you wear another hero's armor; no more "missing model" log warnings for unused pack item slots.
+- Bedrock: the current add-on is still 1.0.5.
+
 ## 2.0.5 and Bedrock 1.0.5 — 2026-12-19
 
 - **Custom nodes** (see [Custom Nodes](Custom-Nodes.md)): a heropack can have a `nodes` folder; each `nodes/<id>.json` has inputs with default values and a graph that starts with `on_call`. The new `custom_node` node runs it: set inputs by name or wire `a`–`d` into the first four, and read its `return` value from `result`. Inside, inputs are `=event.<input>` or `event_value`. Every hero in the pack can use the pack's nodes; `pack:id` uses another pack's node, and `call` finds pack nodes too. Pack checks report a missing `on_call`, more than 16 inputs or bad input names. The Studio lists every usable node. Example: `shock_burst` and Titan Vanguard's Titan Shock. The node library grows from 395 to **396**.

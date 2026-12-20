@@ -4,15 +4,15 @@
 
 Back to [Home](README.md)
 
-This page takes you from a fresh install to playing your own hero. Part 1 is Minecraft **Java Edition** (Fabric or NeoForge), where you make heroes in-game with the mouse. Part 2 is Minecraft **Bedrock Edition**, where you play heroes with the add-on.
+This page takes you from a fresh install to playing your own hero. Part 1 is Minecraft **Java Edition** (Fabric, NeoForge or Forge; Minecraft 26.3, 26.4, 1.21.1 or 1.20.1), where you make heroes in-game with the mouse. Part 2 is Minecraft **Bedrock Edition**, where you play heroes with the add-on.
 
-| | Java Edition (mod 2.0.0) | Bedrock Edition (add-on 1.0.0) |
+| | Java Edition (mod 2.0.6) | Bedrock Edition (add-on 1.0.5) |
 |---|---|---|
-| Make a new hero in-game | Yes: MVHC Studio (F8) | Not in 1.0.0 |
+| Make a new hero in-game | Yes: MVHC Studio (F8) | No: make a Bedrock heropack as files (part 2, step 6) |
 | Play heroes | Yes | Yes: the six example heroes |
 | Powers, HUD, skill tree | Yes | Yes |
 
-> **Bedrock 1.0.0 is the first release.** It is an early build, so expect bugs and rough edges, and please report every issue you find on the CurseForge page.
+> **The Bedrock add-on is still an early build.** Expect bugs and rough edges, and please report every issue you find on the CurseForge page.
 
 ---
 
@@ -114,7 +114,7 @@ You can change every key in Options → Controls. Heroes without a suit can also
 
 ### 1. Install the add-on
 
-1. Download **MultiverseHeroesCore-Bedrock-1.0.0.mcaddon** from the CurseForge **Files** tab. You need Minecraft Bedrock **1.26.60 or newer**.
+1. Download **MultiverseHeroesCore-Bedrock-1.0.5.mcaddon** from the CurseForge **Files** tab. You need Minecraft Bedrock **1.26.60 or newer**.
 2. Open the file. Minecraft starts and imports the behavior pack and the resource pack.
 3. Create a world (or edit one), open **Behavior Packs** and activate **Multiverse Heroes Core**. The resource pack comes with it.
 4. Turn on cheats if you want to use `/give` or the operator commands. Creative mode is the easiest way to get the suits.
@@ -123,7 +123,7 @@ When you join, a **Controls** screen explains the inputs (more in step 4).
 
 ### 2. Get a suit
 
-Bedrock 1.0.0 comes with six heroes: **Aegis Drone, Astral Weaver, Solar Sentinel, Storm Monk, Titan Vanguard** and **Volt Strider**. In the creative inventory, search for the hero's name to find its suit pieces.
+The Bedrock add-on comes with six heroes: **Aegis Drone, Astral Weaver, Solar Sentinel, Storm Monk, Titan Vanguard** and **Volt Strider**. In the creative inventory, search for the hero's name to find its suit pieces.
 
 ![Creative inventory search: the Storm Monk suit](images/tutorial/bedrock_inventory.jpg)
 
@@ -172,4 +172,4 @@ Since add-on 1.0.4 you can make and load your own heropacks on Bedrock, no Java 
 
 ### Reporting bugs
 
-This is the first Bedrock release. If something breaks, please report it on the CurseForge page with your Bedrock version, the hero and power you used, and what happened. A screenshot helps a lot.
+The Bedrock add-on is still an early build. If something breaks, please report it on the CurseForge page with your Bedrock version, the hero and power you used, and what happened. A screenshot helps a lot.

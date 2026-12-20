@@ -2,11 +2,11 @@
 
 **Hero Tutorial in your language:** [English](Hero-Tutorial.md) · [Türkçe](tr/Hero-Tutorial.md) · [Español](es/Hero-Tutorial.md) · [Português (BR)](pt-br/Hero-Tutorial.md) · [Deutsch](de/Hero-Tutorial.md) · [Русский](ru/Hero-Tutorial.md) · [简体中文](zh-cn/Hero-Tutorial.md)
 
-> **New: Bedrock Edition 1.0.0 is out.** The first Bedrock release of Multiverse Heroes Core is available on CurseForge. It is an early build: expect bugs, and please report every issue you find. Start with the [Hero Tutorial](Hero-Tutorial.md#part-2-bedrock-edition).
+> **New in 2.0.6: Minecraft 1.20.1 and 1.21.1.** Multiverse Heroes Core now also runs on 1.21.1 (Fabric, NeoForge, Forge) and 1.20.1 (Fabric, Forge), with the same heropacks as 26.3/26.4. The current Bedrock add-on is **1.0.5** ([Hero Tutorial, Bedrock part](Hero-Tutorial.md#part-2-bedrock-edition)). Please report every issue you find.
 
-Multiverse Heroes Core (mod id `mvhc`) is a data-driven superhero framework for **Fabric & NeoForge, Minecraft 26.3 and 26.4**. You build heroes as **heropacks**: folders of JSON, textures and sounds. You can also build them in-game with **MVHC Studio** (F8), no Java needed.
+Multiverse Heroes Core (mod id `mvhc`) is a data-driven superhero framework for **Fabric, NeoForge and Forge: Minecraft 26.3, 26.4, 1.21.1 and 1.20.1**. You build heroes as **heropacks**: folders of JSON, textures and sounds. You can also build them in-game with **MVHC Studio** (F8), no Java needed.
 
-Version **2.0.5** adds [custom nodes](Custom-Nodes.md): save a graph once in your heropack and use it in every power, plus `/mvhc profile` to see which pack and power uses how much server time (396 nodes total). Version **2.0.4** brings [Bedrock heropacks](Bedrock-Heropacks.md): make and load your own heroes on Bedrock, no Java needed, plus a stability pass for Java and Bedrock. Version **2.0.3** adds [tuning](Tuning.md): 97 gameplay values per pack or hero (395 nodes total). Version **2.0.2** lets heropacks watch, change or replace the built-in systems and build their own from nodes (392 nodes total). Version **2.0.1** added Portal 2.0, body-part attack origins and custom effects/sounds for every system. Version **2.0.0** added 104 graph nodes, the power/entity/world flexibility layers from the 200-hero audit (shields, zones, senses, allies, pack entities, structures, power mimicry, quests/dialogues, appendages, disguises, duels and more), the 50-item performance/systems/mechanics release, and a Bedrock add-on port with 375 node spec entries.
+Version **2.0.6** ports the mod to Minecraft 1.21.1 and 1.20.1 (every node, the Studio, HUD, effects and sounds; packs need no changes) and fixes HUD label overlap and the codex preview. Version **2.0.5** adds [custom nodes](Custom-Nodes.md): save a graph once in your heropack and use it in every power, plus `/mvhc profile` to see which pack and power uses how much server time (396 nodes total). Version **2.0.4** brings [Bedrock heropacks](Bedrock-Heropacks.md): make and load your own heroes on Bedrock, no Java needed, plus a stability pass for Java and Bedrock. Version **2.0.3** adds [tuning](Tuning.md): 97 gameplay values per pack or hero (395 nodes total). Version **2.0.2** lets heropacks watch, change or replace the built-in systems and build their own from nodes (392 nodes total). Version **2.0.1** added Portal 2.0, body-part attack origins and custom effects/sounds for every system. Version **2.0.0** added 104 graph nodes, the power/entity/world flexibility layers from the 200-hero audit (shields, zones, senses, allies, pack entities, structures, power mimicry, quests/dialogues, appendages, disguises, duels and more), the 50-item performance/systems/mechanics release, and a Bedrock add-on port with 375 node spec entries.
 
 This wiki covers everything a pack author, a server owner and a mod developer needs.
 
@@ -14,7 +14,7 @@ This wiki covers everything a pack author, a server owner and a mod developer ne
 
 | Page | What you learn |
 |---|---|
-| [Hero Tutorial](Hero-Tutorial.md) | **Start here.** Make and play a hero step by step, with pictures: Java (Simple Mode, mouse only) and Bedrock (add-on 1.0.0). In 7 languages |
+| [Hero Tutorial](Hero-Tutorial.md) | **Start here.** Make and play a hero step by step, with pictures: Java (Simple Mode, mouse only) and Bedrock (add-on 1.0.5). In 7 languages |
 | [Getting Started](Getting-Started.md) | Install the mod, make your first hero, the default keys |
 | [Your First Hero](Your-First-Hero.md) | Step-by-step: a new pack with one hero and one move, by hand and in the Studio |
 | [MVHC Studio](MVHC-Studio.md) | The in-game editor: Simple Mode, pixel editor, creative tab editor, and Expert Mode tab by tab |
@@ -64,7 +64,7 @@ This wiki covers everything a pack author, a server owner and a mod developer ne
 
 ## Quick facts
 
-- Requirements: Minecraft **26.3** or **26.4** (**Fabric** Loader 0.20.1+ + Fabric API, or **NeoForge** 26.3+/26.4+), Java 25.
+- Requirements: Minecraft **26.3** or **26.4** (**Fabric** + Fabric API or **NeoForge**, Java 25), **1.21.1** (**Fabric** + Fabric API, **NeoForge** or **Forge** 52+, Java 21) or **1.20.1** (**Fabric** + Fabric API or **Forge** 47+, Java 17). Download the file whose name matches your Minecraft version and loader.
 - Packs live in `.minecraft/mvhc/<pack_id>/` (with no 16 MB asset cap). They load once while Minecraft starts; after changing a pack run `/mvhc reload` (or F8 → Reload Resources, Ctrl+R).
 - A broken pack never stops other packs from loading. `/mvhc issues` tells you the file and the reason.
 - The mod ships with **no heroes**. Build your own in F8, or run `/mvhc example [archetype]` (operator) to generate a starter pack for one of the six archetypes: `prism_wake`, `cinder_stride`, `flint_bastion`, `knot_circle`, `rime_verse`, `keel_circuit`.
