@@ -8,7 +8,7 @@ Diese Seite führt dich von einer frischen Installation bis zum Spielen mit dein
 
 Im Spiel sind die Studio-Menüs auf Englisch; diese Anleitung nennt die Knöpfe genauso in **Fettschrift**.
 
-| | Java Edition (Mod 2.0.0) | Bedrock Edition (Add-on 1.0.0) |
+| | Java Edition (Mod 2.0.6) | Bedrock Edition (Add-on 1.0.0) |
 |---|---|---|
 | Neuen Helden im Spiel bauen | Ja: MVHC Studio (F8) | Nicht in 1.0.0 |
 | Mit Helden spielen | Ja | Ja: die sechs Beispielhelden |
@@ -116,7 +116,7 @@ Alle Tasten lassen sich unter Optionen → Steuerung ändern. Helden ohne Anzug 
 
 ### 1. Add-on installieren
 
-1. Lade **MultiverseHeroesCore-Bedrock-1.0.0.mcaddon** im Tab **Files** auf CurseForge herunter. Du brauchst Minecraft Bedrock **1.26.60 oder neuer**.
+1. Lade **MultiverseHeroesCore-Bedrock-1.0.5.mcaddon** im Tab **Files** auf CurseForge herunter. Du brauchst Minecraft Bedrock **1.26.60 oder neuer**.
 2. Öffne die Datei. Minecraft startet und importiert das Verhaltens- und das Ressourcenpaket.
 3. Erstelle eine Welt (oder bearbeite eine), öffne **Verhaltenspakete** und aktiviere **Multiverse Heroes Core**. Das Ressourcenpaket kommt mit.
 4. Schalte Cheats ein, wenn du `/give` oder Operator-Befehle nutzen willst. Im Kreativmodus kommst du am einfachsten an die Anzüge.
