@@ -4,17 +4,17 @@
 
 [Zurück zur Startseite](../README.md) (der Rest des Wikis ist auf Englisch)
 
-Diese Seite führt dich von einer frischen Installation bis zum Spielen mit deinem eigenen Helden. Teil 1 ist Minecraft **Java Edition** (Fabric oder NeoForge): Dort baust du Helden im Spiel nur mit der Maus. Teil 2 ist Minecraft **Bedrock Edition**: Dort spielst du Helden mit dem Add-on.
+Diese Seite führt dich von einer frischen Installation bis zum Spielen mit deinem eigenen Helden. Teil 1 ist Minecraft **Java Edition** (Fabric, NeoForge oder Forge; Minecraft 26.3, 26.4, 1.21.1 oder 1.20.1): Dort baust du Helden im Spiel nur mit der Maus. Teil 2 ist Minecraft **Bedrock Edition**: Dort spielst du Helden mit dem Add-on.
 
 Im Spiel sind die Studio-Menüs auf Englisch; diese Anleitung nennt die Knöpfe genauso in **Fettschrift**.
 
-| | Java Edition (Mod 2.0.6) | Bedrock Edition (Add-on 1.0.0) |
+| | Java Edition (Mod 2.0.6) | Bedrock Edition (Add-on 1.0.5) |
 |---|---|---|
-| Neuen Helden im Spiel bauen | Ja: MVHC Studio (F8) | Nicht in 1.0.0 |
+| Neuen Helden im Spiel bauen | Ja: MVHC Studio (F8) | Nein: Bedrock-Heropack als Dateien erstellen (Teil 2, Schritt 6) |
 | Mit Helden spielen | Ja | Ja: die sechs Beispielhelden |
 | Kräfte, HUD, Fähigkeitenbaum | Ja | Ja |
 
-> **Bedrock 1.0.0 ist die erste Version.** Es ist ein früher Stand: Rechne mit Fehlern und Ecken und Kanten, und melde bitte jedes Problem auf der CurseForge-Seite.
+> **Das Bedrock-Add-on ist noch ein früher Stand.** Rechne mit Fehlern und Ecken und Kanten, und melde bitte jedes Problem auf der CurseForge-Seite.
 
 ---
 
@@ -22,7 +22,7 @@ Im Spiel sind die Studio-Menüs auf Englisch; diese Anleitung nennt die Knöpfe 
 
 ### 1. Installation
 
-1. Installiere **Minecraft 26.3 oder 26.4** mit **Fabric Loader 0.20.1+ und Fabric API** oder mit **NeoForge**. Java 25 wird benötigt.
+1. Installiere **Minecraft 26.3 oder 26.4** (Fabric Loader 0.20.1+ mit Fabric API oder NeoForge, Java 25), **1.21.1** (Fabric mit Fabric API, NeoForge oder Forge, Java 21) oder **1.20.1** (Fabric mit Fabric API oder Forge, Java 17).
 2. Lege die Multiverse-Heroes-Core-Jar (und unter Fabric die Fabric API) in `.minecraft/mods/`.
 3. Starte das Spiel und öffne eine **Einzelspielerwelt**.
 
@@ -125,7 +125,7 @@ Beim Betreten erklärt ein **Controls**-Bildschirm die Steuerung (mehr in Schrit
 
 ### 2. Einen Anzug holen
 
-Bedrock 1.0.0 enthält sechs Helden: **Aegis Drone, Astral Weaver, Solar Sentinel, Storm Monk, Titan Vanguard** und **Volt Strider**. Suche im Kreativinventar nach dem Namen des Helden, um seine Anzugteile zu finden.
+Das Bedrock-Add-on enthält sechs Helden: **Aegis Drone, Astral Weaver, Solar Sentinel, Storm Monk, Titan Vanguard** und **Volt Strider**. Suche im Kreativinventar nach dem Namen des Helden, um seine Anzugteile zu finden.
 
 ![Suche im Kreativinventar: der Storm-Monk-Anzug](../images/tutorial/bedrock_inventory.jpg)
 
@@ -170,8 +170,8 @@ Weitere Befehle: `/mvhc:skills` (Fähigkeitenbaum), `/mvhc:photo` (Fotomodus), `
 
 ### 6. Eigene Helden auf Bedrock
 
-In Bedrock 1.0.0 werden die Helden beim Erstellen des Add-ons eingebaut. Du kannst innerhalb von Bedrock also noch keinen Helden bauen und kein Heropack laden. Zum Bauen von Helden nutzt du das Java-Studio (Teil 1). Was auf Bedrock funktioniert und was sich noch von Java unterscheidet, steht unter [Bedrock Parity](../Bedrock-Parity.md).
+Seit Add-on 1.0.4 kannst du auf Bedrock eigene Heropacks erstellen und laden, ganz ohne Java. Ein Bedrock-Heropack ist ein eigenes Add-on (ein Verhaltenspaket und ein Ressourcenpaket) und nutzt dasselbe Helden-JSON wie Java. Starte mit der Vorlage und folge [Bedrock Heropacks](../Bedrock-Heropacks.md). Was auf Bedrock funktioniert und was sich noch von Java unterscheidet, steht unter [Bedrock Parity](../Bedrock-Parity.md).
 
 ### Fehler melden
 
-Das ist die erste Bedrock-Version. Wenn etwas kaputtgeht, melde es bitte auf der CurseForge-Seite mit deiner Bedrock-Version, dem Helden und der Kraft, die du benutzt hast, und was passiert ist. Ein Screenshot hilft sehr.
+Das Bedrock-Add-on ist noch ein früher Stand. Wenn etwas kaputtgeht, melde es bitte auf der CurseForge-Seite mit deiner Bedrock-Version, dem Helden und der Kraft, die du benutzt hast, und was passiert ist. Ein Screenshot hilft sehr.
