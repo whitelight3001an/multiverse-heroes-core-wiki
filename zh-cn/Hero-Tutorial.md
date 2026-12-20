@@ -4,17 +4,17 @@
 
 [返回首页](../README.md)（wiki 其余页面为英文）
 
-本页带你从全新安装一直到用自己的英雄游玩。第 1 部分是 Minecraft **Java 版**（Fabric 或 NeoForge），你只用鼠标就能在游戏内制作英雄。第 2 部分是 Minecraft **基岩版（Bedrock）**，通过附加包游玩英雄。
+本页带你从全新安装一直到用自己的英雄游玩。第 1 部分是 Minecraft **Java 版**（Fabric、NeoForge 或 Forge；Minecraft 26.3、26.4、1.21.1 或 1.20.1），你只用鼠标就能在游戏内制作英雄。第 2 部分是 Minecraft **基岩版（Bedrock）**，通过附加包游玩英雄。
 
 游戏内 Studio 的菜单是英文的，本教程用**粗体**写出相同的按钮名称。
 
-| | Java 版（模组 2.0.6） | 基岩版（附加包 1.0.0） |
+| | Java 版（模组 2.0.6） | 基岩版（附加包 1.0.5） |
 |---|---|---|
-| 在游戏内制作新英雄 | 可以：MVHC Studio（F8） | 1.0.0 暂不支持 |
+| 在游戏内制作新英雄 | 可以：MVHC Studio（F8） | 不支持：以文件形式制作基岩版 heropack（第 2 部分第 6 步） |
 | 用英雄游玩 | 可以 | 可以：六个示例英雄 |
 | 技能、HUD、技能树 | 可以 | 可以 |
 
-> **基岩版 1.0.0 是首个版本。** 这是早期版本，可能存在错误和不完善之处，发现任何问题请在 CurseForge 页面反馈。
+> **基岩版附加包仍是早期版本。** 可能存在错误和不完善之处，发现任何问题请在 CurseForge 页面反馈。
 
 ---
 
@@ -22,7 +22,7 @@
 
 ### 1. 安装
 
-1. 安装 **Minecraft 26.3 或 26.4**，搭配 **Fabric Loader 0.20.1+ 和 Fabric API**，或搭配 **NeoForge**。需要 Java 25。
+1. 安装 **Minecraft 26.3 或 26.4**（Fabric Loader 0.20.1+ 搭配 Fabric API，或 NeoForge；Java 25）、**1.21.1**（Fabric 搭配 Fabric API、NeoForge 或 Forge；Java 21）或 **1.20.1**（Fabric 搭配 Fabric API，或 Forge；Java 17）。
 2. 把 Multiverse Heroes Core 的 jar（Fabric 下还需要 Fabric API）放进 `.minecraft/mods/`。
 3. 启动游戏并打开一个**单人世界**。
 
@@ -125,7 +125,7 @@
 
 ### 2. 获取套装
 
-基岩版 1.0.0 带有六个英雄：**Aegis Drone、Astral Weaver、Solar Sentinel、Storm Monk、Titan Vanguard** 和 **Volt Strider**。在创造物品栏中搜索英雄的名字即可找到其套装部件。
+基岩版附加包带有六个英雄：**Aegis Drone、Astral Weaver、Solar Sentinel、Storm Monk、Titan Vanguard** 和 **Volt Strider**。在创造物品栏中搜索英雄的名字即可找到其套装部件。
 
 ![创造物品栏搜索：Storm Monk 套装](../images/tutorial/bedrock_inventory.jpg)
 
@@ -170,8 +170,8 @@
 
 ### 6. 在基岩版中使用自己的英雄
 
-在基岩版 1.0.0 中，英雄是在生成附加包时内置进去的，所以目前还不能在基岩版内制作英雄或加载 heropack。制作英雄请使用 Java 版的 Studio（第 1 部分）。基岩版支持哪些功能、与 Java 版还有哪些不同，请见 [Bedrock Parity](../Bedrock-Parity.md)。
+从附加包 1.0.4 起，你可以在基岩版中制作并加载自己的 heropack，无需 Java。基岩版 heropack 是独立的附加包（一个行为包和一个资源包），使用与 Java 版相同的英雄 JSON。从模板开始，按照 [Bedrock Heropacks](../Bedrock-Heropacks.md) 操作。基岩版支持哪些功能、与 Java 版还有哪些不同，请见 [Bedrock Parity](../Bedrock-Parity.md)。
 
 ### 反馈错误
 
-这是基岩版的首个版本。如果遇到问题，请在 CurseForge 页面反馈，写明你的基岩版版本、使用的英雄和技能以及发生了什么。附上截图会很有帮助。
+基岩版附加包仍是早期版本。如果遇到问题，请在 CurseForge 页面反馈，写明你的基岩版版本、使用的英雄和技能以及发生了什么。附上截图会很有帮助。
