@@ -8,7 +8,7 @@ Esta página leva você de uma instalação nova até jogar com o seu próprio h
 
 No jogo, os menus do Studio estão em inglês; este guia usa os mesmos nomes em **negrito**.
 
-| | Java Edition (mod 2.0.0) | Bedrock Edition (add-on 1.0.0) |
+| | Java Edition (mod 2.0.6) | Bedrock Edition (add-on 1.0.0) |
 |---|---|---|
 | Criar um herói novo no jogo | Sim: MVHC Studio (F8) | Não na 1.0.0 |
 | Jogar com heróis | Sim | Sim: os seis heróis de exemplo |
@@ -116,7 +116,7 @@ Todas as teclas podem ser mudadas em Opções → Controles. Heróis sem traje t
 
 ### 1. Instale o add-on
 
-1. Baixe **MultiverseHeroesCore-Bedrock-1.0.0.mcaddon** na aba **Files** do CurseForge. Você precisa do Minecraft Bedrock **1.26.60 ou mais novo**.
+1. Baixe **MultiverseHeroesCore-Bedrock-1.0.5.mcaddon** na aba **Files** do CurseForge. Você precisa do Minecraft Bedrock **1.26.60 ou mais novo**.
 2. Abra o arquivo. O Minecraft inicia e importa o pacote de comportamento e o de recursos.
 3. Crie um mundo (ou edite um), abra **Pacotes de comportamento** e ative **Multiverse Heroes Core**. O pacote de recursos vem junto.
 4. Ative os comandos (cheats) se quiser usar `/give` ou os comandos de operador. O modo criativo é o jeito mais fácil de pegar os trajes.
