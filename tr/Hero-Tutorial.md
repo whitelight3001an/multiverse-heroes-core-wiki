@@ -4,15 +4,15 @@
 
 [Ana sayfaya dön](../README.md) (wiki'nin geri kalanı İngilizcedir)
 
-Bu sayfa seni sıfır kurulumdan kendi kahramanınla oynamaya kadar götürür. 1. bölüm Minecraft **Java Edition** (Fabric ya da NeoForge): kahramanı oyunun içinde fareyle yaparsın. 2. bölüm Minecraft **Bedrock Edition**: kahramanlarla eklenti üzerinden oynarsın.
+Bu sayfa seni sıfır kurulumdan kendi kahramanınla oynamaya kadar götürür. 1. bölüm Minecraft **Java Edition** (Fabric, NeoForge ya da Forge; Minecraft 26.3, 26.4, 1.21.1 ya da 1.20.1): kahramanı oyunun içinde fareyle yaparsın. 2. bölüm Minecraft **Bedrock Edition**: kahramanlarla eklenti üzerinden oynarsın.
 
-| | Java Edition (mod 2.0.0) | Bedrock Edition (eklenti 1.0.0) |
+| | Java Edition (mod 2.0.6) | Bedrock Edition (eklenti 1.0.5) |
 |---|---|---|
-| Oyunda yeni kahraman yapmak | Evet: MVHC Stüdyo (F8) | 1.0.0'da yok |
+| Oyunda yeni kahraman yapmak | Evet: MVHC Stüdyo (F8) | Hayır: Bedrock heropack'i dosya olarak yapılır (2. bölüm, 6. adım) |
 | Kahramanlarla oynamak | Evet | Evet: altı örnek kahraman |
 | Güçler, HUD, yetenek ağacı | Evet | Evet |
 
-> **Bedrock 1.0.0 ilk sürümdür.** Erken bir sürüm olduğu için hatalar ve pürüzler olabilir; bulduğun her sorunu lütfen CurseForge sayfasından bildir.
+> **Bedrock eklentisi hâlâ erken bir sürüm.** Hatalar ve pürüzler olabilir; bulduğun her sorunu lütfen CurseForge sayfasından bildir.
 
 ---
 
@@ -114,7 +114,7 @@ Bütün tuşları Seçenekler → Kontroller'den değiştirebilirsin. Kostümsü
 
 ### 1. Eklentiyi kur
 
-1. CurseForge'daki **Files** sekmesinden **MultiverseHeroesCore-Bedrock-1.0.0.mcaddon** dosyasını indir. Minecraft Bedrock **1.26.60 ya da daha yenisi** gerekir.
+1. CurseForge'daki **Files** sekmesinden **MultiverseHeroesCore-Bedrock-1.0.5.mcaddon** dosyasını indir. Minecraft Bedrock **1.26.60 ya da daha yenisi** gerekir.
 2. Dosyayı aç. Minecraft başlar ve davranış paketiyle kaynak paketini içe aktarır.
 3. Bir dünya oluştur (ya da düzenle), **Davranış Paketleri**'ni aç ve **Multiverse Heroes Core**'u etkinleştir. Kaynak paketi onunla birlikte gelir.
 4. `/give` ya da operatör komutlarını kullanacaksan hileleri aç. Kostümleri almanın en kolay yolu yaratıcı moddur.
@@ -123,7 +123,7 @@ Dünyaya girince bir **Controls** ekranı girdileri anlatır (ayrıntısı 4. ad
 
 ### 2. Kostümü al
 
-Bedrock 1.0.0 altı kahramanla gelir: **Aegis Drone, Astral Weaver, Solar Sentinel, Storm Monk, Titan Vanguard** ve **Volt Strider**. Yaratıcı envanterde kahramanın adını aratıp kostüm parçalarını bul.
+Bedrock eklentisi altı kahramanla gelir: **Aegis Drone, Astral Weaver, Solar Sentinel, Storm Monk, Titan Vanguard** ve **Volt Strider**. Yaratıcı envanterde kahramanın adını aratıp kostüm parçalarını bul.
 
 ![Yaratıcı envanter araması: Storm Monk kostümü](../images/tutorial/bedrock_inventory.jpg)
 
@@ -172,4 +172,4 @@ Eklenti 1.0.4'ten beri Bedrock'ta kendi heropack'ini yapıp yükleyebilirsin, Ja
 
 ### Hata bildirme
 
-Bu ilk Bedrock sürümü. Bir şey bozulursa CurseForge sayfasından Bedrock sürümünü, kullandığın kahramanı ve gücü, ne olduğunu yazarak bildir. Ekran görüntüsü çok yardımcı olur.
+Bedrock eklentisi hâlâ erken bir sürüm. Bir şey bozulursa CurseForge sayfasından Bedrock sürümünü, kullandığın kahramanı ve gücü, ne olduğunu yazarak bildir. Ekran görüntüsü çok yardımcı olur.
