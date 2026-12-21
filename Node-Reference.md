@@ -31,6 +31,9 @@ Listed from `Graphs.TYPES` by `/mvhc docs`. A move graph runs at most 256 steps 
 | `on_call` | Function start: Start of a function; gives the values the call passed in | out | - | `a` (any), `b` (any), `c` (any), `target` (entity) |
 | `on_item_use` | Item used: Runs when a heropack item is right-clicked | out | `item` (text) | `item` (text), `count` (number) |
 | `on_item_attack` | Item attacked: Runs when hitting an entity with a heropack item | out | `item` (text) | `item` (text), `target` (entity), `count` (number) |
+| `on_weapon_fire` | Weapon fired (2.0.7): Runs on every shot of a heropack weapon | out | `item` (text) | `item` (text), `count` (number) |
+| `on_weapon_hit` | Weapon hit (2.0.7): Runs when a bullet of a heropack weapon damages an entity | out | `item` (text) | `item` (text), `target` (entity), `count` (number) |
+| `on_weapon_reload` | Weapon reload (2.0.7): Runs when a reload starts | out | `item` (text) | `item` (text), `count` (number) |
 | `on_equip` | Armor equipped: Runs when a heropack armor piece is put on | out | `item` (text) | `item` (text), `slot` (text) |
 | `on_unequip` | Armor unequipped: Runs when a heropack armor piece is removed | out | `item` (text) | `item` (text), `slot` (text) |
 | `on_form_change` | Form changed: Runs when the hero switches form | out | - | `from` (text), `to` (text) |
@@ -525,4 +528,4 @@ Node library total in 2.0.3: **395**.
 |---|---|---|---|---|
 | `custom_node` | action | Runs a [custom node](Custom-Nodes.md) from a pack's `nodes` folder; inputs not given use their defaults | `node` (id, or `pack:id`), any input by name, `a` `b` `c` `d` (fill the first four inputs), `target` target | out, `result` any |
 
-Node library total in 2.0.5: **396**.
+Node library total in 2.0.7: **399** (2.0.5 had 396; 2.0.7 adds the three [weapon](Weapons.md) events).

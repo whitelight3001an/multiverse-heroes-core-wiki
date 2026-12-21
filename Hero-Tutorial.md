@@ -6,7 +6,7 @@ Back to [Home](README.md)
 
 This page takes you from a fresh install to playing your own hero. Part 1 is Minecraft **Java Edition** (Fabric, NeoForge or Forge; Minecraft 26.3, 26.4, 1.21.1 or 1.20.1), where you make heroes in-game with the mouse. Part 2 is Minecraft **Bedrock Edition**, where you play heroes with the add-on.
 
-| | Java Edition (mod 2.0.6) | Bedrock Edition (add-on 1.0.5) |
+| | Java Edition (mod 2.0.7) | Bedrock Edition (add-on 1.0.6) |
 |---|---|---|
 | Make a new hero in-game | Yes: MVHC Studio (F8) | No: make a Bedrock heropack as files (part 2, step 6) |
 | Play heroes | Yes | Yes: the six example heroes |
@@ -114,7 +114,7 @@ You can change every key in Options → Controls. Heroes without a suit can also
 
 ### 1. Install the add-on
 
-1. Download **MultiverseHeroesCore-Bedrock-1.0.5.mcaddon** from the CurseForge **Files** tab. You need Minecraft Bedrock **1.26.60 or newer**.
+1. Download **MultiverseHeroesCore-Bedrock-1.0.6.mcaddon** from the CurseForge **Files** tab. You need Minecraft Bedrock **1.26.60 or newer**.
 2. Open the file. Minecraft starts and imports the behavior pack and the resource pack.
 3. Create a world (or edit one), open **Behavior Packs** and activate **Multiverse Heroes Core**. The resource pack comes with it.
 4. Turn on cheats if you want to use `/give` or the operator commands. Creative mode is the easiest way to get the suits.

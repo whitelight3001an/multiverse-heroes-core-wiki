@@ -8,7 +8,7 @@ Back to [Home](README.md)
 - The server sends hero definitions to players and shares the pack's `assets/` files (textures, sounds), which clients cache. If a texture or sound is missing on a client, put the same pack into that player's `.minecraft/mvhc/` folder too.
 - Only operators can build packs from the Studio on a server.
 - With `free_select: false` in `config.json`, only operators can assign heroes.
-- 2.0.0 specifics: `pack.json` `custom_blocks`/`entities`/`statuses` and the `quests/`, `dialogues/`, `structures/` folders are loaded on the server like the other pack data. Appearance layers and appendages sync to clients automatically; client visuals and custom entity **models** need the pack's `models/` and textures available on each client (the asset share covers them as before). The Java `/mvhc export bedrock` command still converts only items/recipes/icons/text; the separate Bedrock add-on build compiles the full pack including custom blocks and entities.
+- 2.0.0 specifics: `pack.json` `custom_blocks`/`entities`/`statuses` and the `quests/`, `dialogues/`, `structures/` folders are loaded on the server like the other pack data. Appearance layers and appendages sync to clients automatically; client visuals and custom entity **models** need the pack's `models/` and textures available on each client (the asset share covers them as before). Since 2.0.7, `/mvhc export bedrock` converts heroes, powers, models, animations, weapons, sounds and recipes too ([details](Bedrock-Heropacks.md#from-java-to-bedrock)).
 
 ## Sharing a pack
 

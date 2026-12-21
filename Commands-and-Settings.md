@@ -23,7 +23,8 @@ Commands marked **op** need operator rights. In singleplayer the world owner is 
 | `/mvhc codex` | Opens the 3D Hero Codex (powers, stats, weaknesses and pack recipes) | |
 | `/mvhc share export <hero> <path>` | Exports one hero with its records and assets as a signed `.mvhchero` file | op |
 | `/mvhc share import <path>` | Imports a `.mvhchero` file as a new pack | op |
-| `/mvhc export bedrock <pack> <path>` | Writes a `.mcaddon` from a pack's items, recipes, item icons and text | op |
+| `/mvhc export bedrock <pack> [path]` | Writes the whole pack as a Bedrock add-on. Without a path it goes to `.minecraft/mvhc/_exports/` | op |
+| `/mvhc export mod <pack>` | Writes the pack as a mod `.jar` for Fabric, NeoForge and Forge (2.0.7) | op |
 | `/mvhc packtest start\|stop\|status` | Records pack test baselines and checks the hero's `tests` list | |
 | `/mvhc threat` | Shows your current Threat Director heat and band | |
 

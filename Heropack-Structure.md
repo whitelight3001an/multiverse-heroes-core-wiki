@@ -19,6 +19,7 @@ A heropack is a folder in `.minecraft/mvhc/`. The folder name is the **pack id**
   quests/<id>.json           quest definitions (2.0.0)
   dialogues/<id>.json        dialogue trees (2.0.0)
   structures/<id>.json       structure templates for `structure_file` (2.0.0)
+  powers/<id>.json           powers shared by several heroes (2.0.7, see Addons-and-Shared-Powers.md)
   nodes/<id>.json            custom nodes for every hero in the pack (2.0.5, see Custom-Nodes.md)
   heads/<name>.json          hair / head parts
   assets/<pack_id>/

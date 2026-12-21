@@ -161,14 +161,13 @@ Put recipe files in `recipes/<id>.json` inside the pack:
 - Because of that, after adding or changing `recipes/`, rejoin the world (or restart the server) so the recipe manager picks them up; `/mvhc reload recipes` only reloads the pack files.
 - Validation (`/mvhc issues` and Studio **Build**) reports bad ids, unknown keys, bad counts and unsupported recipe types.
 
-### Bedrock export (1.9.0)
+### Bedrock export
 
-`/mvhc export bedrock <pack> <path>` (operators) converts a pack into a `.mcaddon` file (a zip holding a behavior pack and a resource pack):
+`/mvhc export bedrock <pack>` turns the whole pack into a Bedrock add-on, recipes included. See [Bedrock Heropacks](Bedrock-Heropacks.md#from-java-to-bedrock). For alternative ingredient lists only the first option is written.
 
-- `mvhc_<pack>_bp/`: `manifest.json`, `items/<id>.json` (format 1.21.60 item components, `minecraft:icon`, display name, stack size, wearable + protection for armor slots) and `recipes/<id>.json` (Bedrock shaped/shapeless, format 1.20.10).
-- `mvhc_<pack>_rp/`: `manifest.json`, `textures/items/*.png`, `textures/item_texture.json` and `texts/en_US.lang`.
-- UUIDs are deterministic from the pack id. Only items, recipes, item icons and names are converted; graphs, animations, entities and custom blocks are not. For alternative ingredient lists only the first option is written.
-- The result opens as a Bedrock add-on; it is a data-only subset and was checked structurally (zip, JSON, manifests), not in a Bedrock client.
+## Ranged weapons (2.0.7)
+
+Add a `weapon` block to an item to make it a ranged weapon with ammo, reloading, recoil and parts. See [Ranged Weapons](Weapons.md).
 
 ## Commands
 

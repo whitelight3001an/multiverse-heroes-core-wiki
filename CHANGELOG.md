@@ -4,6 +4,16 @@ Back to [Home](README.md)
 
 Downloads: [CurseForge](https://www.curseforge.com/minecraft/mc-mods/multiverse-heroes-core/files)
 
+## 2.0.7 and Bedrock 1.0.6 — 2026-12-21
+
+- **Ranged weapons** (see [Ranged Weapons](Weapons.md)): any heropack item can be a gun or another ranged weapon, with fire modes, ammo and reloading, spread, recoil, aiming and scopes, damage by distance and body part, piercing, blasts, tracers and weapon parts. Edit it in Studio → Items. New events: `on_weapon_fire`, `on_weapon_hit`, `on_weapon_reload` (399 nodes total). The mod includes one example weapon, the Kestrel Sidearm.
+- **Heropacks as mods** (see [Add-on Mods and Shared Powers](Addons-and-Shared-Powers.md)): export a pack as one `.jar` for Fabric, NeoForge and Forge, with no Java. Players put it in `mods/` next to the core.
+- **Shared powers and inheritance:** write a power once in `powers/` and use it in many heroes with different settings; `extends` starts a hero from another one.
+- **New web swing:** the rope keeps its length, you gain speed by pumping, jump pulls you up the rope and sneak lets you down. New tuning key `grapple.swing_reel`.
+- **Bedrock export:** Studio → Build → Export for Bedrock (or `/mvhc export bedrock <pack>`) now converts the whole pack: heroes, powers, skins, capes, 3D models, animations, items, weapons, recipes, sounds and translations. Before, it only wrote items and recipes.
+- **Fixes:** dashes, launches and grapple pulls started on the server did not always reach the player who used them. They do now.
+- **Bedrock 1.0.6:** heropacks can have 3D models and animations, weapons, item graphs, shared powers and the new web swing.
+
 ## 2.0.6 — 2026-12-21
 
 - **Minecraft 1.21.1 and 1.20.1:** new files for 1.21.1 (Fabric + Fabric API, NeoForge, Forge 52+; Java 21) and 1.20.1 (Fabric + Fabric API, Forge 47+; Java 17), next to 26.3 and 26.4. Heropacks are the same on every version.

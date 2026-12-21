@@ -46,6 +46,7 @@ Server-safety limits (how many shields/zones/objects one player can have, scan p
 | `grapple.swing_gravity` | Grapple: swing gravity | 0.06 | 0 | 0.5 | yes |
 | `grapple.swing_tangent` | Grapple: swing steering | 0.05 | 0 | 0.3 | yes |
 | `grapple.swing_pull_accel` | Grapple: swing rope pull | 0.04 | 0 | 0.3 | yes |
+| `grapple.swing_reel` | Grapple: rope length change per tick while jump or sneak is held (2.0.7) | 0.3 | 0 | 1.5 | yes |
 | `grapple.max_swing_speed` | Grapple: swing release top speed | 5 | 1 | 10 | yes |
 | `speedster.afterimage_lifetime_ticks` | Speedster: afterimage lifetime | 12 | 1 | 100 | no |
 | `speedster.afterimage_window_gap` | Speedster: afterimage spacing | 3 | 1 | 20 | yes |

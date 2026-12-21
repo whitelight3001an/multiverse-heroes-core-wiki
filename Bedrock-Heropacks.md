@@ -38,7 +38,7 @@ Everything lives in `<id>_BP/scripts/heropack.js`. The file starts with `export 
 | `lang` | text per language: `{"en_us": {"key": "text"}, "tr_tr": {...}}` |
 | `bedrock` | the Bedrock-only part: which skin and cape slot each texture uses (see below) |
 
-Powers, node graphs, bars, forms, skills, passives, tuning and quests work just as they do on Java. Every one of the 396 nodes is available on Bedrock, and a heropack's `nodes` folder works too ([Custom Nodes](Custom-Nodes.md)).
+Powers, node graphs, bars, forms, skills, passives, tuning and quests work just as they do on Java. Every one of the 399 nodes is available on Bedrock, and a heropack's `nodes` folder works too ([Custom Nodes](Custom-Nodes.md)).
 
 ### 3. Skins and capes
 
@@ -72,19 +72,27 @@ Put `.ogg` files under `<id>_RP/sounds/` and list them in `<id>_RP/sounds/sound_
 
 ## From Java to Bedrock
 
-The hero JSON is identical, so you can copy any Java hero file into `heroes` in `heropack.js` and its text into `lang`. A one-click "Export to Bedrock" button in the Java Studio is planned for a later version.
+Since 2.0.7 the Java mod does this for you:
 
-## What external Bedrock heropacks cannot do yet
+1. Build your pack in Studio, or put its folder in `.minecraft/mvhc/`.
+2. Studio (F8) → Build → **Export for Bedrock (.mcaddon)**, or run `/mvhc export bedrock <pack>`.
+3. Open the `.mcaddon` from `.minecraft/mvhc/_exports/` with Minecraft Bedrock. Turn it on in a world together with the core add-on **1.0.6** or newer, and put it above the core.
+
+The export covers heroes, powers, graphs, forms, skills, quests, dialogues, structures, custom nodes, skins, capes, 3D models, animations, items, [weapons](Weapons.md), recipes, effects, sounds and every translation. [Shared powers](Addons-and-Shared-Powers.md) and `extends` are written out, so the add-on does not need the other pack. Anything left out is listed in the command's answer and in the game log.
+
+## Limits
 
 | Feature | On Bedrock heropacks |
 |---|---|
-| Custom 3D models (`appearance.models`) | Not yet. The hero uses its skin, and a warning is shown. |
-| Custom animation clips | Not yet. Heroes use the core's built-in poses. |
+| 3D models | Yes, 32 different model sets for all heropacks in a world |
+| Animations | Yes, 96 clips and 16 walking/idle sets for all heropacks in a world. Curves are played with Bedrock's own smoothing |
+| Skins and capes | 64 skins and 32 capes for all heropacks in a world |
+| Items without an icon file | The icon is drawn from the hero's skin |
+| Weapons | See [Ranged Weapons](Weapons.md#on-bedrock) |
+| `equip_graph` in items, custom blocks and pack entities | Not in heropacks |
 | Custom HUD power icons | Picked from the core's icon set by name, otherwise the default icon |
-| Crafting recipes from the pack | Not yet |
-| Sealed `.mvhcpack` archives | Java only; Bedrock packs are open folders |
-| Limits | 32 heropacks per world, 64 heroes and 128 items per pack, 512 KB of hero data per pack |
-
+| Sealed `.mvhcpack` archives | Only when the author allows remixing |
+| Size | 32 heropacks per world, 64 heroes and 128 items per pack, 512 KB of data per pack |
 The heroes built into the core add-on are protected. A heropack cannot replace them, and it gets an error if it uses the same hero id.
 
 ## Troubleshooting
