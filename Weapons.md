@@ -107,7 +107,23 @@ A part is an item with an `attachment` block. `modify` changes any weapon field 
 
 A plain number multiplies. `set` replaces, `mul` multiplies and `add` adds. `"silent": true` in `attachment` makes the weapon silent.
 
-An attached part changes how the weapon works, but it is not drawn on the weapon's model yet.
+### Where the part is drawn (2.1.0)
+
+Attached parts are drawn on the 3D weapon in first and third person, in the scope view and in the Studio preview. The weapon says where each slot is, and the part can add its own correction:
+
+```json
+"weapon": {
+  "mounts": {
+    "forward": "north",
+    "scope": { "at": [8, 11, 7], "scale": 1 },
+    "muzzle": { "at": [8, 9, 0] }
+  }
+}
+```
+
+- `forward`: the side the barrel points to in the model (`north`, `south`, `east` or `west`).
+- `at`: the point in model pixels (0 to 16) where the part sits.
+- In the part, `attachment.model` picks a model for the mounted look, and `attachment.mount` takes the same `at` and `scale`.
 
 ## Weapon events
 

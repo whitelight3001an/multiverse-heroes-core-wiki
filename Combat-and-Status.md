@@ -152,6 +152,7 @@ A pack can declare `reactions` in `pack.json` (up to 64). Each reaction watches 
 
 ## Zones and senses (2.0.0)
 
+- **Pulling zones (2.1.0):** `pull` on the `zone` node drags targets to its center. Knockback resistance weakens it.
 - **Zones:** the `zone` node creates an aura (`Zones`) that ticks every 10 ticks for its duration, optionally following the caster, affecting enemies, allies or everyone. Each pulse can deal typed damage, apply a pack-defined status, and/or apply a vanilla potion effect.
 - **Senses:** `sense` scans a radius (optionally through walls, hostile-only), marks revealed entities with glowing for `mark_seconds` and returns them as `targets`/`target`. `danger_sense` arms a chance to dodge the next incoming hits.
 - **Weakness exploit:** `scan_target` inspects a target for weaknesses and remembers the discovered damage types for 30 s (5–120 s). Subsequent hits of a discovered type deal a bonus (via `Weakness.exploitBonus`) until the scan expires; `types` returns a comma list and `count` how many were found.
@@ -199,3 +200,18 @@ An optional, data-driven answer to hero power. It is off by default; enable it i
 ## Heroes on mobs
 
 `/mvhc mob <targets> <hero>|clear` gives a hero to the selected mobs, or removes it.
+
+## Elements and the world
+
+Since 2.1.0 beams, projectiles, cones, melee moves and weapon shots react with the first block they hit, by damage type:
+
+| Type | Reaction |
+|---|---|
+| `fire` | Lights candles and campfires, primes TNT, melts ice and snow |
+| `ice` | Puts out fire, campfires and candles, turns water into ice for a while |
+| `electric` | Charges lightning rods, toggles copper bulbs, primes TNT |
+| `sonic` | Rings bells |
+
+Custom damage types use the element of their `parent`. Sculk sensors hear every hit. Set the [tuning](Tuning.md) key `elements.touch` to 0 to turn this off; `elements.freeze_radius` sets how much water freezes.
+
+Blocks change only where the player may change them: `allow_world_edit`, adventure mode, spawn protection and claim mods all apply. Bedrock has only the `allow_world_edit` switch.

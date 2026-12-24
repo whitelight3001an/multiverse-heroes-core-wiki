@@ -4,7 +4,7 @@ Back to [Home](README.md) · [Changelog](CHANGELOG.md)
 
 Multiverse Heroes Core ships a Bedrock add-on port under `bedrock/` (core-only Script API add-on, target 1.26.60 by the project docs). It is a separate implementation from the Java mod. Since 1.0.4, heropacks can also ship as their own add-ons and load at runtime (see [Bedrock Heropacks](Bedrock-Heropacks.md)), and some Java features are intentionally approximate or not present. This page summarizes what the 2.0.0 parity waves cover and where the gaps are.
 
-> **Current Bedrock add-on: 1.0.6** (first release 1.0.0 on 2026-12-16; still an early build). The add-on has its own version number (the Java mod is 2.0.7). New to it? Start with the [Hero Tutorial](Hero-Tutorial.md#part-2-bedrock-edition). Expect bugs and rough edges, and please report every issue you find.
+> **Current Bedrock add-on: 1.1.0** (first release 1.0.0 on 2026-12-16; still an early build). The add-on has its own version number (the Java mod is 2.1.0). New to it? Start with the [Hero Tutorial](Hero-Tutorial.md#part-2-bedrock-edition). Expect bugs and rough edges, and please report every issue you find.
 
 ## Numbers at a glance
 
@@ -14,11 +14,11 @@ Multiverse Heroes Core ships a Bedrock add-on port under `bedrock/` (core-only S
 | Handlers wired in `nodes.ts` | **340 / 340** action+pure | 0 missing; every spec event has a trigger (35/35) |
 | Java node total in this tree | **399** | Matches the Bedrock spec entry for entry |
 | Java nodes not in the Bedrock spec | **0** | V230/V240 parity landed: duels, companions, move 2.4, tempo, quakes, possession, vision/stealth/scan, constructs, pockets |
-| Parity test suites | **27 suites / 276 tests PASS** | Executed for final 2.0.0 verification on 2026-12-16 (`parity_v230.test.ts` 13, `parity_v240.test.ts` 22) |
+| Parity test suites | **391 tests PASS** | Run for 1.1.0 on 2026-12-23 |
 | BDS simulation (`tools/bds_sim.py`) | **43 / 43 PASS** | Executed for final 2.0.0 verification on 2026-12-16 |
 | Build | `tools/build.py` PASS (package 757 KB, 774,800 bytes) | Executed for final 2.0.0 verification on 2026-12-16 |
 
-These numbers come from the source tree: `bedrock/src/core/generated/node_spec.json` was counted directly (399 entries: 218 action, 137 pure, 44 events, as of 1.0.6), the Java node library has 396 nodes, and the Bedrock test counts come from the test files. The Java counts were verified from source; the Bedrock build, all 27 suites (276 tests) and the BDS simulation were executed for the final 2.0.0 verification on 2026-12-16.
+These numbers come from the source tree: `bedrock/src/core/generated/node_spec.json` was counted directly (399 entries: 218 action, 137 pure, 44 events, as of 1.0.6), the Java node library has the same 399, and the Bedrock test count comes from the 1.1.0 test run on 2026-12-23.
 
 ## What is ported
 
@@ -31,9 +31,20 @@ These numbers come from the source tree: `bedrock/src/core/generated/node_spec.j
 - **Accessibility:** `/mvhc:accessibility reduce_motion|colorblind on|off|toggle`; reduced motion resets shake/flash; colorblind mode adds text markers. Screen shake/flash are capped in `fx.ts`.
 - **Clip marks:** `CLIP_INFO.marks` generated from animation events; clip playback fires `on_clip_mark` and `fx`/`sfx` marks.
 
+## New in 1.1.0
+
+- **Effects:** beam, shockwave, smoke, lightning and spiral layers are built from the pack's shapes, colors and sizes. Before, most of them were one vanilla particle.
+- **Vanilla sounds and particles:** every vanilla Java sound id and particle id used in a heropack now plays its closest Bedrock match (for example `minecraft:entity.zombie.hurt` or `minecraft:dripping_honey`). Before, most of them were silent or invisible on Bedrock.
+- **Vanilla names:** Java names of mobs, blocks, items and effects are translated when the pack loads (for example `minecraft:evoker` becomes `minecraft:evocation_illager`). When a name exists on both sides with a different meaning, such as `minecraft:snow`, the Java meaning is used. No Bedrock match exists for the effects `glowing`, `luck`, `unluck` and `dolphins_grace`, or for display, marker, interaction, item frame and painting entities.
+- **Suit-up and celebrations:** `suit_up`, `suit_down`, `level_up`, `skill_unlock` and `mastery_up` play with their color, effect and sound. The suit does not appear pixel by pixel as on Java.
+- **Elements:** the same block reactions as Java. Copper bulbs and lightning rods go as far as the game allows.
+- **Temporary blocks:** changes from quakes, telekinesis, weather and structures are saved with the world and restored after a restart or when the area loads again.
+- **World edit switch:** there are no claim mods on Bedrock, so only `allow_world_edit` protects blocks.
+- **Zones** have `at` and `pull`, effects have the `ground` anchor, and `on_release` follows the Java rule.
+
 ## Bedrock commands
 
-`/mvhc:act`, `/mvhc:menu`, `/mvhc:skills`, `/mvhc:gear`, `/mvhc:heroskin`, `/mvhc:hero`, `/mvhc:xp`, `/mvhc:refresh`, `/mvhc:origin`, `/mvhc:quest`, `/mvhc:notice`, `/mvhc:codex`, `/mvhc:help`, `/mvhc:loadout`, `/mvhc:skillcode`, `/mvhc:dummy`, `/mvhc:packtest`, `/mvhc:accessibility`, `/mvhc:photo`. (Java has no `/mvhc:accessibility` command; its equivalent lives in client settings.)
+`/mvhc:act`, `/mvhc:menu`, `/mvhc:skills`, `/mvhc:gear`, `/mvhc:heroskin`, `/mvhc:hero`, `/mvhc:xp`, `/mvhc:refresh`, `/mvhc:origin`, `/mvhc:quest`, `/mvhc:notice`, `/mvhc:codex`, `/mvhc:help`, `/mvhc:loadout`, `/mvhc:skillcode`, `/mvhc:dummy`, `/mvhc:packtest`, `/mvhc:accessibility`, `/mvhc:photo`, `/mvhc:pvpmove`. (Java has no `/mvhc:accessibility` command; its equivalent lives in client settings.)
 
 ## Known limits (honest status)
 

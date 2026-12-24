@@ -15,7 +15,7 @@ The "My Hero" screen builds a playable hero with the mouse only: no JSON, no nod
 3. **Suit & Items**: suit pieces and items, with their icons.
 4. **Powers**: ready-made power cards; pick the ones you want.
 5. **Creative Tab**: the tab your items appear in, and their order (opens the creative tab editor).
-6. **Try It**: checks that everything is ready, then **Save & Wear Suit** saves the pack, loads it into the world and puts the suit on you (you need at least one suit piece from step 3; **Save Only** just saves).
+6. **Try It**: checks that everything is ready, then **Save & Wear Suit** saves the pack, loads it into the world and puts the suit on you (you need at least one suit piece from step 3; **Save Only** just saves). **Make a share file** puts the saved hero into one file for a friend (see [Sharing one hero](Sharing-and-Protection.md#sharing-one-hero-mvhchero-190)).
 
 The live 3D preview on the right shows the hero as you change it. **Reload** saves and reloads everything.
 
@@ -138,6 +138,9 @@ The **Animation Editor** now includes:
 - **Custom Block Family & Origin Serum Creator (`Items → Block & Serum Creator`):** Create custom blocks from 8 vanilla families (`stone`, `metal`, `glass`, `wood`, `ore`, `light`, `altar`, `pedestal`) or origin serum items directly inside F8.
 - **In-Game Community Pack Browser (`Guide → Discover Community Packs`):** Browse and install verified HTTPS sealed `.mvhcpack` archives with SHA-256 verification, plus a one-click **Open Wiki** button.
 - **Studio Auto-Save & Crash Recovery Review (1.6.0):** Automatically snapshots active Studio drafts and lets you compare the last working version, your draft, and field differences side by side before restoring.
+- **Crash recovery (2.1.0):** drafts are written so that a crash cannot leave a half file, and older versions are kept. After a crash the Studio offers the last good draft of every pack, once per game session, until you restore or discard it.
+- **Typo warnings (2.1.0):** a field the mod does not know gets a warning with the closest right name.
+- **Drafts in every editor:** changes in the animation, model, graph, effect and other editors are written to the draft every 15 seconds, so a crash costs you seconds of work.
 - **Interactive In-Game Studio Tour:** Guided step-by-step walkthrough right inside F8.
 - **Prefab Library:** Insert reusable power and effect templates in one click.
 - **Co-op Studio Sync & Field Merge (1.6.0):** Tracks multi-editor presence and merges edits to different fields of the same pack automatically, surfacing only true same-field conflicts.
@@ -163,4 +166,4 @@ The **Animation Editor** now includes:
 - **Custom blocks and entities:** the Items → Block Creator writes `pack.json` `custom_blocks` entries; `pack.json` `entities`, `statuses`, `structures/`, `quests/` and `dialogues/` are pack files edited as JSON (Build tab → Source JSON). The Studio keeps unknown fields losslessly, as before.
 - **Look data:** `appearance.layers`, `morphs[]` and `appendages[]` are stored in the hero JSON and preserved by Studio saves; the Look and Model sub-tabs cover forms/transitions and model `glow`/`emissive`/`idle_animation`. The 3D preview renders skins and models; appendage rigs are server-synced and best previewed in-world.
 - **Recipes/quests/dialogues/structures:** still JSON files rather than grid editors (Recipes tab note applies); validation runs on Build and `/mvhc issues`.
-- **Bedrock:** the Studio edits the Java heropack format; the Bedrock add-on is generated from packs by the Bedrock build (`bedrock/tools/build.py`), not by Studio export.
+- **Bedrock:** Build → **Export for Bedrock** writes the whole pack as an add-on and shows a report: heroes, items, recipes and images written, file size, and what will look or work differently. See [From Java to Bedrock](Bedrock-Heropacks.md#from-java-to-bedrock).

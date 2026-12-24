@@ -4,9 +4,9 @@
 
 Back to [Home](README.md)
 
-This page takes you from a fresh install to playing your own hero. Part 1 is Minecraft **Java Edition** (Fabric, NeoForge or Forge; Minecraft 26.3, 26.4, 1.21.1 or 1.20.1), where you make heroes in-game with the mouse. Part 2 is Minecraft **Bedrock Edition**, where you play heroes with the add-on.
+This page takes you from a fresh install to playing your own hero. Part 1 is Minecraft **Java Edition** (Fabric, NeoForge or Forge; Minecraft 26.3, 26.4, 26.4.1, 1.21.1 or 1.20.1), where you make heroes in-game with the mouse. Part 2 is Minecraft **Bedrock Edition**, where you play heroes with the add-on.
 
-| | Java Edition (mod 2.0.7) | Bedrock Edition (add-on 1.0.6) |
+| | Java Edition (mod 2.1.0) | Bedrock Edition (add-on 1.1.0) |
 |---|---|---|
 | Make a new hero in-game | Yes: MVHC Studio (F8) | No: make a Bedrock heropack as files (part 2, step 6) |
 | Play heroes | Yes | Yes: the six example heroes |
@@ -20,11 +20,11 @@ This page takes you from a fresh install to playing your own hero. Part 1 is Min
 
 ### 1. Install
 
-1. Install **Minecraft 26.3 or 26.4** (Fabric Loader 0.20.1+ with Fabric API, or NeoForge; Java 25), **1.21.1** (Fabric with Fabric API, NeoForge or Forge; Java 21) or **1.20.1** (Fabric with Fabric API, or Forge; Java 17).
+1. Install **Minecraft 26.3, 26.4 or 26.4.1** (Fabric Loader 0.20.1+ with Fabric API, or NeoForge; Java 25), **1.21.1** (Fabric with Fabric API, NeoForge or Forge; Java 21) or **1.20.1** (Fabric with Fabric API, or Forge; Java 17).
 2. Put the Multiverse Heroes Core jar for your Minecraft version and loader (and Fabric API on Fabric) into `.minecraft/mods/`.
 3. Start the game and open a **singleplayer world**.
 
-The mod ships with no heroes. You make them yourself, which is what the rest of this part is about.
+The mod adds no heroes by itself. You make them, which is what the rest of this part is about. To look at finished ones first, get the six [starter heroes](Getting-Started.md#starter-heroes) with `/mvhc starter`.
 
 ### 2. Open Simple Mode
 
@@ -114,7 +114,7 @@ You can change every key in Options → Controls. Heroes without a suit can also
 
 ### 1. Install the add-on
 
-1. Download **MultiverseHeroesCore-Bedrock-1.0.6.mcaddon** from the CurseForge **Files** tab. You need Minecraft Bedrock **1.26.60 or newer**.
+1. Download **MultiverseHeroesCore-Bedrock-1.1.0.mcaddon** from the CurseForge **Files** tab. You need Minecraft Bedrock **1.26.60 or newer**.
 2. Open the file. Minecraft starts and imports the behavior pack and the resource pack.
 3. Create a world (or edit one), open **Behavior Packs** and activate **Multiverse Heroes Core**. The resource pack comes with it.
 4. Turn on cheats if you want to use `/give` or the operator commands. Creative mode is the easiest way to get the suits.

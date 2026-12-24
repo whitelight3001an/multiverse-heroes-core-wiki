@@ -63,6 +63,24 @@ Each hero is one file: `heroes/<hero_id>.json`. Every field is optional except t
 | `body` | Body systems: bending limbs, animated face, hair parts, cloth cape. See [Forms, Animations and Models](Forms-Animations-Models.md#body-systems). |
 | `layers` | Conditional appearance layers (2.0.0): up to 32 `{id, when, models, hide, body, color, opacity}` objects merged when their condition holds. Forms may also redefine layers. See [Forms, Animations and Models](Forms-Animations-Models.md#appearance-layers-200). |
 
+## Suit-up and level-up looks
+
+Since 2.1.0 a hero can decide how the suit appears and how progress is celebrated.
+
+```json
+"suit_up": { "style": "nano", "ticks": 26, "ease": "in_out", "color": "42F0E0", "animation": "suit_up", "fx": "aegis_shell" },
+"suit_down": { "style": "fade", "ticks": 12 },
+"level_up": { "fx": "gold_spiral", "sfx": "level_chime", "color": "FFD86B" },
+"skill_unlock": false
+```
+
+- `suit_up` and `suit_down` styles: `sweep`, `nano`, `plates`, `burn`, `glitch`, `flash`, `fade`, `none`. Without `suit_down` the suit-up plays backwards. A hero without `suit_up` gets an 18-tick `sweep`.
+- `level_up`, `skill_unlock` and `mastery_up` take `fx`, `sfx`, `animation` and `color`. Without them the built-in look plays.
+- `false` turns any of them off.
+- Form [transitions](Forms-Animations-Models.md#transitions) accept the same `style`.
+
+On Bedrock the suit-up is a color and particle sweep; the suit does not appear pixel by pixel.
+
 ## Appendages, morphs and substance (2.0.0)
 
 - **`appendages`** (hero-level, or overridden per form): up to 16 extra limbs/tendrils/wings/hair/tails/branches/tentacles rendered from rig definitions and used by `appendage_attack`. See [Forms, Animations and Models](Forms-Animations-Models.md#appendages-200).

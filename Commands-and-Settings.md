@@ -10,19 +10,21 @@ Commands marked **op** need operator rights. In singleplayer the world owner is 
 
 | Command | What it does | |
 |---|---|---|
-| `/mvhc reload [heroes\|items\|animations\|models\|fx\|sfx\|recipes\|quests\|dialogues\|sounds\|textures\|lang]` | Reloads every pack, or only one part | op |
+| `/mvhc reload [heroes\|items\|animations\|models\|fx\|sfx\|recipes\|quests\|dialogues\|nodes\|powers\|sounds\|textures\|lang]` | Reloads every pack, or only one part | op |
 | `/mvhc issues` | Lists every load problem with the file and the reason | op |
 | `/mvhc list` | Lists the loaded packs and heroes | |
 | `/mvhc docs` | Writes node, condition and field docs into `mvhc/_docs/` | op |
+| `/mvhc starter` | Adds the six starter heroes as a normal pack (2.1.0) | op |
 | `/mvhc example [archetype]` | Generates a starter example hero draft in your packs folder | op |
 | `/mvhc pack info <pack>` | Shows a pack's seal state, author, license and origin | |
 | `/mvhc pack verify <pack>` | Re-checks a sealed pack's files and signature | op |
 | `/mvhc profile [start [seconds] [pack]\|stop\|report]` | **2.0.5:** records how much server time graphs use for up to 600 s and lists packs and the slowest hero powers (runs, steps, step-budget hits); see [Custom Nodes](Custom-Nodes.md#graph-profiling) | op |
 | `/mvhc perf start\|stop\|reset\|report\|runtimes` | Measures hero graph time, HUD frame time, and MVHC network traffic; `runtimes` prints the `RuntimePerf` tick-scope stats (zones, shields, speedster, time_magic, portals, weathers, charms, decoys, pack_entities, appendages, disguise, combat_tempo and registered scopes) | op |
 | `/mvhc policy unsealed\|block\|unblock ...` | Manages server rules for unsealed packs and blocked packs/nodes | op |
+| `/mvhc policy pvp [block\|allow <move>]` | Lists moves that are off in PvP, or turns one off or on (2.1.0) | op |
 | `/mvhc codex` | Opens the 3D Hero Codex (powers, stats, weaknesses and pack recipes) | |
-| `/mvhc share export <hero> <path>` | Exports one hero with its records and assets as a signed `.mvhchero` file | op |
-| `/mvhc share import <path>` | Imports a `.mvhchero` file as a new pack | op |
+| `/mvhc share export <pack:hero> [file]` | Exports one hero with its suit, recipes, records and assets as a signed `.mvhchero` file into `mvhc/_exports` | op |
+| `/mvhc share import <file>` | Imports a `.mvhchero` file from `mvhc/_exports` as a new pack | op |
 | `/mvhc export bedrock <pack> [path]` | Writes the whole pack as a Bedrock add-on. Without a path it goes to `.minecraft/mvhc/_exports/` | op |
 | `/mvhc export mod <pack>` | Writes the pack as a mod `.jar` for Fabric, NeoForge and Forge (2.0.7) | op |
 | `/mvhc packtest start\|stop\|status` | Records pack test baselines and checks the hero's `tests` list | |
@@ -71,7 +73,7 @@ Commands marked **op** need operator rights. In singleplayer the world owner is 
 
 ## Bedrock add-on commands
 
-The Bedrock port uses its own command namespace (`/mvhc:...`). From the 2.0.0 add-on source: `act`, `menu`, `skills`, `gear`, `heroskin`, `hero`, `xp`, `refresh`, `origin`, `quest`, `notice`, `codex`, `help`, `loadout`, `skillcode`, `dummy`, `packtest`, `accessibility`, `photo`. The `accessibility` command (`reduce_motion` or `colorblind`, `on|off|toggle`) exists only on Bedrock; Java exposes these as client settings instead. See [Bedrock Parity](Bedrock-Parity.md).
+The Bedrock port uses its own command namespace (`/mvhc:...`). From the 2.0.0 add-on source: `act`, `menu`, `skills`, `gear`, `heroskin`, `hero`, `xp`, `refresh`, `origin`, `quest`, `notice`, `codex`, `help`, `loadout`, `skillcode`, `dummy`, `packtest`, `accessibility`, `photo`, and since 1.1.0 `pvpmove`. The `accessibility` command (`reduce_motion` or `colorblind`, `on|off|toggle`) exists only on Bedrock; Java exposes these as client settings instead. See [Bedrock Parity](Bedrock-Parity.md).
 
 ## Server config (`.minecraft/mvhc/config.json`)
 
@@ -113,6 +115,21 @@ Open them from the **Settings** button on the Hero select screen. They are saved
 | HUD scale | 0.5–2.0 |
 | Notifications (`Home` → Settings) | Per-source mode (`normal`, `history only`, `muted`), reading time, reduced motion, notice volume |
 
+### Looks, origins and scenes
+
+| Command | What it does | |
+|---|---|---|
+| `/heroskin hero\|player` | Uses the hero's own look, or your skin with the suit on top | |
+| `/heromask` | Puts the mask on or off | |
+| `/mvhc origin mode [mode]` | Shows the origin mode; changing it needs op | |
+| `/mvhc scene play <name> [targets]` | Plays a cutscene | op |
+| `/mvhc scene stop <targets>` | Stops the cutscene those players are watching | op |
+| `/mvhc scene preview <name> [tick]` | Previews a cutscene for you, from a given tick | op |
+| `/mvhc scene record start\|key <curve>\|cut\|clear\|save <name>` | Records camera keys from where you stand and saves them as a scene | op |
+| `/mvhc scene list` | Lists the scenes | |
+
+Camera curves: `smooth`, `linear`, `in`, `out`, `wind_up`, `snap`, `overshoot`, `anticipate`, `settle`, `hold`.
+
 ## Keys
 
 | Key | Action |
@@ -127,5 +144,20 @@ Open them from the **Settings** button on the Hero select screen. They are saved
 | F8 | MVHC Studio |
 | F9 | Photo Mode |
 | Home | Notification Center |
+| Mouse 4 (hold) | Guard: blocks attacks from the front; raising it just before a hit parries |
+| Caps Lock | Lock on to a target |
+| H | Aim while carrying something |
+| Z | Reload a weapon |
+| N | Switch the weapon's fire mode |
+| M | Mask on or off, for heroes that have one |
+| , | Switch between your own skin and the hero's look |
+| . | Custom or vanilla movement animations |
+| Up / Down | Speed gear up / down |
+
+The **Direct powers** category also has 11 unbound keys, one for each power slot.
 
 Change them in Options → Controls.
+
+## Moves that are off in PvP
+
+Run `/mvhc policy pvp block <move>`, or add move ids to `pvp_disabled_moves` in `.minecraft/mvhc/_config/policy.json` (`"blast"` for every hero, `"pack:hero/blast"` for one hero). Those moves do not hurt other players. The rule also covers what the move leaves behind: projectiles, damage zones, time fields and fire walls. When PvP is off on the server, zones and fire walls do not put harmful effects on other players either. On Bedrock use `/mvhc:pvpmove list|block|allow|clear [move]`; the world PvP rule applies there too.

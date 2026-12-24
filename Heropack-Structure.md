@@ -173,7 +173,7 @@ Use `apply_pack_status`, `remove_pack_status` and `pack_status_level` in graphs,
 | `boss` | Tags the entity `mvhc_boss` and shows its name as a boss. |
 | `model` | Optional pack model (`models/<name>.json`) rendered in place of the vanilla base (Java client + Bedrock generated geometry; falls back to vanilla when missing). |
 
-Spawn with the `spawn_pack_entity` node (`entity` accepts a local id or `pack:id`, returns the spawned entity). Spawned entities get tags `mvhc_pack_entity`, `mvhc_pack_entity_def=<pack>:<id>`, and `mvhc_boss` when `boss: true`; they are owned per player (8 per cast, 16 active per owner) and cleaned up on owner death/disconnect/server stop. Bosses also use the hero's `bosses` designer data and can be driven by `BossEncounter` phases/telegraphs/hazards/loot (see [Combat and Status](Combat-and-Status.md#bosses-and-ai-200)).
+Spawn with the `spawn_pack_entity` node (`entity` accepts a local id or `pack:id`, returns the spawned entity). Spawned entities get tags `mvhc_pack_entity`, `mvhc_pack_entity_def=<pack>:<id>`, and `mvhc_boss` when `boss: true`; they are owned per player (8 per cast, 16 active per owner) and cleaned up on owner death/disconnect/server stop. Bosses also use the hero's `bosses` designer data and can be driven by `BossEncounter` phases/telegraphs/hazards/loot (see [Combat and Status](Custom-HUD-and-Boss-Bars.md#boss-ai-20-200)).
 
 ## Structure templates (2.0.0)
 

@@ -76,9 +76,9 @@ Since 2.0.7 the Java mod does this for you:
 
 1. Build your pack in Studio, or put its folder in `.minecraft/mvhc/`.
 2. Studio (F8) → Build → **Export for Bedrock (.mcaddon)**, or run `/mvhc export bedrock <pack>`.
-3. Open the `.mcaddon` from `.minecraft/mvhc/_exports/` with Minecraft Bedrock. Turn it on in a world together with the core add-on **1.0.6** or newer, and put it above the core.
+3. Open the `.mcaddon` from `.minecraft/mvhc/_exports/` with Minecraft Bedrock. Turn it on in a world together with the core add-on **1.1.0** or newer, and put it above the core.
 
-The export covers heroes, powers, graphs, forms, skills, quests, dialogues, structures, custom nodes, skins, capes, 3D models, animations, items, [weapons](Weapons.md), recipes, effects, sounds and every translation. [Shared powers](Addons-and-Shared-Powers.md) and `extends` are written out, so the add-on does not need the other pack. Anything left out is listed in the command's answer and in the game log.
+The export covers heroes, powers, graphs, forms, skills, quests, dialogues, structures, custom nodes, skins, capes, 3D models, animations, items, [weapons](Weapons.md), recipes, effects, sounds and every translation. [Shared powers](Addons-and-Shared-Powers.md) and `extends` are written out, so the add-on does not need the other pack. Anything left out or different on Bedrock is listed in the Studio's export report and in the command's answer.
 
 ## Limits
 
@@ -89,7 +89,8 @@ The export covers heroes, powers, graphs, forms, skills, quests, dialogues, stru
 | Skins and capes | 64 skins and 32 capes for all heropacks in a world |
 | Items without an icon file | The icon is drawn from the hero's skin |
 | Weapons | See [Ranged Weapons](Weapons.md#on-bedrock) |
-| `equip_graph` in items, custom blocks and pack entities | Not in heropacks |
+| `equip_graph` in items | Yes, since 1.1.0 |
+| Custom blocks and pack entities | Not in heropacks |
 | Custom HUD power icons | Picked from the core's icon set by name, otherwise the default icon |
 | Sealed `.mvhcpack` archives | Only when the author allows remixing |
 | Size | 32 heropacks per world, 64 heroes and 128 items per pack, 512 KB of data per pack |

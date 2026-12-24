@@ -63,7 +63,7 @@ Play it from a graph with the `play_fx` node, which takes `fx`, `at`, `target`, 
 | `spikes` | Ground shatter / crystal impact spikes bursting upward around the anchor |
 | `wisp` | Swirling organic telekinesis / chaos-magic energy ribbons flowing from hands or body |
 
-Common fields: `anchor` (`point body head feet right_arm left_arm right_leg left_leg`), `start` (delay in ticks), `duration`, `count`, `color`, `scale`, `hidden` (optional boolean to mute a layer in Studio).
+Common fields: `anchor` (`point body head feet right_arm left_arm right_leg left_leg target block_face between ground`; `ground` is the floor below the effect point (up to 12 blocks down, 2.1.0), `target` and `block_face` use the hit point, `between` is halfway between the hero and it), `start` (delay in ticks), `duration`, `count`, `color`, `scale`, `hidden` (optional boolean to mute a layer in Studio).
 
 ### Visual VFX Studio & Presets (1.4.0)
 

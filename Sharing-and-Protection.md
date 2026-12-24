@@ -19,12 +19,19 @@ You can share a pack in two ways:
 
 ## Sharing one hero (`.mvhchero`, 1.9.0)
 
-`/mvhc share export <hero> <path>` (operators) packs one hero into a single `.mvhchero` file:
+**In the Studio (F8):** save your hero, open **Try It** (step 6 in Simple mode, the **Build** tab in Expert mode) and press **Make a share file**. Send the `.mvhchero` file to a friend. They open the Studio in their own world and drop the file on the window. A `.mvhcpack` file can be dropped the same way.
 
-- `heroes/<hero>.json`, the pack's `pack.json`, every animation / model / effect / sound / item record the hero refers to, and the pack's `assets/<pack>/` files (each up to 256 KB, 2 MB total).
+**With commands:** `/mvhc share export <pack:hero> [file]` (operators) packs one hero into a single `.mvhchero` file in `.minecraft/mvhc/_exports/`. Without a file name it is called `<pack>-<hero>.mvhchero`. The file holds:
+
+- `heroes/<hero>.json`, the pack's `pack.json`, the suit pieces of the hero, their recipes, and every animation, model, effect, sound, node and item the hero needs, also when one of those records points to another one.
+- The pack's `assets/<pack>/` files, the ones the hero uses first (each up to 4 MB, 16 MB total). The command tells you how many files were too large and left out.
 - `share.json` with the format, pack and hero ids, author name and an **Ed25519 signature** (public key and fingerprint included; the sender's author key is created on first use).
 
-`/mvhc share import <path>` (operators) verifies the signature, validates the pack with the normal checks, writes it into `.minecraft/mvhc/<pack>/` and reloads the packs. Import refuses when the pack id already exists or the hero is a built-in hero, and rejects unsafe paths or oversized entries. Files keep the original pack id, so references inside the hero stay valid. The command reports whether the signature was verified.
+A sealed pack whose author does not allow remixes cannot be exported this way.
+
+`/mvhc share import <file>` (operators) suggests the files waiting in `mvhc/_exports`, verifies the signature, validates the pack with the normal checks, writes it into `.minecraft/mvhc/<pack>/`, reloads the packs and sends them to everyone online. Nothing is written when a check fails. Import refuses when the pack id already exists or the hero is a built-in hero, and rejects unsafe paths or oversized entries. Files keep the original pack id, so references inside the hero stay valid. The command reports whether the signature was verified.
+
+In a singleplayer world that is not open to LAN you can also give a full path to any folder. On a server only files inside `mvhc/_exports` can be read or written. The same rule applies to `/mvhc export bedrock <pack> [file]`.
 
 ## Sealing (author protection)
 

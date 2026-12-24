@@ -8,7 +8,7 @@
 
 游戏内 Studio 的菜单是英文的，本教程用**粗体**写出相同的按钮名称。
 
-| | Java 版（模组 2.0.7） | 基岩版（附加包 1.0.6） |
+| | Java 版（模组 2.1.0） | 基岩版（附加包 1.1.0） |
 |---|---|---|
 | 在游戏内制作新英雄 | 可以：MVHC Studio（F8） | 不支持：以文件形式制作基岩版 heropack（第 2 部分第 6 步） |
 | 用英雄游玩 | 可以 | 可以：六个示例英雄 |
@@ -116,7 +116,7 @@
 
 ### 1. 安装附加包
 
-1. 在 CurseForge 的 **Files** 标签页下载 **MultiverseHeroesCore-Bedrock-1.0.6.mcaddon**。需要 Minecraft 基岩版 **1.26.60 或更新版本**。
+1. 在 CurseForge 的 **Files** 标签页下载 **MultiverseHeroesCore-Bedrock-1.1.0.mcaddon**。需要 Minecraft 基岩版 **1.26.60 或更新版本**。
 2. 打开该文件。Minecraft 会启动并导入行为包和资源包。
 3. 新建一个世界（或编辑已有世界），打开**行为包**并启用 **Multiverse Heroes Core**。资源包会一同启用。
 4. 如果要使用 `/give` 或管理员命令，请开启作弊。创造模式是获取套装最简单的方式。

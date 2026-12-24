@@ -8,7 +8,7 @@ Back to [Home](README.md)
 
    | Minecraft | Loaders | Java |
    |---|---|---|
-   | 26.3 / 26.4 | Fabric Loader 0.20.1+ (with Fabric API), NeoForge 26.3+ / 26.4+ | 25 |
+   | 26.3 / 26.4 / 26.4.1 | Fabric Loader 0.20.1+ (with Fabric API), NeoForge 26.3+ / 26.4+ | 25 |
    | 1.21.1 | Fabric Loader 0.15+ (with Fabric API), NeoForge 21.1+, Forge 52+ | 21 |
    | 1.20.1 | Fabric Loader 0.15+ (with Fabric API), Forge 47+ | 17 |
 
@@ -17,11 +17,15 @@ Back to [Home](README.md)
 
 On the first launch the mod creates `.minecraft/mvhc/`, which holds `GUIDE_<language>.txt`, a short guide in your language. The world uses `mvhc/config.json` for [server settings](Commands-and-Settings.md).
 
-The mod ships with **no bundled heroes**. Create one in F8 (**Wizard** / **New pack**, see [Your First Hero](Your-First-Hero.md)), or as an operator run `/mvhc example [archetype]` to generate a starter pack such as `ex_prism_wake` (archetypes: `prism_wake`, `cinder_stride`, `flint_bastion`, `knot_circle`, `rime_verse`, `keel_circuit`).
+## Starter heroes
+
+The mod adds **no heroes by itself**. For six ready heroes, press **`\`** and click **Get the starter heroes**, or run `/mvhc starter` as an operator. You get Volt Strider, Titan Vanguard, Astral Weaver, Aegis Drone, Solar Sentinel and Storm Monk: at least five powers each, a skill tree, a craftable suit and their own animations. It is a normal pack in `.minecraft/mvhc/`, so you can open it in the Studio, change it or delete it.
+
+To make your own hero, create one in F8 (**Wizard** / **New pack**, see [Your First Hero](Your-First-Hero.md)), or as an operator run `/mvhc example [archetype]` to generate a starter pack such as `ex_prism_wake` (archetypes: `prism_wake`, `cinder_stride`, `flint_bastion`, `knot_circle`, `rime_verse`, `keel_circuit`).
 
 Put a heropack folder or `.mvhcpack` archive in `.minecraft/mvhc/` before opening a singleplayer world. Pack textures, item icons, and creative tabs load automatically; you do not need to run `/reload`.
 
-**2.0.x notes:** the mod now exposes 396 graph nodes (2.0.5) (including shields, zones, summons, weather/time/portals, pack entities, quests, appendages, disguises, duels) and loads extra pack data from `pack.json` (`statuses`, `custom_blocks`, `entities`) and `quests/`, `dialogues/`, `structures/`. A separate Bedrock add-on port is built from the same packs with `/mvhc:...` commands; see [Bedrock Parity](Bedrock-Parity.md). If a 2.0 pack does not load, `/mvhc issues` names the file and field.
+**2.0.x notes:** the mod has 399 graph nodes (including shields, zones, summons, weather/time/portals, pack entities, quests, appendages, disguises, duels) and loads extra pack data from `pack.json` (`statuses`, `custom_blocks`, `entities`) and `quests/`, `dialogues/`, `structures/`. A separate Bedrock add-on port is built from the same packs with `/mvhc:...` commands; see [Bedrock Parity](Bedrock-Parity.md). If a 2.0 pack does not load, `/mvhc issues` names the file and field.
 
 ## Pick a hero
 

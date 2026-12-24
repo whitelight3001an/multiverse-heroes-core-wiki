@@ -4,6 +4,37 @@ Back to [Home](README.md)
 
 Downloads: [CurseForge](https://www.curseforge.com/minecraft/mc-mods/multiverse-heroes-core/files)
 
+## 2.1.0 and Bedrock 1.1.0 — 2026-12-24
+
+There is no 2.0.9: the 2.0.x versions were small fixes and this is a big feature update, so the number went to 2.1.0 (Bedrock: 1.0.7 to 1.1.0).
+
+Old heropacks work without changes.
+
+- **Starter heroes** (see [Getting Started](Getting-Started.md#starter-heroes)): six example heroes with animated powers, layered effects and sounds, skill trees and recipes. They are optional: use the button on the hero screen or `/mvhc starter`. The hero screen and the codex show suit recipes as a crafting grid, and **Wear** puts the suit on you.
+- **Suit-up looks** (see [Hero File](Hero-File.md#suit-up-and-level-up-looks)): suits sweep, rise, assemble or burn onto the body. `suit_up` and `suit_down` set the style, time, color, animation and effect. Form transitions can use the same styles.
+- **Level-up, skill unlock and mastery effects:** each has a short default celebration that a hero can replace or turn off.
+- **Elements and the world** (see [Combat and Status Effects](Combat-and-Status.md#elements-and-the-world)): fire, ice, electric and sonic hits react with vanilla blocks.
+- **World protection:** every power that changes blocks asks the same gate: `allow_world_edit`, adventure mode, spawn protection and claim mods. Blocks moved by quakes, telekinesis, weather and temporary structures are written to disk and come back after a crash.
+- **Nodes:** `zone` has `at` (where it opens) and `pull` (drags targets to its center). `explosion` takes your own effect, sound and color. `hitstop` now holds the hero and the target, not only the camera. `beam` draws no particle line when `particle` is empty.
+- **Effects:** new `ground` anchor, round shockwaves with soft edges, and colored effects that stay visible in daylight.
+- **Weapons:** attached parts are drawn on the 3D weapon, in the game and in the Studio (see [Ranged Weapons](Weapons.md#weapon-parts)).
+- **Studio:** drafts are written safely and offered again after a crash. Packs with unknown fields get a warning that suggests the right name. The Bedrock export shows a report.
+- **Sharing a hero** (see [Sharing one hero](Sharing-and-Protection.md#sharing-one-hero-mvhchero-190)): the Studio makes a share file with one button, and a `.mvhchero` or `.mvhcpack` file can be dropped on the Studio window.
+- **Servers:** `/mvhc policy pvp` turns single powers off in PvP. Bedrock: `/mvhc:pvpmove`.
+- **Changed:** `on_release` on a `press` move runs only when the press was accepted. Before, letting go of the key could run it during a cooldown.
+- **Fixes:** the server could freeze when a player left; pack recipes appear after a pack reload; several powers on one key no longer block each other; `/mvhc share export` accepts `pack:hero` ids and brings the suit and its recipes (see [Sharing one hero](Sharing-and-Protection.md#sharing-one-hero-mvhchero-190)); hero explosions no longer destroy dropped items; with PvP off, item and speed nodes no longer affect other players.
+- **1.20.1 and 1.21.1:** smoother view angles, animated textures, item pickup events and recipe refresh now match 26.x.
+- **Minecraft 26.4.1** is supported by the 26.4 files.
+- **Bedrock 1.1.0:** all of the above that Bedrock allows, plus layered beam, shockwave, smoke, lightning and spiral effects in the pack's own colors. Every vanilla Java sound and particle plays its closest Bedrock match, and Java names of mobs, blocks, items and effects are translated. `equip_graph` works. See [Bedrock Parity](Bedrock-Parity.md) for what is still different.
+
+## 2.0.8 and Bedrock 1.0.7 — 2026-12-22
+
+- **Fixes:** server crash when a power's hit or kill created more projectiles, zones or traps; game crash on 26.x when a custom HUD bar was partly outside the screen; chests thrown with telekinesis keep their items; health is kept when you leave and rejoin.
+- **Studio:** undo and redo, and drafts saved every 15 seconds.
+- **1.20.1 and 1.21.1:** heroes, effects and 3D suit icons look closer to 26.x. On 1.20.1, size, reach, jump, gravity and swim stats work.
+- **PvP:** with PvP off, powers no longer push, hold or weaken other players.
+- **Bedrock 1.0.7:** damage, armor, status effects, projectiles and web swing work closer to Java, and powers follow the world's PvP setting.
+
 ## 2.0.7 and Bedrock 1.0.6 — 2026-12-21
 
 - **Ranged weapons** (see [Ranged Weapons](Weapons.md)): any heropack item can be a gun or another ranged weapon, with fire modes, ammo and reloading, spread, recoil, aiming and scopes, damage by distance and body part, piercing, blasts, tracers and weapon parts. Edit it in Studio → Items. New events: `on_weapon_fire`, `on_weapon_hit`, `on_weapon_reload` (399 nodes total). The mod includes one example weapon, the Kestrel Sidearm.

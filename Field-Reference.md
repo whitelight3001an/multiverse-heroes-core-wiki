@@ -21,12 +21,18 @@ Compact list of every heropack field, generated from the mod. Back to [Home](REA
 - `quests/<id>.json`: {"id", "title", "objectives": [{"id", "type", "target", "count"}], "time_limit_seconds"/"time_limit", "rewards": {"items", "xp", "bar", "bar_amount", "origin", "hero", "notice"}, "next"} (2.0.0)
 - `dialogues/<id>.json`: {"id"/"npc", "speaker", "first_meet", "repeat", "random_greetings", "entry_rules": [{"node", "require_origin", "require_quest_active", "require_quest_done", "time"}], "typewriter": {"cps", "punctuation_ms", "skippable"}, "nodes": [{"id", "speaker", "text", "variants", "choices": [{"label", "next", "random_next", "grant_origin", "start_quest", "reward_xp", "require_*", "once"}], "branches", "actions"}]} (2.0.0)
 - `structures/<id>.json`: {"name", "pattern"/"rows", "palette", "size", "offset"} max 9×9, 512 blocks per placement (2.0.0)
+- `powers/<id>.json`: {"params": {"name": default}, "powers": [], "stats", "bars", "passives", ...} shared by any hero through `use`; see [Shared powers](Addons-and-Shared-Powers.md#shared-powers)
+- `nodes/<id>.json`: {"name", "description", "inputs": {}, "graph"} your own node; see [Custom Nodes](Custom-Nodes.md)
 - `sfx/<id>.json`: custom layered sound events with volume/pitch variance, loop and .ogg files
 
 ## Hero
 
+- `extends`: "hero" or "pack:hero"; starts from another hero, your own fields win
+- `use`: ["power", {"power": "pack:power", "with": {"setting": 3}}] adds shared powers
 - `stats`: {"health", "armor", "damage", "no_fall_damage", "resist": {"fire": 0.5}, "weak": {"sonic": 1.5}, "weak_items": [], "weak_biomes": [], "weak_mult": 0.5, "penetration": 0.25, "resist_requires_armor": false} (weakness sources 1.9.0; penetration/resist_requires_armor 2.0.0)
 - `appendages`: [{"id", "type": "tendril|arm|wing|hair|tail|branch|tentacle", "bone", "anchor", "segments", "length", "thickness", "color", "physics", "sway", "grab", "damage", "reach"}] at most 16 (2.0.0)
+- `suit_up`, `suit_down`: {"style": "sweep|nano|plates|burn|glitch|flash|fade|none", "ticks", "ease", "color", "animation", "fx"} or false (2.1.0)
+- `level_up`, `skill_unlock`, `mastery_up`: {"fx", "sfx", "animation", "color"} or false (2.1.0)
 - `substance`: {"immune_types": [], "projectile_pass", "fall_immune", "liquid"} hero or form level (2.0.0)
 - `morphs`: list or object of form-like presets merged with `forms` (2.0.0)
 - `mastery_talents`: {"ability_id"|"*": [{"level", "cooldown_mult", "damage_mult", "cost_mult", "range_mult", "extra"}]} (2.0.0)
@@ -47,7 +53,7 @@ Compact list of every heropack field, generated from the mod. Back to [Home](REA
 ## Forms
 
 - `forms`: [{"id", "name", "when", "priority", "appearance", "scale", "stats", "animations", "transition", "appendages", "substance"}] at most 16 (with `morphs`); the highest priority form whose `when` holds is shown, a form without `when` only comes from `set_form` or `/mvhc form`
-- `transition`: {"ticks", "ease", "swap", "animation", "fx"} ease: `linear` `in` `out` `in_out` `overshoot` `hold`; the hero default is `form_transition`
+- `transition`: {"ticks", "ease", "swap", "style", "animation", "fx"} `style` as in `suit_up` (2.1.0); ease: `linear` `in` `out` `in_out` `overshoot` `hold`; the hero default is `form_transition`
 - `appearance.layers`: at most 32 {"id", "when", "models": [], "hide": [], "body": {}, "color", "opacity"} (2.0.0)
 - `appearance.body`: {"bend", "face", "hair", "cape"} true/false or an object; a form changes single keys
   - `bend`: {"arms", "legs", "torso"}; `face`: {"layout": "calm|default|{...}", "expression", "look"}; `hair`: {"file": "pack:heads/x.json", "hide_with_helmet"}; `cape`: {"texture", "width", "length"}
