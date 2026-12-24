@@ -8,7 +8,7 @@
 
 游戏内 Studio 的菜单是英文的，本教程用**粗体**写出相同的按钮名称。
 
-| | Java 版（模组 2.1.0） | 基岩版（附加包 1.1.0） |
+| | Java 版（模组 2.1.1） | 基岩版（附加包 1.1.1） |
 |---|---|---|
 | 在游戏内制作新英雄 | 可以：MVHC Studio（F8） | 不支持：以文件形式制作基岩版 heropack（第 2 部分第 6 步） |
 | 用英雄游玩 | 可以 | 可以：六个示例英雄 |
@@ -30,15 +30,15 @@
 
 ### 2. 打开简易模式
 
-按 **F8**。Studio 会打开 **My Hero**（简易模式）：六张卡片，完成后会标记为 **Ready**。右侧的 3D 预览会随你的修改实时显示英雄。这里不需要写 JSON，也不需要碰节点。
+按 **F8**。Studio 会打开 **我的英雄**（My Hero，简易模式）：六张卡片，完成后会标记为 **完成**（Ready）。右侧的 3D 预览会随你的修改实时显示英雄。这里不需要写 JSON，也不需要碰节点。从 2.1.1 起，简易模式已有中文；括号里是旧版本的英文名称。
 
 ![简易模式：六张卡片和实时 3D 预览](../images/tutorial/java_simple_mode.jpg)
 
-### 3. 卡片 1：Name & Color
+### 3. 卡片 1：名称与颜色（Name & Color）
 
 输入英雄的名字并选择主色。
 
-### 4. 卡片 2：Appearance
+### 4. 卡片 2：外观（Appearance）
 
 三种外观任选其一：
 
@@ -48,11 +48,11 @@
 
 ![带镜像、身体部位指引、图层和 3D 预览的像素编辑器](../images/tutorial/java_pixel_editor.jpg)
 
-### 5. 卡片 3：Suit & Items
+### 5. 卡片 3：战衣与物品（Suit & Items）
 
 添加套装部件：头盔、胸甲、护腿和靴子。**穿上套装才会让玩家变成你的英雄**，所以至少添加一件。每件部件都有自己的图标，也可以自己画。
 
-### 6. 卡片 4：Powers
+### 6. 卡片 4：能力（Powers）
 
 选择你想要的现成技能卡。要制作新技能，打开 **Power Recipe** 并选择四张卡：
 
@@ -65,15 +65,15 @@
 
 ![Power Recipe：四张卡组成一个可用的技能](../images/tutorial/java_power_recipe.jpg)
 
-### 7. 卡片 5：Creative Tab
+### 7. 卡片 5：创造标签页（Creative Tab）
 
 选择套装和物品出现在哪个创造模式标签页中。把物品拖成你想要的顺序。你还可以添加更多标签页，并为每个标签页设置名称和图标。
 
 ![创造模式标签页编辑器](../images/tutorial/java_creative_tabs.jpg)
 
-### 8. 卡片 6：Try It
+### 8. 卡片 6：试玩（Try It）
 
-最后一张卡会检查是否一切就绪。按 **Save & Wear Suit**：资源包保存到 `.minecraft/mvhc/<你的包>/`，立即加载进世界，并为你穿上套装。**Save Only** 只保存不穿上。
+最后一张卡会检查是否一切就绪。按 **保存并穿上战衣**（Save & Wear Suit）：资源包保存到 `.minecraft/mvhc/<你的包>/`，立即加载进世界，并为你穿上套装。**仅保存**（Save Only） 只保存不穿上。
 
 ### 9. 用你的英雄游玩
 
@@ -102,7 +102,7 @@
 
   ![Hero Wizard](../images/tutorial/java_wizard.jpg)
 
-- **专家模式**（**Expert** 按钮）：每个技能都是一个节点图。把 *Key pressed* → *Punch* → *Particles* → *Play sound* 连起来，一个招式就完成了。参见 [MVHC Studio](../MVHC-Studio.md) 和 [Node Reference](../Node-Reference.md)。
+- **专家模式**（**专家**按钮，英文 Expert）：每个技能都是一个节点图。把 *Key pressed* → *Punch* → *Particles* → *Play sound* 连起来，一个招式就完成了。参见 [MVHC Studio](../MVHC-Studio.md) 和 [Node Reference](../Node-Reference.md)。
 
   ![节点编辑器](../images/tutorial/java_node_editor.jpg)
 
@@ -116,7 +116,7 @@
 
 ### 1. 安装附加包
 
-1. 在 CurseForge 的 **Files** 标签页下载 **MultiverseHeroesCore-Bedrock-1.1.0.mcaddon**。需要 Minecraft 基岩版 **1.26.60 或更新版本**。
+1. 在 CurseForge 的 **Files** 标签页下载 **MultiverseHeroesCore-Bedrock-1.1.1.mcaddon**。需要 Minecraft 基岩版 **1.26.60 或更新版本**。
 2. 打开该文件。Minecraft 会启动并导入行为包和资源包。
 3. 新建一个世界（或编辑已有世界），打开**行为包**并启用 **Multiverse Heroes Core**。资源包会一同启用。
 4. 如果要使用 `/give` 或管理员命令，请开启作弊。创造模式是获取套装最简单的方式。

@@ -68,7 +68,7 @@ The item id is always `mvhc:<pack id>_<item id>`. Copy one of the template's sui
 
 ### 5. Sounds
 
-Put `.ogg` files under `<id>_RP/sounds/` and list them in `<id>_RP/sounds/sound_definitions.json` as `mvhc.sfx.<sound id>.<layer>`, the same way the template does.
+Put `.ogg` files under `<id>_RP/sounds/` and list them in `<id>_RP/sounds/sound_definitions.json` as `mvhc.sfx.<sound id>.<layer>`, the same way the template does. Sound names are shared by the whole world, so start your sound ids with your pack id (for example `mypack_zap`). Then two heropacks cannot replace each other's sounds. The Java export does this for you since 2.1.1.
 
 ## From Java to Bedrock
 
@@ -76,7 +76,7 @@ Since 2.0.7 the Java mod does this for you:
 
 1. Build your pack in Studio, or put its folder in `.minecraft/mvhc/`.
 2. Studio (F8) → Build → **Export for Bedrock (.mcaddon)**, or run `/mvhc export bedrock <pack>`.
-3. Open the `.mcaddon` from `.minecraft/mvhc/_exports/` with Minecraft Bedrock. Turn it on in a world together with the core add-on **1.1.0** or newer, and put it above the core.
+3. Open the `.mcaddon` from `.minecraft/mvhc/_exports/` with Minecraft Bedrock. Turn it on in a world together with the core add-on **1.1.1** or newer, and put it above the core.
 
 The export covers heroes, powers, graphs, forms, skills, quests, dialogues, structures, custom nodes, skins, capes, 3D models, animations, items, [weapons](Weapons.md), recipes, effects, sounds and every translation. [Shared powers](Addons-and-Shared-Powers.md) and `extends` are written out, so the add-on does not need the other pack. Anything left out or different on Bedrock is listed in the Studio's export report and in the command's answer.
 

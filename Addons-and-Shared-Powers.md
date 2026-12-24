@@ -17,6 +17,30 @@ If you prefer to build the jar yourself, put the pack at `heropacks/<pack id>/pa
 - If the same pack id is also in `.minecraft/mvhc/`, that folder is used and the copy inside the mod is ignored. `/mvhc issues` tells you.
 - Players cannot edit an add-on's pack in Studio.
 
+## Publish on CurseForge
+
+Since 2.1.1 the export writes two more files next to the `.jar`:
+
+- `<name>-page.md`: a page text with your heroes, their powers, the items and the requirements, in English. Paste it into the project description (switch the editor to Markdown first) and change what you like. Good `description` fields on heroes and powers make a better page.
+- `<name>-upload.txt`: the upload steps.
+
+What matters most when you upload:
+
+1. Add **Multiverse Heroes Core** as a **Required Dependency** under Related Projects. Without the core your file does nothing.
+2. Tick only the Minecraft versions and loaders you tested. The same `.jar` works on Fabric, NeoForge and Forge.
+3. For an update, raise `version` in `pack.json`, export again and upload the new file.
+
+## What stays the same between versions
+
+You do not have to export your pack again when the core gets an update.
+
+- The heropack format, its folder names, field names and node names stay. New fields are always optional, and a pack that does not use them behaves as before.
+- Every release is tested with the packs of older versions (2.0.0, 2.0.8 and 2.1.0 today). They must load without errors.
+- Mods that use `mvhc.api.HeroApi` or `mvhc.api.HeroEvents` keep working. Other Java classes are internal: we compare them with older versions before a release, but use the API when you can.
+- A pack needs the core version it was exported with, or a newer one. If players have older cores, export with the oldest version you support.
+
+If an update breaks your pack, please report it. We treat that as a bug.
+
 ## Shared powers
 
 A power file in `powers/<id>.json` is written once and used by as many heroes as you like, in your pack or in another one.

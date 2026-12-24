@@ -4,6 +4,8 @@ Back to [Home](README.md)
 
 Other Fabric mods can add to the core from Java. Add `multiverseheroes-core` as a dependency, mod id `mvhc`. Everything below is server-side and lives in `mvhc.api.HeroApi` unless another class is named.
 
+`HeroApi` and `HeroEvents` stay compatible between versions (see [What stays the same between versions](Addons-and-Shared-Powers.md#what-stays-the-same-between-versions)).
+
 ## Reading hero state
 
 ```java

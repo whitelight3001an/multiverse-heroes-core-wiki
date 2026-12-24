@@ -4,7 +4,7 @@ Back to [Home](README.md) · [Changelog](CHANGELOG.md)
 
 Multiverse Heroes Core ships a Bedrock add-on port under `bedrock/` (core-only Script API add-on, target 1.26.60 by the project docs). It is a separate implementation from the Java mod. Since 1.0.4, heropacks can also ship as their own add-ons and load at runtime (see [Bedrock Heropacks](Bedrock-Heropacks.md)), and some Java features are intentionally approximate or not present. This page summarizes what the 2.0.0 parity waves cover and where the gaps are.
 
-> **Current Bedrock add-on: 1.1.0** (first release 1.0.0 on 2026-12-16; still an early build). The add-on has its own version number (the Java mod is 2.1.0). New to it? Start with the [Hero Tutorial](Hero-Tutorial.md#part-2-bedrock-edition). Expect bugs and rough edges, and please report every issue you find.
+> **Current Bedrock add-on: 1.1.1** (first release 1.0.0 on 2026-12-16; still an early build). The add-on has its own version number (the Java mod is 2.1.1). New to it? Start with the [Hero Tutorial](Hero-Tutorial.md#part-2-bedrock-edition). Expect bugs and rough edges, and please report every issue you find.
 
 ## Numbers at a glance
 
@@ -14,11 +14,11 @@ Multiverse Heroes Core ships a Bedrock add-on port under `bedrock/` (core-only S
 | Handlers wired in `nodes.ts` | **340 / 340** action+pure | 0 missing; every spec event has a trigger (35/35) |
 | Java node total in this tree | **399** | Matches the Bedrock spec entry for entry |
 | Java nodes not in the Bedrock spec | **0** | V230/V240 parity landed: duels, companions, move 2.4, tempo, quakes, possession, vision/stealth/scan, constructs, pockets |
-| Parity test suites | **391 tests PASS** | Run for 1.1.0 on 2026-12-23 |
+| Parity test suites | **394 tests PASS** | Run for 1.1.1 on 2026-12-24 |
 | BDS simulation (`tools/bds_sim.py`) | **43 / 43 PASS** | Executed for final 2.0.0 verification on 2026-12-16 |
 | Build | `tools/build.py` PASS (package 757 KB, 774,800 bytes) | Executed for final 2.0.0 verification on 2026-12-16 |
 
-These numbers come from the source tree: `bedrock/src/core/generated/node_spec.json` was counted directly (399 entries: 218 action, 137 pure, 44 events, as of 1.0.6), the Java node library has the same 399, and the Bedrock test count comes from the 1.1.0 test run on 2026-12-23.
+These numbers come from the source tree: `bedrock/src/core/generated/node_spec.json` was counted directly (399 entries: 218 action, 137 pure, 44 events, as of 1.0.6), the Java node library has the same 399, and the Bedrock test count comes from the 1.1.1 test run on 2026-12-24.
 
 ## What is ported
 
@@ -30,6 +30,13 @@ These numbers come from the source tree: `bedrock/src/core/generated/node_spec.j
 - **Photo and screen effects:** `photo.ts` (free camera, move/turn/fov/roll, filters sepia/noir/warm/cold/vignette, metadata, clean view) and `screenfx.ts` (vignette, tint, scanlines, speed_lines, chromatic, radial_flash with easing and alpha buckets), wired to hud/UI and `/mvhc:photo`.
 - **Accessibility:** `/mvhc:accessibility reduce_motion|colorblind on|off|toggle`; reduced motion resets shake/flash; colorblind mode adds text markers. Screen shake/flash are capped in `fx.ts`.
 - **Clip marks:** `CLIP_INFO.marks` generated from animation events; clip playback fires `on_clip_mark` and `fx`/`sfx` marks.
+
+## New in 1.1.1
+
+- **Names:** effect and sound names are looked up in the hero's own pack first. Two heropacks can both have an effect called `boom`. `pack:boom` still points to one exact pack.
+- **Sounds:** a layer can use `file` or `files`, with or without `.ogg` and `sounds/`, and `delay` or `delay_ticks`, as on Java.
+- **Saving:** progress is written before the player has left the world.
+- **Heroes** with `abilities` directly on the hero get one power set, as on Java.
 
 ## New in 1.1.0
 

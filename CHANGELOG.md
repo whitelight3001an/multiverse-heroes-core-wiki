@@ -4,6 +4,23 @@ Back to [Home](README.md)
 
 Downloads: [CurseForge](https://www.curseforge.com/minecraft/mc-mods/multiverse-heroes-core/files)
 
+## 2.1.1 and Bedrock 1.1.1 — 2026-12-24
+
+A fix and polish update. No power works differently, and heropacks made for older versions work without changes.
+
+- **Publishing a heropack** (see [Publish on CurseForge](Addons-and-Shared-Powers.md#publish-on-curseforge)): **Export as a mod** also writes a ready page text and the upload steps next to the `.jar`.
+- **Compatibility** (see [What stays the same between versions](Addons-and-Shared-Powers.md#what-stays-the-same-between-versions)): every release is tested with the packs of 2.0.0, 2.0.8 and 2.1.0, and compared with the Java methods of older versions. Java methods that 2.1.0 had removed by mistake are back.
+- **`abilities` written directly on a hero** are read as one power set called `main`. The example pack of 2.0.0 wrote them this way, and those heroes silently had no powers.
+- **Copying one hero from another pack** keeps its suit-up, form and level-up animations, effects and sounds.
+- **Hero share files** also bring the custom mob models and structure templates the hero uses (see [Sharing one hero](Sharing-and-Protection.md#sharing-one-hero-mvhchero-190)).
+- **Bedrock export:** understands `file`, `files`, `.ogg`, `sounds/` and `delay` in sound layers, gives items with durability a stack size of 1, and reports custom nodes of other packs and recipe ingredients with several options.
+- **World:** when two powers change the same block, the original block comes back once, in every order. Blocks that a power has just put back are not lost when the game crashes or is closed by force before the world is saved. A block, or water, that you put into a hole made by a power stays yours, and sand or gravel that fell into the hole moves up so the original block comes back under it. Temporary bridges and domes give back the grass, snow or water they replaced.
+- **Adventure mode:** `summon` and `lightning` work again. In survival they still ask claim mods.
+- **Servers:** a broken `policy.json` keeps the last working rules and is copied to `policy.json.bad`. `/mvhc reload` and building a pack no longer count warnings as problems.
+- **Fixes:** effects with a very large burst no longer crash the game; the Hero Codex keeps the search box focused, lists powers and pages through many packs; the hero screen shows the starter heroes right after you add them.
+- **Languages:** the hero screen, skill tree, codex and notifications are translated into 19 languages. The Simple Mode of the Studio is translated into German, Spanish, French, Brazilian Portuguese, Russian, Japanese and Chinese. The rest of the Studio is still in English and Turkish.
+- **Bedrock 1.1.1:** two heropacks that use the same effect or sound name no longer mix, all sound spellings of the Java mod work, recipes have the unlock data Minecraft asks for (also in packs exported by the Studio), and progress is saved while a player is still leaving.
+
 ## 2.1.0 and Bedrock 1.1.0 — 2026-12-24
 
 There is no 2.0.9: the 2.0.x versions were small fixes and this is a big feature update, so the number went to 2.1.0 (Bedrock: 1.0.7 to 1.1.0).

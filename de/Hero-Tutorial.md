@@ -8,7 +8,7 @@ Diese Seite führt dich von einer frischen Installation bis zum Spielen mit dein
 
 Im Spiel sind die Studio-Menüs auf Englisch; diese Anleitung nennt die Knöpfe genauso in **Fettschrift**.
 
-| | Java Edition (Mod 2.1.0) | Bedrock Edition (Add-on 1.1.0) |
+| | Java Edition (Mod 2.1.1) | Bedrock Edition (Add-on 1.1.1) |
 |---|---|---|
 | Neuen Helden im Spiel bauen | Ja: MVHC Studio (F8) | Nein: Bedrock-Heropack als Dateien erstellen (Teil 2, Schritt 6) |
 | Mit Helden spielen | Ja | Ja: die sechs Beispielhelden |
@@ -30,15 +30,15 @@ Die Mod bringt keine Helden mit: Du baust sie selbst. Wie, erklärt der Rest die
 
 ### 2. Einfachen Modus öffnen
 
-Drücke **F8**. Das Studio öffnet **My Hero** (einfacher Modus): sechs Karten, die **Ready** werden, sobald sie fertig sind. Die 3D-Vorschau rechts zeigt deinen Helden, während du ihn änderst. Hier musst du weder JSON schreiben noch Knoten anfassen.
+Drücke **F8**. Das Studio öffnet **Mein Held** (My Hero, einfacher Modus): sechs Karten, die **Fertig** (Ready) werden, sobald sie fertig sind. Die 3D-Vorschau rechts zeigt deinen Helden, während du ihn änderst. Hier musst du weder JSON schreiben noch Knoten anfassen. Seit 2.1.1 ist der einfache Modus auf Deutsch; in Klammern steht der englische Name für ältere Versionen.
 
 ![Einfacher Modus: sechs Karten und Live-3D-Vorschau](../images/tutorial/java_simple_mode.jpg)
 
-### 3. Karte 1: Name & Color
+### 3. Karte 1: Name & Farbe (Name & Color)
 
 Gib den Namen des Helden ein und wähle seine Hauptfarbe.
 
-### 4. Karte 2: Appearance
+### 4. Karte 2: Aussehen (Appearance)
 
 Wähle eines von drei Aussehen:
 
@@ -48,11 +48,11 @@ Wähle eines von drei Aussehen:
 
 ![Pixel-Editor mit Spiegel, Körperteil-Hilfe, Ebenen und 3D-Vorschau](../images/tutorial/java_pixel_editor.jpg)
 
-### 5. Karte 3: Suit & Items
+### 5. Karte 3: Anzug & Items (Suit & Items)
 
 Füge Anzugteile hinzu: Helm, Brustpanzer, Hose und Stiefel. **Erst das Tragen des Anzugs macht den Spieler zu deinem Helden**, also füge mindestens ein Teil hinzu. Jedes Teil bekommt ein eigenes Symbol, das du ebenfalls malen kannst.
 
-### 6. Karte 4: Powers
+### 6. Karte 4: Kräfte (Powers)
 
 Wähle die fertigen Kraftkarten, die du möchtest. Für eine neue Kraft öffnest du **Power Recipe** und wählst vier Karten:
 
@@ -65,15 +65,15 @@ Klicke auf eine Karte, um sie zu ändern (Rechtsklick geht zurück). Stelle dann
 
 ![Power Recipe: vier Karten ergeben eine spielbare Kraft](../images/tutorial/java_power_recipe.jpg)
 
-### 7. Karte 5: Creative Tab
+### 7. Karte 5: Kreativ-Tab (Creative Tab)
 
 Wähle, in welchem Kreativ-Tab dein Anzug und deine Gegenstände erscheinen. Ziehe die Gegenstände in die gewünschte Reihenfolge. Du kannst weitere Tabs hinzufügen und jedem einen Namen und ein Symbol geben.
 
 ![Kreativ-Tab-Editor](../images/tutorial/java_creative_tabs.jpg)
 
-### 8. Karte 6: Try It
+### 8. Karte 6: Testen (Try It)
 
-Die letzte Karte prüft, ob alles bereit ist. Drücke **Save & Wear Suit**: Das Paket wird in `.minecraft/mvhc/<dein Paket>/` gespeichert, sofort in die Welt geladen und dir der Anzug angezogen. **Save Only** speichert, ohne ihn anzuziehen.
+Die letzte Karte prüft, ob alles bereit ist. Drücke **Speichern & anziehen** (Save & Wear Suit): Das Paket wird in `.minecraft/mvhc/<dein Paket>/` gespeichert, sofort in die Welt geladen und dir der Anzug angezogen. **Nur speichern** (Save Only) speichert, ohne ihn anzuziehen.
 
 ### 9. Spiel deinen Helden
 
@@ -102,7 +102,7 @@ Alle Tasten lassen sich unter Optionen → Steuerung ändern. Helden ohne Anzug 
 
   ![Hero Wizard](../images/tutorial/java_wizard.jpg)
 
-- **Expertenmodus** (Knopf **Expert**): Jede Kraft ist ein Knotengraph. Verbinde *Key pressed* → *Punch* → *Particles* → *Play sound*, und du hast eine Bewegung. Siehe [MVHC Studio](../MVHC-Studio.md) und [Node Reference](../Node-Reference.md).
+- **Expertenmodus** (Knopf **Experte**, Expert): Jede Kraft ist ein Knotengraph. Verbinde *Key pressed* → *Punch* → *Particles* → *Play sound*, und du hast eine Bewegung. Siehe [MVHC Studio](../MVHC-Studio.md) und [Node Reference](../Node-Reference.md).
 
   ![Knoten-Editor](../images/tutorial/java_node_editor.jpg)
 
@@ -116,7 +116,7 @@ Alle Tasten lassen sich unter Optionen → Steuerung ändern. Helden ohne Anzug 
 
 ### 1. Add-on installieren
 
-1. Lade **MultiverseHeroesCore-Bedrock-1.1.0.mcaddon** im Tab **Files** auf CurseForge herunter. Du brauchst Minecraft Bedrock **1.26.60 oder neuer**.
+1. Lade **MultiverseHeroesCore-Bedrock-1.1.1.mcaddon** im Tab **Files** auf CurseForge herunter. Du brauchst Minecraft Bedrock **1.26.60 oder neuer**.
 2. Öffne die Datei. Minecraft startet und importiert das Verhaltens- und das Ressourcenpaket.
 3. Erstelle eine Welt (oder bearbeite eine), öffne **Verhaltenspakete** und aktiviere **Multiverse Heroes Core**. Das Ressourcenpaket kommt mit.
 4. Schalte Cheats ein, wenn du `/give` oder Operator-Befehle nutzen willst. Im Kreativmodus kommst du am einfachsten an die Anzüge.

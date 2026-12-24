@@ -6,7 +6,7 @@
 
 Bu sayfa seni sıfır kurulumdan kendi kahramanınla oynamaya kadar götürür. 1. bölüm Minecraft **Java Edition** (Fabric, NeoForge ya da Forge; Minecraft 26.3, 26.4, 1.21.1 ya da 1.20.1): kahramanı oyunun içinde fareyle yaparsın. 2. bölüm Minecraft **Bedrock Edition**: kahramanlarla eklenti üzerinden oynarsın.
 
-| | Java Edition (mod 2.1.0) | Bedrock Edition (eklenti 1.1.0) |
+| | Java Edition (mod 2.1.1) | Bedrock Edition (eklenti 1.1.1) |
 |---|---|---|
 | Oyunda yeni kahraman yapmak | Evet: MVHC Stüdyo (F8) | Hayır: Bedrock heropack'i dosya olarak yapılır (2. bölüm, 6. adım) |
 | Kahramanlarla oynamak | Evet | Evet: altı örnek kahraman |
@@ -114,7 +114,7 @@ Bütün tuşları Seçenekler → Kontroller'den değiştirebilirsin. Kostümsü
 
 ### 1. Eklentiyi kur
 
-1. CurseForge'daki **Files** sekmesinden **MultiverseHeroesCore-Bedrock-1.1.0.mcaddon** dosyasını indir. Minecraft Bedrock **1.26.60 ya da daha yenisi** gerekir.
+1. CurseForge'daki **Files** sekmesinden **MultiverseHeroesCore-Bedrock-1.1.1.mcaddon** dosyasını indir. Minecraft Bedrock **1.26.60 ya da daha yenisi** gerekir.
 2. Dosyayı aç. Minecraft başlar ve davranış paketiyle kaynak paketini içe aktarır.
 3. Bir dünya oluştur (ya da düzenle), **Davranış Paketleri**'ni aç ve **Multiverse Heroes Core**'u etkinleştir. Kaynak paketi onunla birlikte gelir.
 4. `/give` ya da operatör komutlarını kullanacaksan hileleri aç. Kostümleri almanın en kolay yolu yaratıcı moddur.

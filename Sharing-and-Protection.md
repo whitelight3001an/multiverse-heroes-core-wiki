@@ -24,6 +24,7 @@ You can share a pack in two ways:
 **With commands:** `/mvhc share export <pack:hero> [file]` (operators) packs one hero into a single `.mvhchero` file in `.minecraft/mvhc/_exports/`. Without a file name it is called `<pack>-<hero>.mvhchero`. The file holds:
 
 - `heroes/<hero>.json`, the pack's `pack.json`, the suit pieces of the hero, their recipes, and every animation, model, effect, sound, node and item the hero needs, also when one of those records points to another one.
+- Since 2.1.1 also the models of the pack's custom mobs and the structure templates (`structures/*.json`) the hero uses. Versions before 2.1.1 refuse a file that contains structure templates.
 - The pack's `assets/<pack>/` files, the ones the hero uses first (each up to 4 MB, 16 MB total). The command tells you how many files were too large and left out.
 - `share.json` with the format, pack and hero ids, author name and an **Ed25519 signature** (public key and fingerprint included; the sender's author key is created on first use).
 

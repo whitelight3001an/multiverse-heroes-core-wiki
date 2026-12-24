@@ -161,3 +161,5 @@ Change them in Options → Controls.
 ## Moves that are off in PvP
 
 Run `/mvhc policy pvp block <move>`, or add move ids to `pvp_disabled_moves` in `.minecraft/mvhc/_config/policy.json` (`"blast"` for every hero, `"pack:hero/blast"` for one hero). Those moves do not hurt other players. The rule also covers what the move leaves behind: projectiles, damage zones, time fields and fire walls. When PvP is off on the server, zones and fire walls do not put harmful effects on other players either. On Bedrock use `/mvhc:pvpmove list|block|allow|clear [move]`; the world PvP rule applies there too.
+
+If `policy.json` cannot be read, the last working rules stay active and the broken file is copied to `policy.json.bad` (2.1.1).

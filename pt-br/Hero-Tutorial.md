@@ -8,7 +8,7 @@ Esta página leva você de uma instalação nova até jogar com o seu próprio h
 
 No jogo, os menus do Studio estão em inglês; este guia usa os mesmos nomes em **negrito**.
 
-| | Java Edition (mod 2.1.0) | Bedrock Edition (add-on 1.1.0) |
+| | Java Edition (mod 2.1.1) | Bedrock Edition (add-on 1.1.1) |
 |---|---|---|
 | Criar um herói novo no jogo | Sim: MVHC Studio (F8) | Não: crie um heropack de Bedrock como arquivos (parte 2, passo 6) |
 | Jogar com heróis | Sim | Sim: os seis heróis de exemplo |
@@ -30,15 +30,15 @@ O mod não vem com heróis: quem cria é você. O resto desta parte mostra como.
 
 ### 2. Abra o modo simples
 
-Aperte **F8**. O Studio abre em **My Hero** (modo simples): seis cartões que ficam **Ready** quando estão prontos. A prévia 3D à direita mostra o herói enquanto você o altera. Aqui você não precisa escrever JSON nem mexer em nós.
+Aperte **F8**. O Studio abre em **Meu herói** (My Hero, modo simples): seis cartões que ficam **Pronto** (Ready) quando estão prontos. A prévia 3D à direita mostra o herói enquanto você o altera. Aqui você não precisa escrever JSON nem mexer em nós. Desde a 2.1.1 o modo simples está em português; entre parênteses fica o nome em inglês das versões anteriores.
 
 ![Modo simples: seis cartões e prévia 3D ao vivo](../images/tutorial/java_simple_mode.jpg)
 
-### 3. Cartão 1: Name & Color
+### 3. Cartão 1: Nome e cor (Name & Color)
 
 Digite o nome do herói e escolha a cor principal.
 
-### 4. Cartão 2: Appearance
+### 4. Cartão 2: Aparência (Appearance)
 
 Escolha uma de três aparências:
 
@@ -48,11 +48,11 @@ Escolha uma de três aparências:
 
 ![Editor de pixels com espelho, guia, camadas e prévia 3D](../images/tutorial/java_pixel_editor.jpg)
 
-### 5. Cartão 3: Suit & Items
+### 5. Cartão 3: Traje e itens (Suit & Items)
 
 Adicione peças do traje: capacete, peitoral, calças e botas. **Vestir o traje é o que transforma o jogador no seu herói**, então adicione pelo menos uma peça. Cada peça tem o seu próprio ícone, que você também pode pintar.
 
-### 6. Cartão 4: Powers
+### 6. Cartão 4: Poderes (Powers)
 
 Escolha os cartões de poder prontos que quiser. Para criar um novo, abra **Power Recipe** e escolha quatro cartões:
 
@@ -65,15 +65,15 @@ Clique em um cartão para mudá-lo (clique direito volta). Depois ajuste cor, da
 
 ![Power Recipe: quatro cartões formam um poder jogável](../images/tutorial/java_power_recipe.jpg)
 
-### 7. Cartão 5: Creative Tab
+### 7. Cartão 5: Aba criativa (Creative Tab)
 
 Escolha em qual aba criativa o seu traje e os seus itens aparecem. Arraste os itens na ordem que quiser. Você pode adicionar mais abas e dar a cada uma um nome e um ícone.
 
 ![Editor de abas criativas](../images/tutorial/java_creative_tabs.jpg)
 
-### 8. Cartão 6: Try It
+### 8. Cartão 6: Testar (Try It)
 
-O último cartão verifica se está tudo pronto. Aperte **Save & Wear Suit**: o pack é salvo em `.minecraft/mvhc/<seu pack>/`, carregado no mundo na hora e o traje é vestido em você. **Save Only** salva sem vestir.
+O último cartão verifica se está tudo pronto. Aperte **Salvar e vestir** (Save & Wear Suit): o pack é salvo em `.minecraft/mvhc/<seu pack>/`, carregado no mundo na hora e o traje é vestido em você. **Só salvar** (Save Only) salva sem vestir.
 
 ### 9. Jogue com o seu herói
 
@@ -102,7 +102,7 @@ Todas as teclas podem ser mudadas em Opções → Controles. Heróis sem traje t
 
   ![Hero Wizard](../images/tutorial/java_wizard.jpg)
 
-- **Modo especialista** (botão **Expert**): cada poder é um grafo de nós. Ligue *Key pressed* → *Punch* → *Particles* → *Play sound* e você tem um movimento. Veja [MVHC Studio](../MVHC-Studio.md) e [Node Reference](../Node-Reference.md).
+- **Modo especialista** (botão **Especialista**, Expert): cada poder é um grafo de nós. Ligue *Key pressed* → *Punch* → *Particles* → *Play sound* e você tem um movimento. Veja [MVHC Studio](../MVHC-Studio.md) e [Node Reference](../Node-Reference.md).
 
   ![Editor de nós](../images/tutorial/java_node_editor.jpg)
 
@@ -116,7 +116,7 @@ Todas as teclas podem ser mudadas em Opções → Controles. Heróis sem traje t
 
 ### 1. Instale o add-on
 
-1. Baixe **MultiverseHeroesCore-Bedrock-1.1.0.mcaddon** na aba **Files** do CurseForge. Você precisa do Minecraft Bedrock **1.26.60 ou mais novo**.
+1. Baixe **MultiverseHeroesCore-Bedrock-1.1.1.mcaddon** na aba **Files** do CurseForge. Você precisa do Minecraft Bedrock **1.26.60 ou mais novo**.
 2. Abra o arquivo. O Minecraft inicia e importa o pacote de comportamento e o de recursos.
 3. Crie um mundo (ou edite um), abra **Pacotes de comportamento** e ative **Multiverse Heroes Core**. O pacote de recursos vem junto.
 4. Ative os comandos (cheats) se quiser usar `/give` ou os comandos de operador. O modo criativo é o jeito mais fácil de pegar os trajes.
