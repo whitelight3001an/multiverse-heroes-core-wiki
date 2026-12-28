@@ -106,6 +106,33 @@ Server-side helpers added in 2.0.0; all are plain static entry points unless not
 - **Bedrock parity:** the Bedrock add-on (`bedrock/`) is a separate TypeScript Script API project; it mirrors node ids/parameters through `node_spec.json` rather than exposing Java APIs. See [Bedrock Parity](Bedrock-Parity.md).
 - **Damage-listener note:** `DamageFlow.HITS` now fires after shields/absorb/reactions, with the final hit amount. `DamageFlow.KINDS`, `PROFILES` and `WorldRegen.PROTECT` still work as before; 2.0.0 world-edit nodes (`quake`, `construct`, `structure`, `structure_file`, `surface`, `melt`, `lightning_strike`, `telekinesis_blocks`) all check `allow_world_edit`.
 
+## 2.2.0 additions
+
+| Call | What it does |
+|---|---|
+| `mvhc.api.Defense.register(id, priority, listener)` | Adds a defense to the queue. Return `Verdict.PASS`, `STOP`, `ABSORB` or `Verdict.reduce(rest)`. |
+| `Defense.reflect(player, hit, amount)` | Sends damage back once. |
+| `Defense.stages()` | The registered order. |
+| `HeroApi.press` / `release` / `cancel` / `stop` | Uses or ends an ability by id, whatever page is open. Cooldown, energy, condition and hero are still checked. |
+| `HeroApi.onMoveEnded(listener)` | Every reason an ability ended. |
+| `HeroApi.onHealthRestored(listener)` | Saved health was put back. |
+
+```java
+Defense.register("mymod:counter", 200, hit ->
+    !hit.reflected() && counterReady(hit.victim()) && Defense.reflect(hit.victim(), hit, hit.amount())
+        ? Defense.Verdict.STOP : Defense.Verdict.PASS);
+```
+
+`mvhc.pack.PackCheck` checks a pack without starting the game and exits with code 1 on an error:
+
+```groovy
+tasks.register('checkPack', JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'mvhc.pack.PackCheck'
+    args file('src/main/resources/mvhc/mypack').absolutePath
+}
+```
+
 ## Generated docs
 
 `/mvhc docs` writes `nodes`, `conditions` and `fields` Markdown files into `.minecraft/mvhc/_docs/`, in English or Turkish depending on the player's language. They always match the installed version.

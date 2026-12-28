@@ -4,6 +4,40 @@ Back to [Home](README.md)
 
 Downloads: [CurseForge](https://www.curseforge.com/minecraft/mc-mods/multiverse-heroes-core/files)
 
+## 2.2.0 — 2026-12-29
+
+An update for heropack and add-on makers, with better defenses, safer ability cancelling and new first person animations. Heropacks made for older versions keep working without changes.
+
+**Defenses**
+- New **Hit is coming** node: choose which defense answers first, before any shield, parry or guard spends its charge. It can stop the hit, lower it, or let it pass.
+- New **Reflect damage** node. Reflected damage cannot be reflected again, so two players no longer bounce one hit forever.
+- A hit that the game would ignore anyway (hit cooldown, fire resistance) no longer uses up a shield or a parry.
+- A fully absorbed hit no longer causes a red flash, knockback or a hurt sound.
+
+**Cancelling abilities**
+- **Move switched off** and **Move cut short** now tell you why an ability ended: released, stunned, out of energy, suit removed, and more.
+- Opening a screen or changing the power list cancels a held ability instead of firing it, if the ability has a **Move cut short** node.
+- Eleven new optional keys (**Use slot 1 directly** and so on) use a power without opening the wheel. Set them in Controls. The power wheel now supports powers you hold down.
+
+**Heroes**
+- `"health_scaling": "ratio"` keeps your share of health when a suit changes your maximum health.
+- Taking the suit off, changing hero or dying now ends that hero's shields, zones, grabs and projectiles.
+- Ability animations show your arms in first person. Models of a suit or form can also be shown there.
+- Animations blend smoothly into each other, and can follow game ticks so they no longer end early on a slow computer.
+
+**More for creators**
+- New nodes: **End this move's effects**, **Mobs lose their target** and **Refund cost**. More target filters, a hit output for advanced projectiles, wall checks for Telekinesis Grab, and portals that only let chosen targets through.
+- A larger Java API for add-ons, and a pack checker that runs without starting the game.
+
+- The new nodes work on Java only. The Bedrock export now lists the nodes that do nothing on Bedrock.
+
+**Fixes**
+- Ring effects fill the whole circle instead of gathering at a few angles.
+- Long power names no longer run into the next box on small screens.
+- An empty folder or file no longer passes the pack check.
+
+Details: [defense order](Combat-and-Status.md#defense-order-220), [cancelling abilities](Moves-and-Graphs.md#cancelling-abilities-220), [new nodes](Node-Reference.md#220--defense-cancelling-and-cleanup-6-nodes), [Java API](Developer-API.md#220-additions).
+
 ## 2.1.1 and Bedrock 1.1.1 — 2026-12-24
 
 A fix and polish update. No power works differently, and heropacks made for older versions work without changes.

@@ -19,7 +19,7 @@ This wiki covers everything a pack author, a server owner and a mod developer ne
 | [Your First Hero](Your-First-Hero.md) | Step-by-step: a new pack with one hero and one move, by hand and in the Studio |
 | [MVHC Studio](MVHC-Studio.md) | The in-game editor: Simple Mode, pixel editor, creative tab editor, and Expert Mode tab by tab |
 | [Custom HUD and Boss Bars](Custom-HUD-and-Boss-Bars.md) | Design your own HUD (F7), per-hero layouts, HUD behaviors, custom boss bars, boss designer, training dummy |
-| [Changelog](CHANGELOG.md) | What changed in each version (latest: **2.1.1**) |
+| [Changelog](CHANGELOG.md) | What changed in each version (latest: **2.2.0**) |
 | [Bedrock Heropacks](Bedrock-Heropacks.md) | Make and install your own heropacks on Bedrock: template, skin slots, items, sounds, limits |
 | [Bedrock Parity](Bedrock-Parity.md) | The Bedrock add-on port: node/spec coverage, tests, supported features and honest limits |
 

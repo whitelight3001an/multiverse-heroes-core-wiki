@@ -4,7 +4,7 @@ Back to [Home](README.md) · [Changelog](CHANGELOG.md)
 
 Multiverse Heroes Core ships a Bedrock add-on port under `bedrock/` (core-only Script API add-on, target 1.26.60 by the project docs). It is a separate implementation from the Java mod. Since 1.0.4, heropacks can also ship as their own add-ons and load at runtime (see [Bedrock Heropacks](Bedrock-Heropacks.md)), and some Java features are intentionally approximate or not present. This page summarizes what the 2.0.0 parity waves cover and where the gaps are.
 
-> **Current Bedrock add-on: 1.1.1** (first release 1.0.0 on 2026-12-16; still an early build). The add-on has its own version number (the Java mod is 2.1.1). New to it? Start with the [Hero Tutorial](Hero-Tutorial.md#part-2-bedrock-edition). Expect bugs and rough edges, and please report every issue you find.
+> **Current Bedrock add-on: 1.1.1** (first release 1.0.0 on 2026-12-16; still an early build). The add-on has its own version number (the Java mod is 2.2.0). New to it? Start with the [Hero Tutorial](Hero-Tutorial.md#part-2-bedrock-edition). Expect bugs and rough edges, and please report every issue you find.
 
 ## Numbers at a glance
 
@@ -60,3 +60,7 @@ These numbers come from the source tree: `bedrock/src/core/generated/node_spec.j
 - **Pack content:** pack loading happens at add-on build time; there is no in-game `/mvhc reload` of new packs. Custom block/entity/geometry support is generated, but Bedrock-specific runtime limitations remain (e.g. no script-driven custom entity components beyond generated JSON).
 - **Mechanics approximations:** some systems are labelled "approximate" in the compatibility matrix: `senses` (no xray/thermal layer), `ally`/`summon_ally` (vanilla mob base, no custom model), mount/scale ranges in generated component groups (`SCALES` 1.00–3.00 vs Java 0.05–16.0), `wall_run`/`slide`/`phase`/`flight_profile` (instant impulse, limited persistent hero state), jump stat, armor/resist approximation, statuses (11 fixed + vanilla effects).
 - **Verification scope:** Java counts were verified from source; the Bedrock build (package 757 KB), all 27 test suites (276 tests) and the BDS simulation (43/43) passed on 2026-12-16. Real Bedrock client check (2026-12-16): the 1.0.0 add-on joined a real Bedrock client (1.26.60) in 31 s with no script errors; the core HUD, power cards, resource bars and rage health were checked on screenshots, and powers were triggered and filmed in-game. Late-wave features (V230/V240 nodes) and Bedrock multiplayer were not tried on the real client yet.
+
+## Java 2.2.0 features without a Bedrock version
+
+The nodes `on_incoming`, `on_cancel`, `reflect_damage`, `end_effects`, `lose_target`, `refund_cost` and the portal option `pass: targets` work on Java only. **Export to Bedrock** lists them as warnings.

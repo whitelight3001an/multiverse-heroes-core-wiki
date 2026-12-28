@@ -312,3 +312,7 @@ Up to 8 phases per boss (threshold `at` 0.01–0.99, optional `fx`, `damage` boo
 ## Tags
 
 `"tags": ["tech"]` marks a technological hero. Tech heroes lose their moves under the `emp` status.
+
+## Health when the maximum changes (2.2.0)
+
+`"health_scaling": "ratio"` in the hero file keeps the share of health when the maximum health changes (10/20 becomes 50/100 and back). The default, `keep`, works as before.

@@ -165,6 +165,35 @@ Example: every shield of this hero lasts 30 seconds, and its zones are replaced 
 
 Limits: 64 objects per hero, 30 minutes per object; objects end when the owner dies, leaves or changes hero, and are not saved with the world.
 
+## Cancelling abilities (2.2.0)
+
+- On a `press` ability, put the shot on `on_release` and the clean-up on `on_cancel`. With an `on_cancel` node, a cut-short press does not fire. Without one, it runs `on_release` as before.
+- On a `hold` or `toggle` ability, read the `reason` of `on_stop`. Fire only when it is `release`.
+
+| `reason` | What happened |
+|---|---|
+| `release` | the key was let go |
+| `toggle` | a toggle ability was pressed again |
+| `cancel` | a screen was opened or Java cancelled it |
+| `list_changed` | the power list changed |
+| `status` | a status such as stun or silence cut it |
+| `energy`, `requires`, `locked` | out of energy, condition no longer true, ability locked |
+| `hero`, `reload` | suit or hero changed, packs reloaded |
+| `death`, `respawn`, `disconnect` | the player died, respawned or left |
+
+Controls has eleven optional keys, **Use slot 1 directly** to **11**. They use a power of the active set without opening the wheel and are not bound by default. A power picked on the wheel stays pressed while the key is held.
+
+## Clean-up and targets (2.2.0)
+
+- Taking the suit off, changing hero or dying ends that hero's shields, absorb pools, zones, grabs and projectiles.
+- `end_effects` closes only the effects of the ability it runs in (`kind`: `all`, `shields`, `absorb`, `zones`, `projectiles`, `telekinesis`).
+- Target filters of `filter_entities`, `zone` and `projectile_advanced`: `all`, `players`, `enemies`, `animals`, `mobs`, `hostile`, `rivals`, `allies`, `pets`, `villagers`, `passive`, `bosses`.
+- `telekinesis_grab` cannot grab through walls, gives the grabbed entity as `target` and uses `fail` when it grabs nothing.
+- `slam` with `ground_only: false` also works in the air; `drop` sets the pull to the ground.
+- Damage nodes: `hit_zones: false` turns off the head and leg multipliers, `vanilla_knockback: false` turns off knockback.
+- `projectile_advanced` has a `hit` output and `end_on_cancel`.
+- `portal_place` and `portal_open` take `pass`: `all`, `allies`, `owner`, `targets`.
+
 ## Native actions
 
 The `native` node calls a Java move registered by another mod with `HeroApi.registerAction`. See [Developer API](Developer-API.md).

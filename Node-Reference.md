@@ -528,4 +528,17 @@ Node library total in 2.0.3: **395**.
 |---|---|---|---|---|
 | `custom_node` | action | Runs a [custom node](Custom-Nodes.md) from a pack's `nodes` folder; inputs not given use their defaults | `node` (id, or `pack:id`), any input by name, `a` `b` `c` `d` (fill the first four inputs), `target` target | out, `result` any |
 
+### 2.2.0 — Defense, cancelling and cleanup (6 nodes)
+
+| Node | Kind | What it does | Parameters | Outputs |
+|---|---|---|---|---|
+| `on_incoming` | event | A hit is coming, before any defense spends a charge | `priority` (-1000 to 1000, default 100) | out, `source`, `direct`, `direction`, `amount`, `damage_type`, `hit_kind`, `reflected` |
+| `on_cancel` | event | A press ability was cut short | - | out, `reason` text |
+| `reflect_damage` | action | Sends damage back to the attacker | `target`, `amount`, `percent`, `damage_type` | out, `fail` |
+| `end_effects` | action | Ends the effects of this ability | `kind` | out, `count` number |
+| `lose_target` | action | Mobs forget their target for a while | `list` or `radius`, `seconds`, `near` | out, `count` number |
+| `refund_cost` | action | Gives back the cost that was paid | `clear_cooldown` | out, `fail` |
+
+See [defense order](Combat-and-Status.md#defense-order-220) and [cancelling abilities](Moves-and-Graphs.md#cancelling-abilities-220). These nodes work on Java only.
+
 Node library total in 2.0.7: **399** (2.0.5 had 396; 2.0.7 adds the three [weapon](Weapons.md) events).

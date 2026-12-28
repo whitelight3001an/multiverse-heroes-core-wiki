@@ -61,6 +61,39 @@ The final damage is: type → resist/weak → `vulnerable` status → PvP and we
 - `shield` creates a damage shield (up to 8 per owner) around the caster with radius, duration, absorb capacity, damage-type filter (`all` or comma list / wildcards), ally coverage and follow flag. Shields intercept damage before absorb pools and reactions; remaining capacity and expiry are tracked per shield.
 - `absorb_energy` intercepts incoming typed damage up to a cap, optionally converting absorbed damage into healing (`heal` per point, capped at max health) and into a hero bar (`bar` + `gain` per point). Absorbers run after shields; reactions then see whatever damage remains.
 
+### Defense order (2.2.0)
+
+A hit on a player enters a queue before any defense spends a charge. A higher `priority` answers first.
+
+| Order | Step |
+|---|---|
+| above 0 | `on_incoming` nodes (default 100) and defenses added with `Defense.register` |
+| 0 | the general guard of the core |
+| below 0 | defenses placed behind the guard |
+| then | parry, `shield`, `absorb_energy`, `on_before_hurt`, resistances and armor |
+
+- `on_incoming` gives `source`, `direct`, `direction`, `amount`, `damage_type`, `hit_kind` (`melee`, `projectile`, `area`, `reflected`, `other`) and `reflected`. `cancel_event` stops the hit; `set_event_value` with `key` `amount` sets the remaining damage.
+- `reflect_damage` sends `amount` × `percent` / 100 back to the attacker. Reflected damage cannot be reflected again.
+- A hit the game would ignore anyway (hit cooldown, fire resistance) uses up no defense.
+- A fully absorbed hit causes no red flash, knockback or hurt sound.
+- Damage that bypasses invulnerability, such as `/kill`, does not enter the queue.
+
+A counter and a barrier, in the hero's `passive` graph. The barrier stays a normal `shield` node and runs at the end of the queue:
+
+```json
+{
+  "nodes": [
+    {"id": "counter", "type": "on_incoming", "params": {"priority": 200}},
+    {"id": "back", "type": "reflect_damage", "params": {"amount": 5}},
+    {"id": "stop", "type": "cancel_event", "params": {}}
+  ],
+  "links": [
+    {"from": "counter", "port": "out", "to": "back"},
+    {"from": "back", "port": "out", "to": "stop"}
+  ]
+}
+```
+
 ### Weakness sources (1.9.0)
 
 Besides the damage-type `weak` table, a hero can be weakened by what they carry or where they stand:
